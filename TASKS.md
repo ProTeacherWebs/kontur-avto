@@ -1,0 +1,37 @@
+# TASKS — План задач проекта «Контур Авто»
+
+## Этап 1. Визуал, каркас, локальные скиллы и документация
+- [x] Создать отдельную папку проекта `autoservice`
+- [x] Локально подключить скиллы `unslop` и `design-taste-frontend` (`tasteskill.dev`) в `.agents/skills/`
+- [x] Написать `PRD.md`, `SPEC.md`, `TASKS.md`, `HANDOFF.md`
+- [x] Инициализировать Next.js 16, Tailwind v4, Motion, GSAP, Phosphor Icons, Drizzle/Neon, Gemini/Groq SDK, Zod, Playwright
+- [x] Сгенерировать 3 фотографии сервиса в `public/images/`
+- [x] Реализовать публичный анимированный сайт (Header, Hero, BrandStrip, Services, Process GSAP, About/Stats, Reviews, Booking, Footer)
+- [x] Реализовать зафиксированного справа снизу AI-ассистента (чат, демо-поиск по базе + AI fallback, редактирование и удаление сообщений)
+- [x] Провести аудит `unslop` + `tasteskill.dev`, запустить `lint`, `typecheck`, `build` и сделать первый коммит
+
+## Этап 2. GitHub и подключение Neon PostgreSQL
+- [ ] Привязать удалённый репозиторий GitHub и загрузить Этап 1
+- [ ] Настроить `.env` (`DATABASE_URL`, ключи AI, пароль админа)
+- [ ] Создать `src/db/schema.ts`, `src/db/index.ts`, `src/db/seed.ts` и применить схему в Neon (`db:push`, `db:seed`)
+- [ ] Перевести главную страницу и форму записи (`/api/requests`) на живые данные из Neon
+- [ ] Проверить `lint`, `typecheck`, `build`, закоммитить и отправить в GitHub
+
+## Этап 3. Живой AI-ассистент (БД Neon + Gemini 3.1 Flash Lite / Groq)
+- [ ] Реализовать алгоритм поиска по `qa_entries` (`src/lib/qa-matcher.ts`)
+- [ ] Реализовать AI-клиент (`src/lib/ai.ts`) для Gemini 3.1 Flash Lite и Groq с контекстом сайта
+- [ ] Реализовать `/api/chat` (Cache-First из БД, иначе AI + автозапись вопроса и ответа в `qa_entries`)
+- [ ] Реализовать `/api/chat/messages/[id]` (редактирование и удаление сообщений в Neon)
+- [ ] Подключить `AssistantWidget` к боевым API-маршрутам
+- [ ] Проверить `lint`, `typecheck`, `build`, закоммитить и отправить в GitHub
+
+## Этап 4. Админ-панель (`/admin`)
+- [ ] Реализовать авторизацию админа (`/api/admin/auth` и `src/lib/auth.ts`)
+- [ ] Реализовать API для контента, услуг, отзывов, Q&A, сообщений и заявок
+- [ ] Сверстать и подключить админ-интерфейс в `/admin` (вкладки Контент, Услуги, Отзывы, База Q&A, Сообщения и заявки)
+- [ ] Проверить `lint`, `typecheck`, `build`, закоммитить и отправить в GitHub
+
+## Этап 5. E2E-тесты Playwright и финальная проверка
+- [ ] Написать E2E-тесты (`tests/e2e/autoservice.spec.ts`)
+- [ ] Прогнать Playwright E2E-тесты против работающего приложения и Neon
+- [ ] Выполнить финальные проверки (`lint`, `typecheck`, `build`), обновить `HANDOFF.md`, закоммитить и отправить в GitHub
