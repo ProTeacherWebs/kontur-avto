@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ChatCenteredText,
@@ -27,93 +27,15 @@ interface AssistantWidgetProps {
   contacts: ContactsSettings;
 }
 
-const STARTER_QUESTIONS = [
-  "Сколько стоит плановое ТО и замена масла?",
-  "Какая гарантия на работы и запчасти?",
-  "Сколько стоит замена цепи ГРМ?",
-];
+const SESSION_STORAGE_KEY = "kontur_chat_session";
 
-function normalizeText(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function tokenize(value: string): string[] {
-  return normalizeText(value)
-    .split(" ")
-    .filter((token) => token.length >= 2);
-}
-
-function findLocalQaMatch(
-  question: string,
-  entries: QaEntryItem[],
-): QaEntryItem | null {
-  const normalizedInput = normalizeText(question);
-  const inputTokens = new Set(tokenize(question));
-
-  let bestEntry: QaEntryItem | null = null;
-  let bestScore = 0;
-
-  for (const entry of entries) {
-    const normalizedEntry = normalizeText(entry.question);
-    if (normalizedEntry === normalizedInput) {
-      return entry;
-    }
-
-    let score = 0;
-    const entryTokens = tokenize(entry.question);
-    if (entryTokens.length > 0 && inputTokens.size > 0) {
-      const overlap = entryTokens.filter((token) =>
-        inputTokens.has(token),
-      ).length;
-      score = overlap / Math.max(entryTokens.length, inputTokens.size);
-    }
-
-    for (const kw of entry.keywords) {
-      const normKw = normalizeText(kw);
-      if (normKw && normalizedInput.includes(normKw)) {
-        score = Math.max(score, 0.72);
-      }
-    }
-
-    if (score > bestScore) {
-      bestScore = score;
-      bestEntry = entry;
-    }
-  }
-
-  return bestScore >= 0.45 ? bestEntry : null;
-}
-
-function buildDemoAiAnswer(
-  question: string,
-  services: ServiceItem[],
-  contacts: ContactsSettings,
-): string {
-  const qTokens = tokenize(question);
-  let matchedService: ServiceItem | null = null;
-  let maxOverlap = 0;
-
-  for (const service of services) {
-    const sTokens = tokenize(`${service.title} ${service.category}`);
-    const overlap = sTokens.filter((t) => qTokens.includes(t)).length;
-    if (overlap > maxOverlap) {
-      maxOverlap = overlap;
-      matchedService = service;
-    }
-  }
-
-  if (matchedService && maxOverlap >= 1) {
-    const price = new Intl.NumberFormat("ru-RU").format(
-      matchedService.priceFrom,
-    );
-    return `По услуге «${matchedService.title}» базовая стоимость составляет от ${price} ₽, ориентировочное время выполнения ${matchedService.duration}. ${matchedService.description} Для точного расчёта по VIN оставьте заявку на сайте или позвоните по номеру ${contacts.phone}.`;
-  }
-
-  return `В сервисе «${contacts.brandName}» мы выполняем регламентное ТО, диагностику и ремонт с гарантией 24 месяца. Вы можете записаться через форму на сайте или по телефону ${contacts.phone}, работаем ежедневно ${contacts.workingHours} по адресу ${contacts.address}.`;
+function getOrCreateSessionId(): string {
+  if (typeof window === "undefined") return "";
+  const existing = window.localStorage.getItem(SESSION_STORAGE_KEY);
+  if (existing && existing.length >= 3) return existing;
+  const generated = `sess_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  window.localStorage.setItem(SESSION_STORAGE_KEY, generated);
+  return generated;
 }
 
 function formatTime(iso: string): string {
@@ -132,24 +54,45 @@ export function AssistantWidget({
 }: AssistantWidgetProps) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessageItem[]>([]);
-  const [qaCache, setQaCache] = useState<QaEntryItem[]>(initialQaEntries);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingDraft, setEditingDraft] = useState("");
-  const [sessionId] = useState<string>(() => {
-    if (typeof window !== "undefined") {
-      const saved = window.localStorage.getItem("kontur_chat_session");
-      if (saved) return saved;
-      const generated = `sess_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-      window.localStorage.setItem("kontur_chat_session", generated);
-      return generated;
-    }
-    return "sess_ssr";
-  });
 
+  const sessionIdRef = useRef("");
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  const starterQuestions = useMemo(() => {
+    const fromDb = initialQaEntries
+      .slice(0, 2)
+      .map((entry) => entry.question);
+    const serviceQuestion = services[0]
+      ? `Сколько стоит «${services[0].title}»?`
+      : "Сколько стоит диагностика автомобиля?";
+    return [...fromDb, serviceQuestion].slice(0, 3);
+  }, [initialQaEntries, services]);
+
+  useEffect(() => {
+    const sid = getOrCreateSessionId();
+    sessionIdRef.current = sid;
+    if (!sid) return;
+
+    let cancelled = false;
+
+    fetch(`/api/chat?sessionId=${encodeURIComponent(sid)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { messages?: ChatMessageItem[] } | null) => {
+        if (!cancelled && data?.messages) {
+          setMessages(data.messages);
+        }
+      })
+      .catch(() => null);
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -162,85 +105,58 @@ export function AssistantWidget({
       const trimmed = rawQuestion.trim();
       if (!trimmed || sending) return;
 
+      const activeSid = sessionIdRef.current || getOrCreateSessionId();
+      if (!activeSid) return;
+      sessionIdRef.current = activeSid;
+
       setError(null);
       setSending(true);
       setInput("");
 
-      const nowIso = new Date().toISOString();
-      const userMsg: ChatMessageItem = {
-        id: `local_u_${Date.now()}`,
+      const tempUserId = `temp_u_${Date.now()}`;
+      const optimisticMsg: ChatMessageItem = {
+        id: tempUserId,
         role: "user",
         content: trimmed,
         source: "user",
-        createdAt: nowIso,
+        createdAt: new Date().toISOString(),
       };
-      setMessages((prev) => [...prev, userMsg]);
+      setMessages((prev) => [...prev, optimisticMsg]);
 
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sessionId, message: trimmed }),
+          body: JSON.stringify({ sessionId: activeSid, message: trimmed }),
         });
 
-        if (res.status === 404) {
-          // Stage 1 preview mode before Neon + Gemini/Groq API routes are connected in Stage 3
-          await new Promise((resolve) => setTimeout(resolve, 260));
-          const matched = findLocalQaMatch(trimmed, qaCache);
-
-          if (matched) {
-            const assistantMsg: ChatMessageItem = {
-              id: `local_a_${Date.now() + 1}`,
-              role: "assistant",
-              content: matched.answer,
-              source: "db",
-              qaEntryId: matched.id,
-              createdAt: new Date().toISOString(),
-            };
-            setMessages((prev) => [...prev, assistantMsg]);
-          } else {
-            const aiAnswer = buildDemoAiAnswer(trimmed, services, contacts);
-            const newQaId = Date.now();
-            setQaCache((prev) => [
-              ...prev,
-              {
-                id: newQaId,
-                question: trimmed,
-                keywords: tokenize(trimmed).slice(0, 5),
-                answer: aiAnswer,
-                source: "ai",
-                usageCount: 1,
-              },
-            ]);
-            const assistantMsg: ChatMessageItem = {
-              id: `local_a_${Date.now() + 1}`,
-              role: "assistant",
-              content: aiAnswer,
-              source: "ai",
-              qaEntryId: newQaId,
-              createdAt: new Date().toISOString(),
-            };
-            setMessages((prev) => [...prev, assistantMsg]);
-          }
-          return;
-        }
+        const data = (await res.json().catch(() => null)) as {
+          error?: string;
+          userMessage?: ChatMessageItem | null;
+          assistantMessage?: ChatMessageItem;
+        } | null;
 
         if (!res.ok) {
-          const payload = (await res.json().catch(() => null)) as {
-            error?: string;
-          } | null;
-          throw new Error(payload?.error ?? "Не удалось получить ответ");
+          if (data?.userMessage) {
+            const persistedUser = data.userMessage;
+            setMessages((prev) =>
+              prev.map((m) => (m.id === tempUserId ? persistedUser : m)),
+            );
+          } else {
+            setMessages((prev) => prev.filter((m) => m.id !== tempUserId));
+          }
+          throw new Error(data?.error ?? "Не удалось получить ответ ассистента");
         }
 
-        const data = (await res.json()) as {
-          userMessage: ChatMessageItem;
-          assistantMessage: ChatMessageItem;
-        };
-        setMessages((prev) => [
-          ...prev.slice(0, -1),
-          data.userMessage,
-          data.assistantMessage,
-        ]);
+        if (data?.userMessage && data?.assistantMessage) {
+          const persistedUser = data.userMessage;
+          const persistedAssistant = data.assistantMessage;
+          setMessages((prev) => [
+            ...prev.filter((m) => m.id !== tempUserId),
+            persistedUser,
+            persistedAssistant,
+          ]);
+        }
       } catch (err) {
         setError(
           err instanceof Error ? err.message : "Ошибка связи с ассистентом",
@@ -249,7 +165,7 @@ export function AssistantWidget({
         setSending(false);
       }
     },
-    [contacts, qaCache, sending, services, sessionId],
+    [sending],
   );
 
   useEffect(() => {
@@ -269,6 +185,11 @@ export function AssistantWidget({
     const nextText = editingDraft.trim();
     if (!nextText) return;
 
+    const activeSid = sessionIdRef.current || getOrCreateSessionId();
+    sessionIdRef.current = activeSid;
+    const prevMessages = messages;
+
+    setError(null);
     setMessages((prev) =>
       prev.map((msg) =>
         msg.id === messageId ? { ...msg, content: nextText, edited: true } : msg,
@@ -277,27 +198,82 @@ export function AssistantWidget({
     setEditingId(null);
     setEditingDraft("");
 
-    if (!messageId.startsWith("local_")) {
-      await fetch(`/api/chat/messages/${messageId}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId, content: nextText }),
-      }).catch(() => null);
+    if (!messageId.startsWith("temp_")) {
+      try {
+        const res = await fetch(`/api/chat/messages/${messageId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionId: activeSid, content: nextText }),
+        });
+        if (!res.ok) {
+          const payload = (await res.json().catch(() => null)) as {
+            error?: string;
+          } | null;
+          throw new Error(payload?.error ?? "Не удалось сохранить правку");
+        }
+      } catch (err) {
+        setMessages(prevMessages);
+        setError(
+          err instanceof Error ? err.message : "Ошибка сохранения сообщения",
+        );
+      }
     }
   }
 
   async function handleDeleteMessage(messageId: string) {
+    const activeSid = sessionIdRef.current || getOrCreateSessionId();
+    sessionIdRef.current = activeSid;
+    const prevMessages = messages;
+
+    setError(null);
     setMessages((prev) => prev.filter((msg) => msg.id !== messageId));
     if (editingId === messageId) {
       setEditingId(null);
       setEditingDraft("");
     }
 
-    if (!messageId.startsWith("local_")) {
-      await fetch(
-        `/api/chat/messages/${messageId}?sessionId=${encodeURIComponent(sessionId)}`,
+    if (!messageId.startsWith("temp_")) {
+      try {
+        const res = await fetch(
+          `/api/chat/messages/${messageId}?sessionId=${encodeURIComponent(activeSid)}`,
+          { method: "DELETE" },
+        );
+        if (!res.ok) {
+          const payload = (await res.json().catch(() => null)) as {
+            error?: string;
+          } | null;
+          throw new Error(payload?.error ?? "Не удалось удалить сообщение");
+        }
+      } catch (err) {
+        setMessages(prevMessages);
+        setError(
+          err instanceof Error ? err.message : "Ошибка удаления сообщения",
+        );
+      }
+    }
+  }
+
+  async function handleClearChat() {
+    const activeSid = sessionIdRef.current || getOrCreateSessionId();
+    sessionIdRef.current = activeSid;
+    const prevMessages = messages;
+    setError(null);
+    setMessages([]);
+    if (!activeSid) return;
+
+    try {
+      const res = await fetch(
+        `/api/chat?sessionId=${encodeURIComponent(activeSid)}`,
         { method: "DELETE" },
-      ).catch(() => null);
+      );
+      if (!res.ok) {
+        throw new Error("Не удалось очистить историю");
+      }
+    } catch (err) {
+      setMessages(prevMessages);
+      setError(
+        err instanceof Error ? err.message : "Ошибка очистки истории",
+      );
     }
   }
 
@@ -311,6 +287,7 @@ export function AssistantWidget({
       <AnimatePresence>
         {open && (
           <motion.section
+            data-testid="assistant-panel"
             aria-label="Чат с мастером-консультантом"
             initial={{ opacity: 0, y: 14, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -319,7 +296,7 @@ export function AssistantWidget({
             className="mb-3 flex h-[min(560px,calc(100dvh-6rem))] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[18px] border border-[#edeef0]/[0.12] bg-[#14161a] shadow-[0_24px_60px_rgba(0,0,0,0.65)] sm:w-[400px]"
           >
             <header className="flex items-center justify-between gap-3 border-b border-[#edeef0]/[0.08] bg-[#181a1e] px-4 py-3.5">
-              <div className="flex items-center gap-3 min-w-0">
+              <div className="flex min-w-0 items-center gap-3">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#22252b] text-[#f07a4f]">
                   <ChatCenteredText size={18} weight="regular" />
                 </span>
@@ -334,7 +311,7 @@ export function AssistantWidget({
                     />
                   </div>
                   <p className="truncate text-[12px] text-[#7c818d]">
-                    База знаний сервиса и AI-агент
+                    {contacts.brandName}: база сервиса и AI-агент
                   </p>
                 </div>
               </div>
@@ -343,9 +320,10 @@ export function AssistantWidget({
                 {messages.length > 0 && (
                   <button
                     type="button"
+                    data-testid="assistant-clear"
                     aria-label="Очистить историю диалога"
                     title="Очистить чат"
-                    onClick={() => setMessages([])}
+                    onClick={() => void handleClearChat()}
                     className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[#7c818d] transition-colors hover:bg-[#22252b] hover:text-[#edeef0]"
                   >
                     <Trash size={16} weight="regular" />
@@ -375,11 +353,9 @@ export function AssistantWidget({
                   </div>
 
                   <div className="space-y-2">
-                    <p className="text-[12px] text-[#7c818d]">
-                      Частые вопросы
-                    </p>
+                    <p className="text-[12px] text-[#7c818d]">Частые вопросы</p>
                     <div className="flex flex-col gap-2">
-                      {STARTER_QUESTIONS.map((q) => (
+                      {starterQuestions.map((q) => (
                         <button
                           key={q}
                           type="button"
@@ -415,6 +391,7 @@ export function AssistantWidget({
                         {!isUser && (
                           <div className="mb-1.5 flex items-center gap-2">
                             <span
+                              data-testid="message-source-badge"
                               className={`font-mono-tabular text-[11px] ${
                                 msg.source === "db"
                                   ? "text-[#4cc38a]"
@@ -436,6 +413,7 @@ export function AssistantWidget({
                         {isEditing ? (
                           <div className="space-y-2">
                             <textarea
+                              data-testid="message-edit-input"
                               aria-label="Редактировать сообщение"
                               rows={3}
                               value={editingDraft}
@@ -455,6 +433,7 @@ export function AssistantWidget({
                               </button>
                               <button
                                 type="button"
+                                data-testid="message-edit-save"
                                 onClick={() => void handleSaveEdit(msg.id)}
                                 className="inline-flex items-center gap-1 rounded-[6px] bg-[#e05a2b] px-2.5 py-1 text-[12px] font-medium text-[#0d0e10] hover:bg-[#ea683a]"
                               >
@@ -474,9 +453,10 @@ export function AssistantWidget({
                         </span>
                         {isUser && msg.edited && <span>(изменено)</span>}
                         {!isEditing && (
-                          <div className="flex items-center gap-1 opacity-75 transition-opacity group-hover:opacity-100">
+                          <div className="flex items-center gap-1 opacity-80 transition-opacity group-hover:opacity-100">
                             <button
                               type="button"
+                              data-testid="message-edit-btn"
                               aria-label="Редактировать сообщение"
                               onClick={() => {
                                 setEditingId(msg.id);
@@ -488,6 +468,7 @@ export function AssistantWidget({
                             </button>
                             <button
                               type="button"
+                              data-testid="message-delete-btn"
                               aria-label="Удалить сообщение"
                               onClick={() => void handleDeleteMessage(msg.id)}
                               className="rounded p-1 text-[#7c818d] hover:bg-[#22252b] hover:text-[#e5484d]"
@@ -524,6 +505,7 @@ export function AssistantWidget({
               <div className="flex items-center gap-2">
                 <input
                   type="text"
+                  data-testid="assistant-input"
                   aria-label="Ваш вопрос мастеру"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
@@ -532,6 +514,7 @@ export function AssistantWidget({
                 />
                 <button
                   type="submit"
+                  data-testid="assistant-send"
                   aria-label="Отправить вопрос"
                   disabled={sending || input.trim().length === 0}
                   className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#e05a2b] text-[#0d0e10] transition-colors hover:bg-[#ea683a] disabled:opacity-50"

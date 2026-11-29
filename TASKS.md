@@ -18,12 +18,12 @@
 - [x] Проверить `lint`, `typecheck`, `build`, закоммитить и отправить в GitHub
 
 ## Этап 3. Живой AI-ассистент (БД Neon + Gemini 3.1 Flash Lite / Groq)
-- [ ] Реализовать алгоритм поиска по `qa_entries` (`src/lib/qa-matcher.ts`)
-- [ ] Реализовать AI-клиент (`src/lib/ai.ts`) для Gemini 3.1 Flash Lite и Groq с контекстом сайта
-- [ ] Реализовать `/api/chat` (Cache-First из БД, иначе AI + автозапись вопроса и ответа в `qa_entries`)
-- [ ] Реализовать `/api/chat/messages/[id]` (редактирование и удаление сообщений в Neon)
-- [ ] Подключить `AssistantWidget` к боевым API-маршрутам
-- [ ] Проверить `lint`, `typecheck`, `build`, закоммитить и отправить в GitHub
+- [x] Реализовать алгоритм поиска по `qa_entries` (`src/lib/qa-matcher.ts`)
+- [x] Реализовать AI-клиент (`src/lib/ai.ts`) для Gemini 3.1 Flash Lite и Groq с контекстом сайта
+- [x] Реализовать `/api/chat` (Cache-First из БД, иначе AI + автозапись вопроса и ответа в `qa_entries`)
+- [x] Реализовать `/api/chat/messages/[id]` (редактирование и удаление сообщений в Neon)
+- [x] Подключить `AssistantWidget` к боевым API-маршрутам
+- [x] Проверить `lint`, `typecheck`, `build`, закоммитить и отправить в GitHub
 
 ## Этап 4. Админ-панель (`/admin`)
 - [ ] Реализовать авторизацию админа (`/api/admin/auth` и `src/lib/auth.ts`)
