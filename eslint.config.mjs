@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
     ".agents/**",
     "playwright-report/**",
     "test-results/**",
+    "remotion/**",
   ]),
 ]);
 

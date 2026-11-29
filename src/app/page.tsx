@@ -1,6 +1,7 @@
 import { AboutStatsSection } from "@/components/site/AboutStatsSection";
 import { BookingSection } from "@/components/site/BookingSection";
 import { BrandStrip } from "@/components/site/BrandStrip";
+import { DriveScrollShowcaseSection } from "@/components/site/DriveScrollShowcaseSection";
 import { FaqSection } from "@/components/site/FaqSection";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
@@ -31,6 +32,7 @@ export default async function HomePage() {
         <main>
           <HeroSection hero={settings.hero} />
           <BrandStrip />
+          <DriveScrollShowcaseSection />
           <ServicesSection services={services} />
           <ServiceCalculatorSection />
           <InspectionChecklistSection />

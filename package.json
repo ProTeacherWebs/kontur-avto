@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "db:push": "drizzle-kit push --force",
     "db:seed": "tsx src/db/seed.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "video:studio": "remotion studio remotion/index.ts --public-dir=public",
+    "video:build": "node remotion/scripts/build-video.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",
@@ -30,6 +32,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.51.0",
+    "@remotion/cli": "^4.0.547",
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
@@ -38,6 +41,7 @@
     "drizzle-kit": "^0.30.6",
     "eslint": "^9.25.0",
     "eslint-config-next": "^16.4.6",
+    "remotion": "^4.0.547",
     "tailwindcss": "^4.1.0",
     "tsx": "^4.19.3",
     "typescript": "^5.8.0"

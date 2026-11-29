@@ -78,6 +78,35 @@ test.describe.serial("Контур Авто E2E", () => {
     const hiddenAdminLink = page.getByTestId("hidden-admin-link");
     await expect(hiddenAdminLink).toHaveAttribute("href", "/admin");
 
+    // Scroll-scrubbed Remotion/FFmpeg showcase section + video mode toggle
+    const driveShowcase = page.getByTestId("drive-showcase");
+    await driveShowcase.scrollIntoViewIfNeeded();
+    await expect(driveShowcase).toBeVisible();
+    const driveCanvas = page.getByTestId("drive-canvas");
+    await expect(driveCanvas).toBeVisible();
+    await expect
+      .poll(async () =>
+        driveCanvas.evaluate(
+          (c: HTMLCanvasElement) => c.width > 0 && c.height > 0,
+        ),
+      )
+      .toBe(true);
+
+    const driveModeToggle = page.getByTestId("drive-video-mode-toggle");
+    await driveModeToggle.click();
+    const driveVideo = page.getByTestId("drive-video-player");
+    await expect(driveVideo).toBeVisible();
+    await expect
+      .poll(async () =>
+        driveVideo.evaluate(
+          (v: HTMLVideoElement) => v.readyState >= 2 && v.videoWidth > 0,
+        ),
+      )
+      .toBe(true);
+
+    await driveModeToggle.click();
+    await expect(driveCanvas).toBeVisible();
+
     // Service category filter tabs
     const allCardsCount = await page.locator("#services article").count();
     expect(allCardsCount).toBeGreaterThanOrEqual(6);

@@ -56,3 +56,10 @@
 - [x] Реализовать в `ServicesSection` плавающее hover-превью (`gsap.quickTo` для fine-pointer) и пересобрать `ProcessSection` в CSS `position: sticky` стек с `ScrollTrigger` (`CLS = 0`)
 - [x] Синхронизировать секции `01..08`, палитру (`#090c10`/`#0e131a`/`#141b24`/`#eef2f8`/`#2563eb`), таймауты AI-провайдеров (`src/lib/ai.ts`) и hydration-safe `useReducedMotion`
 - [x] Провести preflight, `lint`, `typecheck`, `build`, Playwright E2E (4/4), браузерный `motion-audit.mjs` (0 ошибок, `CLS = 0`, `overflow = 0px`) и визуальную проверку, обновить документацию и отправить в GitHub
+
+## Этап 9. Remotion + FFmpeg видеоролик и scroll-driven проезд автомобилей
+- [x] Установить `remotion` и `@remotion/cli`, добавить скрипты `video:studio` и `video:build`, настроить `eslint.config.mjs` и `.gitignore`
+- [x] Сгенерировать профили BMW и Porsche (`public/remotion/car-sedan-profile.png`, `car-suv-profile.png`) и реализовать 4-актную композицию `KonturDrive` (`1280x720`, 24fps, 96 кадров) в `remotion/compositions/KonturDrive.tsx`
+- [x] Собрать через Remotion CLI и встроенный FFmpeg n7.1 файлы `public/videos/kontur-drive.{mp4,webm}`, постер `public/images/drive-poster.jpg` и 96 JPEG-кадров `public/sequence/drive/frame_0001..0096.jpg`
+- [x] Реализовать и подключить на `/` секцию `DriveScrollShowcaseSection.tsx` (CSS sticky 96-кадровый canvas через GSAP `ScrollTrigger` поверх Lenis, кнопки перехода к 4 актам и переключатель в `<video controls>`), а также обновить `tests/e2e/autoservice.spec.ts`
+- [x] Провести проверки (`PREFLIGHT_OK`, `lint`, `typecheck`, `next build`, Playwright `4 passed`, `motion-audit.mjs` с Playwright Chromium: `p50=8.3ms`, `p95=8.5ms`, `CLS=0`, `overflow=0px`, `errors=0`), обновить документацию и отправить в GitHub

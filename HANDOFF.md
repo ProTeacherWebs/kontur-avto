@@ -3,11 +3,18 @@
 Этот файл фиксирует финальное состояние проекта, проверок и инструкции по запуску.
 
 ## Текущий статус
-- **Статус проекта**: Завершены все 8 этапов (визуал + Hero-видео, Neon PostgreSQL, AI-ассистент Gemini 3.1 Flash Lite / Groq с таймаутами, админ-панель `/admin` со скрытым входом, интерактивные блоки, дизайн-аудит `frontend-design` + очистка от нейрослопа, редизайн по `GOATED-UI-SKILL` / `frontend-atlas`, E2E-тесты Playwright и `motion-audit.mjs`).
+- **Статус проекта**: Завершены все 9 этапов (визуал + Hero-видео, Neon PostgreSQL, AI-ассистент Gemini 3.1 Flash Lite / Groq с таймаутами, админ-панель `/admin` со скрытым входом, интерактивные блоки, дизайн-аудит `frontend-design`, редизайн по `GOATED-UI-SKILL` / `frontend-atlas`, Remotion + FFmpeg видеоролик с покадровым скроллом автомобилей, E2E-тесты Playwright и `motion-audit.mjs`).
 - **Папка проекта**: `d:\Миша\Ai-Course\Antigravity\autoservice`
 - **GitHub репозиторий**: `https://github.com/ProTeacherWebs/kontur-avto` (`main`)
 - **Neon проект**: `kontur-avto` (`bitter-heart-77653478`, `aws-eu-central-1`, PostgreSQL 18)
 - **Локальные скиллы**: `.agents/skills/frontend-atlas` (`GOATED-UI-SKILL`), `.agents/skills/unslop` и `.agents/skills/taste` (`tasteskill.dev`)
+
+## Что добавлено на Этапе 9
+- Реализован проект Remotion (`remotion/index.ts`, `remotion/Root.tsx`, `remotion/compositions/KonturDrive.tsx`, `remotion/scripts/build-video.mjs`) и установлены `remotion@4.0.547`, `@remotion/cli@4.0.547`.
+- Сценарий «Диагностический тоннель Контур Авто — 42 точки под контролем» (4 акта, `1280x720`, 24fps, 96 кадров): заезд седана BMW 5-серии со светом фар -> лазерное сканирование 42 точек с телеметрией узлов -> выезд седана и заезд Porsche Cayenne Coupe на пост 3D сход-развала -> финальная плашка «Контур Авто — 24 месяца гарантии».
+- Пайплайн `npm run video:build` рендерит мастер-видео и нарезает FFmpeg (`n7.1`, короткий GOP `-g 5`) в `public/videos/kontur-drive.mp4`, `public/videos/kontur-drive.webm`, `public/images/drive-poster.jpg` и секвенцию из 96 JPEG-кадров `public/sequence/drive/frame_0001..0096.jpg`.
+- Секция `src/components/site/DriveScrollShowcaseSection.tsx` встроена в `src/app/page.tsx` между `BrandStrip` и `ServicesSection`: sticky-сцена `16:9` с прогрессивной очередью декодирования 96 кадров, управлением скроллом через GSAP `ScrollTrigger` + Lenis, кликабельными 4 актами и кнопкой переключения на `<video controls>`.
+- Проверки после финальных правок: `PREFLIGHT_OK` (`src/` + `remotion/`), `eslint` (0 ошибок), `tsc --noEmit` (exit 0), `next build` (exit 0), Playwright `test:e2e` (`4 passed`), `motion-audit.mjs` через Playwright Chromium (`p50=8.3ms`, `p95=8.5ms`, `CLS=0`, `overflow=0px`, `stuck-invisible=0`, `errors=0`; зафиксирован только headless D3D/screenshot readback LoAF `564ms@1440` / `134ms@390` с `block=0ms`, `scripts=[]`).
 
 ## Что добавлено на Этапе 8
 - Установлен и подключён скилл `frontend-atlas` (`https://github.com/flash-hero/GOATED-UI-SKILL`), а также пакеты `gsap@^3.15.1`, `@gsap/react@^2.1.2` и `lenis@^1.3.29`.
@@ -35,3 +42,4 @@
 2. Production: `npm.cmd run build` и `npm.cmd run start`
 3. E2E-тесты: `npm.cmd run test:e2e`
 4. Линтер и типы: `npm.cmd run lint` и `npm.cmd run typecheck`
+5. Видео Remotion + FFmpeg: `npm.cmd run video:studio` (превью в студии) и `npm.cmd run video:build` (пересборка MP4/WebM/постера/96 кадров)
