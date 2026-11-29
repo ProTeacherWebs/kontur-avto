@@ -32,6 +32,6 @@
 - [x] Проверить `lint`, `typecheck`, `build`, закоммитить и отправить в GitHub
 
 ## Этап 5. E2E-тесты Playwright и финальная проверка
-- [ ] Написать E2E-тесты (`tests/e2e/autoservice.spec.ts`)
-- [ ] Прогнать Playwright E2E-тесты против работающего приложения и Neon
-- [ ] Выполнить финальные проверки (`lint`, `typecheck`, `build`), обновить `HANDOFF.md`, закоммитить и отправить в GitHub
+- [x] Написать E2E-тесты (`tests/e2e/autoservice.spec.ts`)
+- [x] Прогнать Playwright E2E-тесты против работающего приложения и Neon
+- [x] Выполнить финальные проверки (`lint`, `typecheck`, `build`), обновить `HANDOFF.md`, закоммитить и отправить в GitHub

@@ -38,7 +38,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.42, ease: EASE }}
-          className="max-w-[580px] space-y-6"
+          className="max-w-[680px] space-y-6"
         >
           <div className="inline-flex items-center gap-2.5 rounded-[8px] border border-[#edeef0]/[0.08] bg-[#181a1e]/80 px-3 py-1.5 text-[13px] text-[#a1a5ae]">
             <span
@@ -48,7 +48,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
             <span>{hero.statusText}</span>
           </div>
 
-          <h1 className="text-[36px] leading-[1.06] font-medium tracking-[-0.025em] text-[#edeef0] sm:text-[48px] lg:text-[58px]">
+          <h1 className="text-[34px] leading-[1.08] font-medium tracking-[-0.025em] text-[#edeef0] sm:text-[44px] lg:text-[52px]">
             {hero.headline}
           </h1>
 

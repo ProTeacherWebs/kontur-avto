@@ -17,9 +17,9 @@ export function AboutStatsSection({ about, stats }: AboutStatsSectionProps) {
     >
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 lg:items-start">
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0.2, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           className="space-y-6 lg:col-span-6"
         >
@@ -51,9 +51,9 @@ export function AboutStatsSection({ about, stats }: AboutStatsSectionProps) {
           {stats.map((stat, idx) => (
             <motion.div
               key={stat.id}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0.2, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{
                 duration: 0.35,
                 delay: idx * 0.05,

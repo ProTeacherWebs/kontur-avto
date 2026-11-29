@@ -187,69 +187,81 @@ export function AssistantWidget({
 
     const activeSid = sessionIdRef.current || getOrCreateSessionId();
     sessionIdRef.current = activeSid;
-    const prevMessages = messages;
-
     setError(null);
-    setMessages((prev) =>
-      prev.map((msg) =>
-        msg.id === messageId ? { ...msg, content: nextText, edited: true } : msg,
-      ),
-    );
-    setEditingId(null);
-    setEditingDraft("");
 
-    if (!messageId.startsWith("temp_")) {
-      try {
-        const res = await fetch(`/api/chat/messages/${messageId}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sessionId: activeSid, content: nextText }),
-        });
-        if (!res.ok) {
-          const payload = (await res.json().catch(() => null)) as {
-            error?: string;
-          } | null;
-          throw new Error(payload?.error ?? "Не удалось сохранить правку");
-        }
-      } catch (err) {
-        setMessages(prevMessages);
-        setError(
-          err instanceof Error ? err.message : "Ошибка сохранения сообщения",
-        );
+    if (messageId.startsWith("temp_")) {
+      setMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === messageId ? { ...msg, content: nextText, edited: true } : msg,
+        ),
+      );
+      setEditingId(null);
+      setEditingDraft("");
+      return;
+    }
+
+    try {
+      const res = await fetch(`/api/chat/messages/${messageId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId: activeSid, content: nextText }),
+      });
+      if (!res.ok) {
+        const payload = (await res.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        throw new Error(payload?.error ?? "Не удалось сохранить правку");
       }
+
+      setMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === messageId ? { ...msg, content: nextText, edited: true } : msg,
+        ),
+      );
+      setEditingId(null);
+      setEditingDraft("");
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Ошибка сохранения сообщения",
+      );
     }
   }
 
   async function handleDeleteMessage(messageId: string) {
     const activeSid = sessionIdRef.current || getOrCreateSessionId();
     sessionIdRef.current = activeSid;
-    const prevMessages = messages;
-
     setError(null);
-    setMessages((prev) => prev.filter((msg) => msg.id !== messageId));
-    if (editingId === messageId) {
-      setEditingId(null);
-      setEditingDraft("");
+
+    if (messageId.startsWith("temp_")) {
+      setMessages((prev) => prev.filter((msg) => msg.id !== messageId));
+      if (editingId === messageId) {
+        setEditingId(null);
+        setEditingDraft("");
+      }
+      return;
     }
 
-    if (!messageId.startsWith("temp_")) {
-      try {
-        const res = await fetch(
-          `/api/chat/messages/${messageId}?sessionId=${encodeURIComponent(activeSid)}`,
-          { method: "DELETE" },
-        );
-        if (!res.ok) {
-          const payload = (await res.json().catch(() => null)) as {
-            error?: string;
-          } | null;
-          throw new Error(payload?.error ?? "Не удалось удалить сообщение");
-        }
-      } catch (err) {
-        setMessages(prevMessages);
-        setError(
-          err instanceof Error ? err.message : "Ошибка удаления сообщения",
-        );
+    try {
+      const res = await fetch(
+        `/api/chat/messages/${messageId}?sessionId=${encodeURIComponent(activeSid)}`,
+        { method: "DELETE" },
+      );
+      if (!res.ok) {
+        const payload = (await res.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        throw new Error(payload?.error ?? "Не удалось удалить сообщение");
       }
+
+      setMessages((prev) => prev.filter((msg) => msg.id !== messageId));
+      if (editingId === messageId) {
+        setEditingId(null);
+        setEditingDraft("");
+      }
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Ошибка удаления сообщения",
+      );
     }
   }
 

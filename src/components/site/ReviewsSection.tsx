@@ -25,9 +25,9 @@ export function ReviewsSection({ reviews }: ReviewsSectionProps) {
           {reviews.map((review, idx) => (
             <motion.article
               key={review.id}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0.2, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{
                 duration: 0.35,
                 delay: idx * 0.05,

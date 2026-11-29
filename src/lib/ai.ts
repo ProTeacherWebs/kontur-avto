@@ -59,7 +59,7 @@ async function callGemini(
       config: {
         systemInstruction,
         temperature: 0.3,
-        maxOutputTokens: 350,
+        maxOutputTokens: 500,
       },
     });
     return response.text?.trim() ?? "";
@@ -93,7 +93,7 @@ async function callGroq(
   const completion = await groq.chat.completions.create({
     model,
     temperature: 0.3,
-    max_tokens: 350,
+    max_tokens: 800,
     messages: [
       { role: "system", content: systemInstruction },
       { role: "user", content: question },

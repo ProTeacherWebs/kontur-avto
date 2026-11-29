@@ -165,11 +165,19 @@ export function MessagesTab({
                 <div
                   key={msg.id}
                   data-testid="admin-message-row"
+                  data-session-id={msg.sessionId}
                   className="rounded-[12px] border border-[#edeef0]/[0.08] bg-[#181a1e] p-5"
                 >
                   {isEditing ? (
                     <div className="space-y-3">
+                      <div className="flex flex-wrap items-center gap-3 font-mono-tabular text-[11px] text-[#7c818d]">
+                        <span className="text-[#edeef0]">
+                          {msg.role === "user" ? "Клиент" : "Ассистент"}
+                        </span>
+                        <span>Сессия {msg.sessionId.slice(0, 14)}</span>
+                      </div>
                       <textarea
+                        data-testid="admin-message-edit-input"
                         rows={3}
                         value={editMsgDraft}
                         onChange={(e) => setEditMsgDraft(e.target.value)}
@@ -186,6 +194,7 @@ export function MessagesTab({
                         </button>
                         <button
                           type="button"
+                          data-testid="admin-message-edit-save"
                           onClick={() => void handleSaveMessage(msg.id)}
                           className="inline-flex h-8 items-center gap-1 rounded-[6px] bg-[#e05a2b] px-3 text-[13px] font-medium text-[#0d0e10] hover:bg-[#ea683a]"
                         >
@@ -255,6 +264,7 @@ export function MessagesTab({
             requests.map((req) => (
               <div
                 key={req.id}
+                data-testid="admin-request-row"
                 className="flex flex-col justify-between gap-4 rounded-[12px] border border-[#edeef0]/[0.08] bg-[#181a1e] p-5 sm:flex-row sm:items-center"
               >
                 <div className="space-y-1">

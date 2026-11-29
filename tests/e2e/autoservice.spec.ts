@@ -1,0 +1,422 @@
+import fs from "node:fs";
+import path from "node:path";
+import { expect, test } from "@playwright/test";
+
+const SCREENSHOT_DIR = path.join(process.cwd(), "test-results");
+const ADMIN_PASSWORD =
+  process.env.ADMIN_PASSWORD?.trim() || "kontur-admin-2026";
+
+function ensureScreenshotDir() {
+  fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+}
+
+test.describe.serial("Контур Авто E2E", () => {
+  let browserChatSessionPrefix = "";
+
+  test("1. Публичный сайт: визуал, изображения, фильтры, анимации и адаптив", async ({
+    page,
+  }) => {
+    ensureScreenshotDir();
+    const consoleErrors: string[] = [];
+    const pageErrors: string[] = [];
+
+    page.on("console", (msg) => {
+      if (msg.type() === "error") {
+        consoleErrors.push(msg.text());
+      }
+    });
+    page.on("pageerror", (err) => {
+      pageErrors.push(err.message);
+    });
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    // Header height <= 80px and no horizontal overflow
+    const headerBox = await page.locator("header").first().boundingBox();
+    expect(headerBox).not.toBeNull();
+    expect(headerBox!.height).toBeLessThanOrEqual(80);
+
+    const desktopOverflow = await page.evaluate(() => {
+      return document.documentElement.scrollWidth > window.innerWidth;
+    });
+    expect(desktopOverflow).toBe(false);
+
+    // Zero em-dashes in rendered body text
+    const bodyText = await page.evaluate(() => document.body.innerText);
+    expect(bodyText).not.toContain("\u2014");
+
+    // All workshop images loaded cleanly
+    const imageStates = await page.evaluate(() => {
+      return Array.from(document.querySelectorAll("img")).map((img) => ({
+        src: img.getAttribute("src") || "",
+        complete: img.complete,
+        naturalWidth: img.naturalWidth,
+      }));
+    });
+    expect(imageStates.length).toBeGreaterThanOrEqual(3);
+    for (const img of imageStates) {
+      expect(img.complete, `Image not complete: ${img.src}`).toBe(true);
+      expect(img.naturalWidth, `Image broken: ${img.src}`).toBeGreaterThan(0);
+    }
+
+    // Service category filter tabs
+    const allCardsCount = await page.locator("#services article").count();
+    expect(allCardsCount).toBeGreaterThanOrEqual(6);
+
+    await page.getByRole("tab", { name: "Диагностика" }).click();
+    const diagCardsCount = await page.locator("#services article").count();
+    expect(diagCardsCount).toBeGreaterThan(0);
+    expect(diagCardsCount).toBeLessThan(allCardsCount);
+
+    await page.getByRole("tab", { name: "Все" }).click();
+    await expect(page.locator("#services article")).toHaveCount(allCardsCount);
+
+    // Scroll to GSAP process section, About/Reviews, and Booking to verify reveal
+    await page.locator("#process").scrollIntoViewIfNeeded();
+    await expect(page.locator(".process-step-card")).toHaveCount(4);
+    await page.locator("#about").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(350);
+    await page.locator("#booking").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(350);
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(300);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "verify-desktop-home.png"),
+      fullPage: true,
+    });
+
+    // Mobile layout check (390x844)
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(200);
+    const mobileOverflow = await page.evaluate(() => {
+      return document.documentElement.scrollWidth > window.innerWidth;
+    });
+    expect(mobileOverflow).toBe(false);
+    await expect(page.getByLabel("Открыть меню")).toBeVisible();
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "verify-mobile-home.png"),
+      fullPage: false,
+    });
+
+    expect(consoleErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
+  });
+
+  test("2. Отправка заявки на запись в бокс сохраняется в Neon", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+
+    await page.locator("#booking-name").fill("Тест Клиент E2E");
+    await page.locator("#booking-phone").fill("+7 (999) 555-44-33");
+    await page.locator("#booking-car").fill("Porsche Cayenne E2E");
+    await page.locator("#booking-comment").fill("Тестовая запись Playwright");
+
+    const responsePromise = page.waitForResponse(
+      (res) =>
+        res.url().includes("/api/requests") && res.request().method() === "POST",
+    );
+
+    await page
+      .locator("#booking")
+      .getByRole("button", { name: "Записаться в сервис" })
+      .click();
+
+    const response = await responsePromise;
+    expect(response.status()).toBe(201);
+    await expect(
+      page.getByRole("heading", { name: "Заявка принята в обработку" }),
+    ).toBeVisible();
+  });
+
+  test("3. Фиксированный AI-ассистент: БД ответ, AI fallback + автосохранение в Neon, повтор из БД, правка и удаление сообщений", async ({
+    page,
+  }) => {
+    ensureScreenshotDir();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+
+    const toggleBtn = page.getByTestId("assistant-toggle");
+    await expect(toggleBtn).toBeVisible();
+
+    // Verify fixed bottom-right positioning
+    const pos = await toggleBtn.evaluate((el) => {
+      const parent = el.closest(".fixed");
+      const style = parent ? window.getComputedStyle(parent) : null;
+      const rect = el.getBoundingClientRect();
+      return {
+        position: style?.position,
+        rightEdge: rect.right,
+        bottomEdge: rect.bottom,
+        viewportW: window.innerWidth,
+        viewportH: window.innerHeight,
+      };
+    });
+    expect(pos.position).toBe("fixed");
+    expect(pos.rightEdge).toBeGreaterThan(pos.viewportW * 0.7);
+    expect(pos.bottomEdge).toBeGreaterThan(pos.viewportH * 0.7);
+
+    await toggleBtn.click();
+    await expect(page.getByTestId("assistant-panel")).toBeVisible();
+
+    // Record session prefix from localStorage for cleanup in Admin test
+    const sid = await page.evaluate(() =>
+      window.localStorage.getItem("kontur_chat_session"),
+    );
+    expect(sid).toBeTruthy();
+    browserChatSessionPrefix = sid!.slice(0, 14);
+
+    // 3A. Known DB question -> "База сервиса"
+    const input = page.getByTestId("assistant-input");
+    const sendBtn = page.getByTestId("assistant-send");
+
+    await input.fill("Сколько стоит плановое ТО и замена масла?");
+    await sendBtn.click();
+
+    const assistantMessages = page.getByTestId("chat-message-assistant");
+    await expect(assistantMessages).toHaveCount(1);
+    await expect(
+      assistantMessages.nth(0).getByTestId("message-source-badge"),
+    ).toHaveText("База сервиса");
+    await expect(assistantMessages.nth(0)).toContainText("6 500");
+
+    // 3B. New unique question -> Live Gemini/Groq AI -> saved to Neon
+    const uniqueAiQuestion =
+      "Выполняете ли вы адаптацию пневмоподвески Porsche Panamera 971 после замены компрессора?";
+    await input.fill(uniqueAiQuestion);
+    await sendBtn.click();
+
+    await expect(assistantMessages).toHaveCount(2, { timeout: 35_000 });
+    const aiBadge = assistantMessages
+      .nth(1)
+      .getByTestId("message-source-badge");
+    await expect(aiBadge).toHaveText("AI-мастер");
+    const aiReplyText = await assistantMessages.nth(1).innerText();
+    expect(aiReplyText.length).toBeGreaterThan(30);
+    expect(aiReplyText).not.toContain("\u2014");
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "verify-assistant-chat.png"),
+      fullPage: false,
+    });
+
+    // 3C. Repeat exact same question -> now answered directly from Neon DB ("База сервиса")
+    await input.fill(uniqueAiQuestion);
+    await sendBtn.click();
+
+    await expect(assistantMessages).toHaveCount(3);
+    await expect(
+      assistantMessages.nth(2).getByTestId("message-source-badge"),
+    ).toHaveText("База сервиса");
+
+    // 3D. Edit first user message + verify persistence after reload
+    const userMessages = page.getByTestId("chat-message-user");
+    await expect(userMessages).toHaveCount(3);
+
+    await userMessages.nth(0).getByTestId("message-edit-btn").click();
+    await userMessages
+      .nth(0)
+      .getByTestId("message-edit-input")
+      .fill("Отредактированный вопрос Playwright E2E");
+    await userMessages.nth(0).getByTestId("message-edit-save").click();
+
+    await expect(userMessages.nth(0)).toContainText(
+      "Отредактированный вопрос Playwright E2E",
+    );
+    await expect(userMessages.nth(0)).toContainText("(изменено)");
+
+    await page.reload();
+    await page.getByTestId("assistant-toggle").click();
+    await expect(page.getByTestId("chat-message-user").nth(0)).toContainText(
+      "Отредактированный вопрос Playwright E2E",
+    );
+    await expect(page.getByTestId("chat-message-user").nth(0)).toContainText(
+      "(изменено)",
+    );
+
+    // 3E. Delete first user message + verify persistence after reload
+    await page
+      .getByTestId("chat-message-user")
+      .nth(0)
+      .getByTestId("message-delete-btn")
+      .click();
+    await expect(page.getByTestId("chat-message-user")).toHaveCount(2);
+
+    await page.reload();
+    await page.getByTestId("assistant-toggle").click();
+    await expect(page.getByTestId("chat-message-user")).toHaveCount(2);
+    await expect(page.getByTestId("assistant-panel")).not.toContainText(
+      "Отредактированный вопрос Playwright E2E",
+    );
+  });
+
+  test("4. Админ-панель (/admin): вход, редактирование контента, база Q&A, модерация сообщений и очистка", async ({
+    page,
+  }) => {
+    ensureScreenshotDir();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/admin");
+
+    // Wrong password rejection
+    await page.getByTestId("admin-password-input").fill("wrong-password-123");
+    await page.getByTestId("admin-login-btn").click();
+    await expect(
+      page.getByText("Неверный пароль администратора"),
+    ).toBeVisible();
+
+    // Valid login
+    await page.getByTestId("admin-password-input").fill(ADMIN_PASSWORD);
+    await page.getByTestId("admin-login-btn").click();
+    await expect(page.getByTestId("admin-tab-content")).toBeVisible();
+
+    // Edit Hero headline -> check on "/" -> restore original
+    const headlineInput = page.getByTestId("admin-hero-headline");
+    const originalHeadline = await headlineInput.inputValue();
+    await headlineInput.fill("Контур Авто: тестовый заголовок E2E");
+    await page.getByTestId("admin-save-content").click();
+    await expect(page.getByTestId("admin-content-saved")).toBeVisible();
+
+    await page.goto("/");
+    await expect(page.locator("h1")).toHaveText(
+      "Контур Авто: тестовый заголовок E2E",
+    );
+
+    await page.goto("/admin");
+    await page.getByTestId("admin-hero-headline").fill(originalHeadline);
+    await page.getByTestId("admin-save-content").click();
+    await expect(page.getByTestId("admin-content-saved")).toBeVisible();
+
+    // Q&A Tab: check AI entry was saved + add custom admin Q&A + test via /api/chat + clean up
+    await page.getByTestId("admin-tab-qa").click();
+    const aiPanameraRow = page
+      .getByTestId("admin-qa-row")
+      .filter({ hasText: "Porsche Panamera 971" })
+      .first();
+    await expect(aiPanameraRow).toBeVisible();
+    await expect(aiPanameraRow).toContainText("AI");
+
+    const customQuestion =
+      "Сколько стоит мойка пакета радиаторов со снятием бампера?";
+    const customAnswer =
+      "Мойка пакета радиаторов со снятием бампера стоит 9 500 ₽ и занимает 4 часа.";
+
+    await page.getByTestId("admin-qa-question").fill(customQuestion);
+    await page.getByTestId("admin-qa-answer").fill(customAnswer);
+    await page.getByTestId("admin-qa-submit").click();
+
+    const customQaRow = page
+      .getByTestId("admin-qa-row")
+      .filter({ hasText: customQuestion })
+      .first();
+    await expect(customQaRow).toBeVisible();
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "verify-admin-qa.png"),
+      fullPage: false,
+    });
+
+    // Confirm assistant immediately serves the new admin Q&A entry from DB
+    const apiSessionId = `e2e_api_${Date.now()}`;
+    const chatApiRes = await page.request.post("/api/chat", {
+      data: {
+        sessionId: apiSessionId,
+        message: customQuestion,
+      },
+    });
+    expect(chatApiRes.ok()).toBe(true);
+    const chatApiData = (await chatApiRes.json()) as {
+      matchedFromDb: boolean;
+      assistantMessage: { content: string; source: string };
+    };
+    expect(chatApiData.matchedFromDb).toBe(true);
+    expect(chatApiData.assistantMessage.source).toBe("db");
+    expect(chatApiData.assistantMessage.content).toContain("9 500");
+
+    // Delete both test Q&A rows via Admin UI
+    await customQaRow.getByLabel("Удалить запись Q&A").click();
+    await expect(
+      page.getByTestId("admin-qa-row").filter({ hasText: customQuestion }),
+    ).toHaveCount(0);
+
+    await aiPanameraRow.getByLabel("Удалить запись Q&A").click();
+    await expect(
+      page.getByTestId("admin-qa-row").filter({ hasText: "Porsche Panamera 971" }),
+    ).toHaveCount(0);
+
+    // Reload /admin to verify fresh messages list in MessagesTab
+    await page.reload();
+    await page.getByTestId("admin-tab-messages").click();
+
+    const apiMsgRow = page
+      .getByTestId("admin-message-row")
+      .filter({ hasText: apiSessionId.slice(0, 14) })
+      .first();
+    await expect(apiMsgRow).toBeVisible();
+
+    // Edit a message in Admin UI
+    await apiMsgRow.getByLabel("Редактировать сообщение").click();
+    await apiMsgRow
+      .getByTestId("admin-message-edit-input")
+      .fill("Отредактировано админом E2E");
+    await apiMsgRow.getByTestId("admin-message-edit-save").click();
+    await expect(
+      page
+        .getByTestId("admin-message-row")
+        .filter({ hasText: "Отредактировано админом E2E" }),
+    ).toContainText("(изменено)");
+
+    // Delete all test chat messages (including any leftover e2e_api_ / Test 3 sessions)
+    const sessionPrefixes = [
+      browserChatSessionPrefix,
+      "e2e_api_",
+      "Porsche Panamera 971",
+    ].filter(Boolean);
+
+    for (const prefix of sessionPrefixes) {
+      while (
+        (await page
+          .getByTestId("admin-message-row")
+          .filter({ hasText: prefix })
+          .count()) > 0
+      ) {
+        await page
+          .getByTestId("admin-message-row")
+          .filter({ hasText: prefix })
+          .first()
+          .getByLabel("Удалить сообщение")
+          .click();
+        await page.waitForTimeout(150);
+      }
+    }
+
+    // Switch to Booking Requests sub-tab, verify & delete all test requests
+    await page.getByRole("button", { name: /Заявки на запись/ }).click();
+    const testRequestRow = page
+      .getByTestId("admin-request-row")
+      .filter({ hasText: "Тест Клиент E2E" })
+      .first();
+    await expect(testRequestRow).toBeVisible();
+
+    await testRequestRow.getByLabel("Статус заявки").selectOption("confirmed");
+
+    while (
+      (await page
+        .getByTestId("admin-request-row")
+        .filter({ hasText: "Тест Клиент E2E" })
+        .count()) > 0
+    ) {
+      await page
+        .getByTestId("admin-request-row")
+        .filter({ hasText: "Тест Клиент E2E" })
+        .first()
+        .getByLabel("Удалить заявку")
+        .click();
+      await page.waitForTimeout(150);
+    }
+    await expect(page.getByText("Тест Клиент E2E")).toHaveCount(0);
+  });
+});
