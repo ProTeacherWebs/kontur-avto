@@ -163,12 +163,16 @@ export function InspectionChecklistSection() {
       className="mx-auto max-w-[1360px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="max-w-[60ch] space-y-3">
+        <div className="flex items-center gap-3 text-[13px] font-medium text-[#98a4b8]">
+          <span className="font-mono-tabular text-[#7aa7ff]">03</span>
+          <span>Инструментальная карта</span>
+        </div>
         <TextReveal
           as="h2"
           text="Инструментальный контроль по 42 точкам"
-          className="font-display text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-[#edf1f7] sm:text-[34px]"
+          className="font-display text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-[#eef2f8] sm:text-[34px]"
         />
-        <p className="text-[15px] leading-[1.6] text-[#9aa5b8] sm:text-[16px]">
+        <p className="text-[15px] leading-[1.6] text-[#98a4b8] sm:text-[16px]">
           Выберите узел автомобиля, чтобы посмотреть контрольные допуски и
           измерительные приборы, которыми проверяем машину при каждой приёмке.
         </p>
@@ -177,7 +181,7 @@ export function InspectionChecklistSection() {
       <div
         role="tablist"
         aria-label="Узлы инструментального контроля"
-        className="mt-8 flex items-center gap-6 overflow-x-auto border-b border-[#edf1f7]/[0.08]"
+        className="mt-8 flex items-center gap-6 overflow-x-auto border-b border-[#eef2f8]/[0.08]"
       >
         {INSPECTION_ZONES.map((zone) => {
           const active = zone.id === currentZone.id;
@@ -191,8 +195,8 @@ export function InspectionChecklistSection() {
               onClick={() => setActiveZoneId(zone.id)}
               className={`relative shrink-0 pb-3.5 text-[14px] font-medium transition-colors duration-150 whitespace-nowrap ${
                 active
-                  ? "text-[#edf1f7]"
-                  : "text-[#6f7c92] hover:text-[#9aa5b8]"
+                  ? "text-[#eef2f8]"
+                  : "text-[#6c7a90] hover:text-[#98a4b8]"
               }`}
             >
               <span>{zone.label}</span>
@@ -219,29 +223,29 @@ export function InspectionChecklistSection() {
           className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12"
         >
           <div className="lg:col-span-5">
-            <SpotlightSurface className="h-full rounded-[12px] border border-[#edf1f7]/[0.1] bg-[#161c26] p-6 sm:p-7">
+            <SpotlightSurface className="h-full rounded-[12px] border border-[#eef2f8]/[0.1] bg-[#141b24] p-6 sm:p-7">
               <div className="flex h-full flex-col justify-between space-y-6">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-[8px] bg-[#1f2735] text-[#7aa7ff]">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-[8px] bg-[#1c2533] text-[#7aa7ff]">
                       <Gauge size={18} weight="regular" />
                     </span>
-                    <div className="flex items-center gap-3 font-mono-tabular text-[12px] text-[#6f7c92]">
+                    <div className="flex items-center gap-3 font-mono-tabular text-[12px] text-[#6c7a90]">
                       <span>{currentZone.pointsCount} точек</span>
                       <span>{currentZone.duration}</span>
                     </div>
                   </div>
 
-                  <h3 className="font-display text-[20px] font-medium tracking-[-0.015em] text-[#edf1f7]">
+                  <h3 className="font-display text-[20px] font-medium tracking-[-0.015em] text-[#eef2f8]">
                     {currentZone.label}
                   </h3>
 
-                  <p className="text-[14px] leading-[1.6] text-[#9aa5b8]">
+                  <p className="text-[14px] leading-[1.6] text-[#98a4b8]">
                     {currentZone.summary}
                   </p>
                 </div>
 
-                <div className="flex items-start gap-2.5 border-t border-[#edf1f7]/[0.08] pt-4 text-[13px] text-[#edf1f7]">
+                <div className="flex items-start gap-2.5 border-t border-[#eef2f8]/[0.08] pt-4 text-[13px] text-[#eef2f8]">
                   <Wrench
                     size={16}
                     weight="regular"
@@ -253,7 +257,7 @@ export function InspectionChecklistSection() {
             </SpotlightSurface>
           </div>
 
-          <div className="grid grid-cols-1 border-t border-[#edf1f7]/[0.08] sm:grid-cols-2 lg:col-span-7">
+          <div className="grid grid-cols-1 border-t border-[#eef2f8]/[0.08] sm:grid-cols-2 lg:col-span-7">
             {currentZone.checks.map((item, idx) => (
               <motion.div
                 key={item.name}
@@ -264,21 +268,21 @@ export function InspectionChecklistSection() {
                   delay: idx * 0.04,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="flex flex-col justify-between border-b border-[#edf1f7]/[0.08] py-5 sm:px-5 sm:odd:border-r"
+                className="flex flex-col justify-between border-b border-[#eef2f8]/[0.08] py-5 sm:px-5 sm:odd:border-r"
               >
                 <div className="flex items-start gap-2.5">
                   <CheckCircle
                     size={17}
                     weight="regular"
-                    className="mt-0.5 shrink-0 text-[#34c38f]"
+                    className="mt-0.5 shrink-0 text-[#22c55e]"
                   />
-                  <div className="text-[14px] leading-[1.45] font-medium text-[#edf1f7]">
+                  <div className="text-[14px] leading-[1.45] font-medium text-[#eef2f8]">
                     {item.name}
                   </div>
                 </div>
 
                 <div className="mt-4 flex items-center justify-between gap-2 pt-2">
-                  <span className="text-[12px] text-[#6f7c92]">
+                  <span className="text-[12px] text-[#6c7a90]">
                     {item.tool}
                   </span>
                   <span className="font-mono-tabular text-[12px] text-[#7aa7ff]">

@@ -1,24 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --bg-deepest: #0b0e13;
-  --bg-page: #10141b;
-  --bg-card: #161c26;
-  --bg-raised: #1f2735;
-  --border-hairline: rgba(237, 241, 247, 0.08);
-  --border-strong: rgba(237, 241, 247, 0.16);
-  --text-primary: #edf1f7;
-  --text-secondary: #9aa5b8;
-  --text-muted: #6f7c92;
+  --bg-deepest: #090c10;
+  --bg-page: #0e131a;
+  --bg-card: #141b24;
+  --bg-raised: #1c2533;
+  --border-hairline: rgba(238, 242, 248, 0.09);
+  --border-strong: rgba(238, 242, 248, 0.18);
+  --text-primary: #eef2f8;
+  --text-secondary: #98a4b8;
+  --text-muted: #6c7a90;
   --accent: #2563eb;
   --accent-hover: #3b82f6;
   --accent-soft: #7aa7ff;
-  --status-ok: #34c38f;
-  --status-error: #f0565c;
+  --status-ok: #22c55e;
+  --status-error: #ef4444;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 680ms;
+  --dur-slow: 1100ms;
+  --stagger-char: 18ms;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   color-scheme: dark;
   background-color: var(--bg-page);
 }
@@ -46,13 +53,80 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-::selection {
-  background-color: rgba(37, 99, 235, 0.3);
-  color: #edf1f7;
+.swiss-grid-bg {
+  background-image: linear-gradient(
+    to right,
+    rgba(238, 242, 248, 0.025) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
+}
+
+.roll {
+  --roll-lh: 1.25em;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.roll__label {
+  display: inline-flex;
+  overflow: clip;
+  line-height: var(--roll-lh);
+  block-size: var(--roll-lh);
+}
+
+.roll__char {
+  display: inline-block;
+  text-shadow: 0 var(--roll-lh) currentColor;
+  transition: translate var(--dur-base) var(--ease-out-expo);
+  transition-delay: calc(var(--i) * var(--stagger-char));
+}
+
+.roll--accent .roll__char {
+  position: relative;
+  text-shadow: none;
+}
+
+.roll--accent .roll__char::after {
+  content: attr(data-char) / "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 100%;
+  color: var(--accent-soft);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .roll:hover .roll__char,
+  .roll:focus-visible .roll__char {
+    translate: 0 calc(-1 * var(--roll-lh));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .roll:hover,
+  .roll:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
   }
+}
+
+.wordmark-wrap {
+  container-type: inline-size;
+  overflow: clip;
+  width: 100%;
+}
+
+.wordmark {
+  display: block;
+  font-size: clamp(26px, calc(100cqi / 11.4), 124px);
+  line-height: 0.92;
+  white-space: nowrap;
+  letter-spacing: -0.04em;
+}
+
+::selection {
+  background-color: rgba(37, 99, 235, 0.3);
+  color: #eef2f8;
 }

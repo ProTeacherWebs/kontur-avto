@@ -40,7 +40,7 @@ export default function RootLayout({
       lang="ru"
       className={`${unbounded.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} dark`}
     >
-      <body className="min-h-[100dvh] bg-[#10141b] text-[#edf1f7] antialiased">
+      <body className="min-h-[100dvh] bg-[#0e131a] text-[#eef2f8] antialiased">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

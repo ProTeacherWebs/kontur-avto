@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useRef } from "react";
+import { Fragment, useRef, useSyncExternalStore } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 
 type TextRevealTag = "h1" | "h2" | "h3" | "p" | "span";
@@ -15,6 +15,7 @@ interface TextRevealProps {
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const emptySubscribe = () => () => {};
 
 export function TextReveal({
   text,
@@ -25,23 +26,29 @@ export function TextReveal({
   triggerOnMount = false,
 }: TextRevealProps) {
   const prefersReducedMotion = useReducedMotion();
+  const hydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
   const triggerRef = useRef<HTMLSpanElement>(null);
   const isInView = useInView(triggerRef, { once: true, amount: "some" });
   const words = text.trim().split(/\s+/);
   const Tag = as;
 
-  if (prefersReducedMotion || words.length === 0) {
+  if (words.length === 0) {
     return <Tag className={className}>{text}</Tag>;
   }
 
-  const shouldReveal = triggerOnMount || isInView;
+  const reduced = hydrated && Boolean(prefersReducedMotion);
+  const shouldReveal = triggerOnMount || isInView || reduced;
   const hiddenState = triggerOnMount
     ? { opacity: 0, y: "100%" }
     : { opacity: 0.12, y: "65%" };
 
   return (
-    <Tag className={className}>
-      <span ref={triggerRef} className="inline">
+    <Tag className={className} aria-label={text}>
+      <span ref={triggerRef} className="inline" aria-hidden="true">
         {words.map((word, idx) => (
           <Fragment key={`${word}-${idx}`}>
             <span className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]">
@@ -50,8 +57,8 @@ export function TextReveal({
                 initial={hiddenState}
                 animate={shouldReveal ? { opacity: 1, y: "0%" } : hiddenState}
                 transition={{
-                  duration: 0.48,
-                  delay: delay + idx * stagger,
+                  duration: reduced ? 0 : 0.48,
+                  delay: reduced ? 0 : delay + idx * stagger,
                   ease: EASE,
                 }}
               >

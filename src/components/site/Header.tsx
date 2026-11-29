@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { List, X } from "@phosphor-icons/react";
 import { MagneticButton } from "@/components/motion/MagneticButton";
+import { RollLink } from "@/components/motion/RollLink";
 
 interface HeaderProps {
   brandName: string;
@@ -30,15 +31,15 @@ export function Header({ brandName, primaryCta }: HeaderProps) {
   });
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#edf1f7]/[0.08] bg-[#10141b]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#eef2f8]/[0.09] bg-[#0e131a]/90 backdrop-blur-md">
       <div className="mx-auto flex h-[68px] max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="inline-flex items-center gap-3 text-[#edf1f7] transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563eb]"
+          className="inline-flex items-center gap-3 text-[#eef2f8] transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563eb]"
         >
           <span
             aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-[8px] border border-[#edf1f7]/[0.16] bg-[#161c26]"
+            className="flex h-8 w-8 items-center justify-center rounded-[8px] border border-[#eef2f8]/[0.16] bg-[#141b24]"
           >
             <svg
               width="16"
@@ -53,7 +54,7 @@ export function Header({ brandName, primaryCta }: HeaderProps) {
                 width="12"
                 height="12"
                 rx="2"
-                stroke="#edf1f7"
+                stroke="#eef2f8"
                 strokeWidth="1.5"
               />
               <path
@@ -74,20 +75,20 @@ export function Header({ brandName, primaryCta }: HeaderProps) {
           className="hidden items-center gap-6 lg:flex"
         >
           {NAV_LINKS.map((item) => (
-            <a
+            <RollLink
               key={item.href}
               href={item.href}
-              className="text-[14px] font-normal text-[#9aa5b8] transition-colors duration-150 hover:text-[#edf1f7] whitespace-nowrap"
-            >
-              {item.label}
-            </a>
+              label={item.label}
+              accent
+              className="text-[14px] font-normal text-[#98a4b8] whitespace-nowrap hover:text-[#eef2f8]"
+            />
           ))}
         </nav>
 
         <div className="hidden items-center lg:flex">
           <MagneticButton
             href="#booking"
-            className="inline-flex h-9 items-center justify-center rounded-[8px] bg-[#edf1f7] px-4 text-[14px] font-medium text-[#0b0e13] transition-colors duration-150 hover:bg-white whitespace-nowrap"
+            className="inline-flex h-9 items-center justify-center rounded-[8px] bg-[#eef2f8] px-4 text-[14px] font-medium text-[#090c10] transition-colors duration-150 hover:bg-white whitespace-nowrap"
           >
             {primaryCta}
           </MagneticButton>
@@ -98,7 +99,7 @@ export function Header({ brandName, primaryCta }: HeaderProps) {
           aria-label={mobileOpen ? "Закрыть меню" : "Открыть меню"}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#edf1f7]/[0.14] bg-[#161c26] text-[#edf1f7] transition-colors duration-150 hover:bg-[#1f2735] lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#eef2f8]/[0.14] bg-[#141b24] text-[#eef2f8] transition-colors duration-150 hover:bg-[#1c2533] lg:hidden"
         >
           {mobileOpen ? (
             <X size={18} weight="regular" />
@@ -114,8 +115,8 @@ export function Header({ brandName, primaryCta }: HeaderProps) {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="border-t border-[#edf1f7]/[0.08] bg-[#161c26] px-4 py-4 lg:hidden"
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="border-t border-[#eef2f8]/[0.09] bg-[#141b24] px-4 py-4 lg:hidden"
           >
             <nav className="flex flex-col gap-1">
               {NAV_LINKS.map((item) => (
@@ -123,7 +124,7 @@ export function Header({ brandName, primaryCta }: HeaderProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-[8px] px-3 py-2.5 text-[15px] text-[#edf1f7] transition-colors hover:bg-[#1f2735]"
+                  className="rounded-[8px] px-3 py-2.5 text-[15px] text-[#eef2f8] transition-colors hover:bg-[#1c2533]"
                 >
                   {item.label}
                 </a>

@@ -51,13 +51,11 @@ export function SpotlightSurface({
       onPointerLeave={handlePointerLeave}
       className={`group/spotlight relative overflow-hidden ${className}`}
     >
-      {!prefersReducedMotion ? (
-        <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300 group-hover/spotlight:opacity-100"
-          style={{ background }}
-        />
-      ) : null}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300 motion-safe:group-hover/spotlight:opacity-100"
+        style={{ background }}
+      />
       <div className="relative z-10">{children}</div>
     </div>
   );

@@ -18,31 +18,35 @@ export function FaqSection({ entries }: FaqSectionProps) {
   return (
     <section
       id="faq"
-      className="border-t border-[#edf1f7]/[0.08] bg-[#10141b]"
+      className="border-t border-[#eef2f8]/[0.09] bg-[#0e131a]"
     >
       <div className="mx-auto max-w-[1360px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-5 lg:col-span-5">
+            <div className="flex items-center gap-3 text-[13px] font-medium text-[#98a4b8]">
+              <span className="font-mono-tabular text-[#7aa7ff]">07</span>
+              <span>Справка сервиса</span>
+            </div>
             <TextReveal
               as="h2"
               text="Частые вопросы по регламенту и гарантии"
-              className="font-display text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-[#edf1f7] sm:text-[34px]"
+              className="font-display text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-[#eef2f8] sm:text-[34px]"
             />
-            <p className="max-w-[46ch] text-[15px] leading-[1.6] text-[#9aa5b8]">
+            <p className="max-w-[46ch] text-[15px] leading-[1.6] text-[#98a4b8]">
               Ответы обновляются напрямую из базы сервиса. Если вашего вопроса
               нет в списке, спросите мастера-консультанта в правом нижнем углу.
             </p>
             <button
               type="button"
               onClick={() => dispatchAskAssistant("")}
-              className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#edf1f7]/[0.14] bg-[#161c26] px-4 text-[13px] font-medium text-[#edf1f7] transition-colors hover:border-[#2563eb] hover:bg-[#1f2735]"
+              className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#eef2f8]/[0.16] bg-[#141b24] px-4 text-[13px] font-medium text-[#eef2f8] transition-colors hover:border-[#2563eb] hover:bg-[#1c2533]"
             >
               <ChatCenteredText size={16} weight="regular" />
               <span>Спросить мастера-консультанта</span>
             </button>
           </div>
 
-          <div className="divide-y divide-[#edf1f7]/[0.08] border-y border-[#edf1f7]/[0.08] lg:col-span-7">
+          <div className="divide-y divide-[#eef2f8]/[0.08] border-y border-[#eef2f8]/[0.08] lg:col-span-7">
             {items.map((entry) => {
               const isOpen = openId === entry.id;
               return (
@@ -54,7 +58,7 @@ export function FaqSection({ entries }: FaqSectionProps) {
                     onClick={() =>
                       setOpenId((prev) => (prev === entry.id ? null : entry.id))
                     }
-                    className="flex w-full items-center justify-between gap-4 px-2 py-5 text-left text-[15px] font-medium text-[#edf1f7] transition-colors hover:bg-[#161c26]/55 sm:px-3"
+                    className="flex w-full items-center justify-between gap-4 px-2 py-5 text-left text-[15px] font-medium text-[#eef2f8] transition-colors hover:bg-[#141b24]/55 sm:px-3"
                   >
                     <span>{entry.question}</span>
                     <motion.span
@@ -79,7 +83,7 @@ export function FaqSection({ entries }: FaqSectionProps) {
                         }}
                         className="overflow-hidden"
                       >
-                        <div className="px-2 pb-5 text-[14px] leading-[1.6] text-[#9aa5b8] sm:px-3">
+                        <div className="px-2 pb-5 text-[14px] leading-[1.6] text-[#98a4b8] sm:px-3">
                           {entry.answer}
                         </div>
                       </motion.div>

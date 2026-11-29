@@ -118,27 +118,27 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#edf1f7]/[0.08] pb-4">
-        <h1 className="text-[24px] font-medium tracking-[-0.02em] text-[#edf1f7]">
+      <div className="border-b border-[#eef2f8]/[0.08] pb-4">
+        <h1 className="text-[24px] font-medium tracking-[-0.02em] text-[#eef2f8]">
           Услуги и прайс-лист
         </h1>
-        <p className="mt-1 text-[13px] text-[#6f7c92]">
+        <p className="mt-1 text-[13px] text-[#6c7a90]">
           Изменения сразу отражаются на главной странице и в контексте
           AI-ассистента
         </p>
       </div>
 
       {error && (
-        <div className="rounded-[8px] border border-[#f0565c]/40 bg-[#f0565c]/10 px-4 py-2.5 text-[13px] text-[#edf1f7]">
+        <div className="rounded-[8px] border border-[#ef4444]/40 bg-[#ef4444]/10 px-4 py-2.5 text-[13px] text-[#eef2f8]">
           {error}
         </div>
       )}
 
       <form
         onSubmit={handleCreate}
-        className="space-y-4 rounded-[14px] border border-[#edf1f7]/[0.08] bg-[#161c26] p-6"
+        className="space-y-4 rounded-[14px] border border-[#eef2f8]/[0.08] bg-[#141b24] p-6"
       >
-        <h2 className="text-[16px] font-medium text-[#edf1f7]">
+        <h2 className="text-[16px] font-medium text-[#eef2f8]">
           Добавить услугу
         </h2>
 
@@ -146,7 +146,7 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
           <div className="flex flex-col gap-1.5 md:col-span-2">
             <label
               htmlFor="new-service-title"
-              className="text-[12px] text-[#9aa5b8]"
+              className="text-[12px] text-[#98a4b8]"
             >
               Название
             </label>
@@ -157,14 +157,14 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Замена тормозной жидкости"
-              className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] placeholder:text-[#6f7c92] focus:border-[#2563eb] focus:outline-none"
+              className="h-10 rounded-[8px] border border-[#eef2f8]/[0.12] bg-[#1c2533] px-3 text-[14px] text-[#eef2f8] placeholder:text-[#6c7a90] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="new-service-cat"
-              className="text-[12px] text-[#9aa5b8]"
+              className="text-[12px] text-[#98a4b8]"
             >
               Категория
             </label>
@@ -172,7 +172,7 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
               id="new-service-cat"
               value={category}
               onChange={(e) => setCategory(e.target.value as ServiceCategory)}
-              className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
+              className="h-10 rounded-[8px] border border-[#eef2f8]/[0.12] bg-[#1c2533] px-3 text-[14px] text-[#eef2f8] focus:border-[#2563eb] focus:outline-none"
             >
               {CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -186,7 +186,7 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="new-service-price"
-                className="text-[12px] text-[#9aa5b8]"
+                className="text-[12px] text-[#98a4b8]"
               >
                 Цена от, ₽
               </label>
@@ -197,14 +197,14 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
                 min={0}
                 value={priceFrom}
                 onChange={(e) => setPriceFrom(e.target.value)}
-                className="font-mono-tabular h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
+                className="font-mono-tabular h-10 rounded-[8px] border border-[#eef2f8]/[0.12] bg-[#1c2533] px-3 text-[14px] text-[#eef2f8] focus:border-[#2563eb] focus:outline-none"
               />
             </div>
 
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="new-service-duration"
-                className="text-[12px] text-[#9aa5b8]"
+                className="text-[12px] text-[#98a4b8]"
               >
                 Время
               </label>
@@ -214,7 +214,7 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
                 required
                 value={duration}
                 onChange={(e) => setDuration(e.target.value)}
-                className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
+                className="h-10 rounded-[8px] border border-[#eef2f8]/[0.12] bg-[#1c2533] px-3 text-[14px] text-[#eef2f8] focus:border-[#2563eb] focus:outline-none"
               />
             </div>
           </div>
@@ -223,7 +223,7 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="new-service-desc"
-            className="text-[12px] text-[#9aa5b8]"
+            className="text-[12px] text-[#98a4b8]"
           >
             Описание работ
           </label>
@@ -234,14 +234,14 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Аппаратная замена с прокачкой контура и проверкой герметичности"
-            className="rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] p-3 text-[14px] text-[#edf1f7] placeholder:text-[#6f7c92] focus:border-[#2563eb] focus:outline-none"
+            className="rounded-[8px] border border-[#eef2f8]/[0.12] bg-[#1c2533] p-3 text-[14px] text-[#eef2f8] placeholder:text-[#6c7a90] focus:border-[#2563eb] focus:outline-none"
           />
         </div>
 
         <button
           type="submit"
           disabled={creating}
-          className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#edf1f7] px-4 text-[14px] font-medium text-[#10141b] transition-colors hover:bg-white disabled:opacity-60"
+          className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#eef2f8] px-4 text-[14px] font-medium text-[#0e131a] transition-colors hover:bg-white disabled:opacity-60"
         >
           <Plus size={16} weight="regular" />
           <span>{creating ? "Добавление..." : "Добавить услугу"}</span>
@@ -254,7 +254,7 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
           return (
             <div
               key={service.id}
-              className="rounded-[12px] border border-[#edf1f7]/[0.08] bg-[#161c26] p-5"
+              className="rounded-[12px] border border-[#eef2f8]/[0.08] bg-[#141b24] p-5"
             >
               {isEditing ? (
                 <div className="space-y-3">
@@ -265,7 +265,7 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
                       onChange={(e) =>
                         setEditDraft((d) => ({ ...d, title: e.target.value }))
                       }
-                      className="h-9 rounded-[6px] border border-[#edf1f7]/[0.14] bg-[#1f2735] px-2.5 text-[14px] text-[#edf1f7] md:col-span-2"
+                      className="h-9 rounded-[6px] border border-[#eef2f8]/[0.14] bg-[#1c2533] px-2.5 text-[14px] text-[#eef2f8] md:col-span-2"
                     />
                     <select
                       value={editDraft.category ?? service.category}
@@ -275,7 +275,7 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
                           category: e.target.value as ServiceCategory,
                         }))
                       }
-                      className="h-9 rounded-[6px] border border-[#edf1f7]/[0.14] bg-[#1f2735] px-2.5 text-[14px] text-[#edf1f7]"
+                      className="h-9 rounded-[6px] border border-[#eef2f8]/[0.14] bg-[#1c2533] px-2.5 text-[14px] text-[#eef2f8]"
                     >
                       {CATEGORIES.map((c) => (
                         <option key={c} value={c}>
@@ -293,7 +293,7 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
                             priceFrom: Number(e.target.value),
                           }))
                         }
-                        className="font-mono-tabular h-9 rounded-[6px] border border-[#edf1f7]/[0.14] bg-[#1f2735] px-2.5 text-[14px] text-[#edf1f7]"
+                        className="font-mono-tabular h-9 rounded-[6px] border border-[#eef2f8]/[0.14] bg-[#1c2533] px-2.5 text-[14px] text-[#eef2f8]"
                       />
                       <input
                         type="text"
@@ -304,7 +304,7 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
                             duration: e.target.value,
                           }))
                         }
-                        className="h-9 rounded-[6px] border border-[#edf1f7]/[0.14] bg-[#1f2735] px-2.5 text-[14px] text-[#edf1f7]"
+                        className="h-9 rounded-[6px] border border-[#eef2f8]/[0.14] bg-[#1c2533] px-2.5 text-[14px] text-[#eef2f8]"
                       />
                     </div>
                   </div>
@@ -317,7 +317,7 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
                         description: e.target.value,
                       }))
                     }
-                    className="w-full rounded-[6px] border border-[#edf1f7]/[0.14] bg-[#1f2735] p-2.5 text-[13px] text-[#edf1f7]"
+                    className="w-full rounded-[6px] border border-[#eef2f8]/[0.14] bg-[#1c2533] p-2.5 text-[13px] text-[#eef2f8]"
                   />
                   <div className="flex items-center justify-end gap-2">
                     <button
@@ -326,7 +326,7 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
                         setEditingId(null);
                         setEditDraft({});
                       }}
-                      className="inline-flex h-8 items-center gap-1 rounded-[6px] border border-[#edf1f7]/[0.12] px-3 text-[13px] text-[#9aa5b8] hover:text-[#edf1f7]"
+                      className="inline-flex h-8 items-center gap-1 rounded-[6px] border border-[#eef2f8]/[0.12] px-3 text-[13px] text-[#98a4b8] hover:text-[#eef2f8]"
                     >
                       <X size={14} weight="regular" />
                       <span>Отмена</span>
@@ -348,14 +348,14 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
                       <span className="font-mono-tabular text-[12px] text-[#7aa7ff]">
                         {service.category}
                       </span>
-                      <span className="font-mono-tabular text-[12px] text-[#6f7c92]">
+                      <span className="font-mono-tabular text-[12px] text-[#6c7a90]">
                         от {new Intl.NumberFormat("ru-RU").format(service.priceFrom)} ₽, {service.duration}
                       </span>
                     </div>
-                    <h3 className="text-[16px] font-medium text-[#edf1f7]">
+                    <h3 className="text-[16px] font-medium text-[#eef2f8]">
                       {service.title}
                     </h3>
-                    <p className="text-[13px] leading-[1.5] text-[#9aa5b8]">
+                    <p className="text-[13px] leading-[1.5] text-[#98a4b8]">
                       {service.description}
                     </p>
                   </div>
@@ -368,7 +368,7 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
                         setEditingId(service.id);
                         setEditDraft(service);
                       }}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#edf1f7]/[0.1] bg-[#1f2735] text-[#9aa5b8] hover:text-[#edf1f7]"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#eef2f8]/[0.1] bg-[#1c2533] text-[#98a4b8] hover:text-[#eef2f8]"
                     >
                       <PencilSimple size={15} weight="regular" />
                     </button>
@@ -376,7 +376,7 @@ export function ServicesTab({ services, onChange }: ServicesTabProps) {
                       type="button"
                       aria-label="Удалить услугу"
                       onClick={() => void handleDelete(service.id)}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#edf1f7]/[0.1] bg-[#1f2735] text-[#9aa5b8] hover:text-[#f0565c]"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#eef2f8]/[0.1] bg-[#1c2533] text-[#98a4b8] hover:text-[#ef4444]"
                     >
                       <Trash size={15} weight="regular" />
                     </button>

@@ -101,26 +101,26 @@ export function ReviewsTab({ reviews, onChange }: ReviewsTabProps) {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#edf1f7]/[0.08] pb-4">
-        <h1 className="text-[24px] font-medium tracking-[-0.02em] text-[#edf1f7]">
+      <div className="border-b border-[#eef2f8]/[0.08] pb-4">
+        <h1 className="text-[24px] font-medium tracking-[-0.02em] text-[#eef2f8]">
           Отзывы владельцев
         </h1>
-        <p className="mt-1 text-[13px] text-[#6f7c92]">
+        <p className="mt-1 text-[13px] text-[#6c7a90]">
           Публикуются на главной странице сервиса
         </p>
       </div>
 
       {error && (
-        <div className="rounded-[8px] border border-[#f0565c]/40 bg-[#f0565c]/10 px-4 py-2.5 text-[13px] text-[#edf1f7]">
+        <div className="rounded-[8px] border border-[#ef4444]/40 bg-[#ef4444]/10 px-4 py-2.5 text-[13px] text-[#eef2f8]">
           {error}
         </div>
       )}
 
       <form
         onSubmit={handleCreate}
-        className="space-y-4 rounded-[14px] border border-[#edf1f7]/[0.08] bg-[#161c26] p-6"
+        className="space-y-4 rounded-[14px] border border-[#eef2f8]/[0.08] bg-[#141b24] p-6"
       >
-        <h2 className="text-[16px] font-medium text-[#edf1f7]">
+        <h2 className="text-[16px] font-medium text-[#eef2f8]">
           Добавить отзыв
         </h2>
 
@@ -128,7 +128,7 @@ export function ReviewsTab({ reviews, onChange }: ReviewsTabProps) {
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="rev-author"
-              className="text-[12px] text-[#9aa5b8]"
+              className="text-[12px] text-[#98a4b8]"
             >
               Имя клиента
             </label>
@@ -139,12 +139,12 @@ export function ReviewsTab({ reviews, onChange }: ReviewsTabProps) {
               value={authorName}
               onChange={(e) => setAuthorName(e.target.value)}
               placeholder="Сергей Морозов"
-              className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] placeholder:text-[#6f7c92] focus:border-[#2563eb] focus:outline-none"
+              className="h-10 rounded-[8px] border border-[#eef2f8]/[0.12] bg-[#1c2533] px-3 text-[14px] text-[#eef2f8] placeholder:text-[#6c7a90] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="rev-car" className="text-[12px] text-[#9aa5b8]">
+            <label htmlFor="rev-car" className="text-[12px] text-[#98a4b8]">
               Модель автомобиля
             </label>
             <input
@@ -154,12 +154,12 @@ export function ReviewsTab({ reviews, onChange }: ReviewsTabProps) {
               value={carModel}
               onChange={(e) => setCarModel(e.target.value)}
               placeholder="Porsche Macan S"
-              className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] placeholder:text-[#6f7c92] focus:border-[#2563eb] focus:outline-none"
+              className="h-10 rounded-[8px] border border-[#eef2f8]/[0.12] bg-[#1c2533] px-3 text-[14px] text-[#eef2f8] placeholder:text-[#6c7a90] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="rev-work" className="text-[12px] text-[#9aa5b8]">
+            <label htmlFor="rev-work" className="text-[12px] text-[#98a4b8]">
               Выполненная работа
             </label>
             <input
@@ -169,13 +169,13 @@ export function ReviewsTab({ reviews, onChange }: ReviewsTabProps) {
               value={serviceDone}
               onChange={(e) => setServiceDone(e.target.value)}
               placeholder="ТО и диагностика ходовой"
-              className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] placeholder:text-[#6f7c92] focus:border-[#2563eb] focus:outline-none"
+              className="h-10 rounded-[8px] border border-[#eef2f8]/[0.12] bg-[#1c2533] px-3 text-[14px] text-[#eef2f8] placeholder:text-[#6c7a90] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="rev-quote" className="text-[12px] text-[#9aa5b8]">
+          <label htmlFor="rev-quote" className="text-[12px] text-[#98a4b8]">
             Текст отзыва
           </label>
           <textarea
@@ -185,14 +185,14 @@ export function ReviewsTab({ reviews, onChange }: ReviewsTabProps) {
             value={quote}
             onChange={(e) => setQuote(e.target.value)}
             placeholder="Краткий отзыв клиента по итогам визита"
-            className="rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] p-3 text-[14px] text-[#edf1f7] placeholder:text-[#6f7c92] focus:border-[#2563eb] focus:outline-none"
+            className="rounded-[8px] border border-[#eef2f8]/[0.12] bg-[#1c2533] p-3 text-[14px] text-[#eef2f8] placeholder:text-[#6c7a90] focus:border-[#2563eb] focus:outline-none"
           />
         </div>
 
         <button
           type="submit"
           disabled={creating}
-          className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#edf1f7] px-4 text-[14px] font-medium text-[#10141b] transition-colors hover:bg-white disabled:opacity-60"
+          className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#eef2f8] px-4 text-[14px] font-medium text-[#0e131a] transition-colors hover:bg-white disabled:opacity-60"
         >
           <Plus size={16} weight="regular" />
           <span>{creating ? "Сохранение..." : "Добавить отзыв"}</span>
@@ -205,7 +205,7 @@ export function ReviewsTab({ reviews, onChange }: ReviewsTabProps) {
           return (
             <div
               key={review.id}
-              className="rounded-[12px] border border-[#edf1f7]/[0.08] bg-[#161c26] p-5"
+              className="rounded-[12px] border border-[#eef2f8]/[0.08] bg-[#141b24] p-5"
             >
               {isEditing ? (
                 <div className="space-y-3">
@@ -219,7 +219,7 @@ export function ReviewsTab({ reviews, onChange }: ReviewsTabProps) {
                           authorName: e.target.value,
                         }))
                       }
-                      className="h-9 rounded-[6px] border border-[#edf1f7]/[0.14] bg-[#1f2735] px-2.5 text-[14px] text-[#edf1f7]"
+                      className="h-9 rounded-[6px] border border-[#eef2f8]/[0.14] bg-[#1c2533] px-2.5 text-[14px] text-[#eef2f8]"
                     />
                     <input
                       type="text"
@@ -230,7 +230,7 @@ export function ReviewsTab({ reviews, onChange }: ReviewsTabProps) {
                           carModel: e.target.value,
                         }))
                       }
-                      className="h-9 rounded-[6px] border border-[#edf1f7]/[0.14] bg-[#1f2735] px-2.5 text-[14px] text-[#edf1f7]"
+                      className="h-9 rounded-[6px] border border-[#eef2f8]/[0.14] bg-[#1c2533] px-2.5 text-[14px] text-[#eef2f8]"
                     />
                     <input
                       type="text"
@@ -241,7 +241,7 @@ export function ReviewsTab({ reviews, onChange }: ReviewsTabProps) {
                           serviceDone: e.target.value,
                         }))
                       }
-                      className="h-9 rounded-[6px] border border-[#edf1f7]/[0.14] bg-[#1f2735] px-2.5 text-[14px] text-[#edf1f7]"
+                      className="h-9 rounded-[6px] border border-[#eef2f8]/[0.14] bg-[#1c2533] px-2.5 text-[14px] text-[#eef2f8]"
                     />
                   </div>
                   <textarea
@@ -250,7 +250,7 @@ export function ReviewsTab({ reviews, onChange }: ReviewsTabProps) {
                     onChange={(e) =>
                       setEditDraft((d) => ({ ...d, quote: e.target.value }))
                     }
-                    className="w-full rounded-[6px] border border-[#edf1f7]/[0.14] bg-[#1f2735] p-2.5 text-[13px] text-[#edf1f7]"
+                    className="w-full rounded-[6px] border border-[#eef2f8]/[0.14] bg-[#1c2533] p-2.5 text-[13px] text-[#eef2f8]"
                   />
                   <div className="flex justify-end gap-2">
                     <button
@@ -259,7 +259,7 @@ export function ReviewsTab({ reviews, onChange }: ReviewsTabProps) {
                         setEditingId(null);
                         setEditDraft({});
                       }}
-                      className="inline-flex h-8 items-center gap-1 rounded-[6px] border border-[#edf1f7]/[0.12] px-3 text-[13px] text-[#9aa5b8] hover:text-[#edf1f7]"
+                      className="inline-flex h-8 items-center gap-1 rounded-[6px] border border-[#eef2f8]/[0.12] px-3 text-[13px] text-[#98a4b8] hover:text-[#eef2f8]"
                     >
                       <X size={14} weight="regular" />
                       <span>Отмена</span>
@@ -277,11 +277,11 @@ export function ReviewsTab({ reviews, onChange }: ReviewsTabProps) {
               ) : (
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                   <div className="space-y-1.5">
-                    <div className="font-mono-tabular text-[12px] text-[#6f7c92]">
+                    <div className="font-mono-tabular text-[12px] text-[#6c7a90]">
                       {review.authorName}, {review.carModel},{" "}
                       {review.serviceDone}
                     </div>
-                    <p className="text-[14px] leading-[1.55] text-[#edf1f7]">
+                    <p className="text-[14px] leading-[1.55] text-[#eef2f8]">
                       «{review.quote}»
                     </p>
                   </div>
@@ -293,7 +293,7 @@ export function ReviewsTab({ reviews, onChange }: ReviewsTabProps) {
                         setEditingId(review.id);
                         setEditDraft(review);
                       }}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#edf1f7]/[0.1] bg-[#1f2735] text-[#9aa5b8] hover:text-[#edf1f7]"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#eef2f8]/[0.1] bg-[#1c2533] text-[#98a4b8] hover:text-[#eef2f8]"
                     >
                       <PencilSimple size={15} weight="regular" />
                     </button>
@@ -301,7 +301,7 @@ export function ReviewsTab({ reviews, onChange }: ReviewsTabProps) {
                       type="button"
                       aria-label="Удалить отзыв"
                       onClick={() => void handleDelete(review.id)}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#edf1f7]/[0.1] bg-[#1f2735] text-[#9aa5b8] hover:text-[#f0565c]"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#eef2f8]/[0.1] bg-[#1c2533] text-[#98a4b8] hover:text-[#ef4444]"
                     >
                       <Trash size={15} weight="regular" />
                     </button>

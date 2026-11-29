@@ -3,11 +3,21 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { RollLink } from "@/components/motion/RollLink";
 
 interface FooterProps {
   brandName: string;
   address: string;
 }
+
+const FOOTER_LINKS = [
+  { href: "#services", label: "Услуги" },
+  { href: "#calculator", label: "Калькулятор" },
+  { href: "#inspection", label: "Контроль" },
+  { href: "#process", label: "Этапы" },
+  { href: "#faq", label: "Вопросы" },
+  { href: "#booking", label: "Контакты" },
+];
 
 export function Footer({ brandName, address }: FooterProps) {
   const router = useRouter();
@@ -24,50 +34,43 @@ export function Footer({ brandName, address }: FooterProps) {
   }, [router]);
 
   return (
-    <footer className="border-t border-[#edf1f7]/[0.08] bg-[#0b0e13]">
-      <div className="mx-auto flex max-w-[1360px] flex-col gap-4 px-4 py-8 text-[13px] text-[#6f7c92] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="font-display text-[13px] font-medium text-[#edf1f7]">
-            {brandName}
-          </span>
-          <span>{address}</span>
-          <Link
-            href="/admin"
-            data-testid="hidden-admin-link"
-            aria-label="Служебный вход"
-            title="Служебный вход"
-            className="inline-block h-2 w-2 rounded-full bg-[#edf1f7]/[0.08] transition-colors duration-200 hover:bg-[#2563eb] focus-visible:bg-[#2563eb] focus-visible:outline-none"
-          />
+    <footer className="border-t border-[#eef2f8]/[0.09] bg-[#090c10]">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+        <div className="wordmark-wrap border-b border-[#eef2f8]/[0.07] py-8 sm:py-10">
+          <div
+            aria-hidden="true"
+            className="wordmark font-display font-medium uppercase text-[#eef2f8]/[0.9] select-none"
+          >
+            {brandName.toUpperCase()}
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6">
-          <a
-            href="#services"
-            className="transition-colors hover:text-[#edf1f7]"
-          >
-            Услуги
-          </a>
-          <a
-            href="#calculator"
-            className="transition-colors hover:text-[#edf1f7]"
-          >
-            Калькулятор
-          </a>
-          <a
-            href="#inspection"
-            className="transition-colors hover:text-[#edf1f7]"
-          >
-            Контроль
-          </a>
-          <a href="#process" className="transition-colors hover:text-[#edf1f7]">
-            Этапы
-          </a>
-          <a href="#faq" className="transition-colors hover:text-[#edf1f7]">
-            Вопросы
-          </a>
-          <a href="#booking" className="transition-colors hover:text-[#edf1f7]">
-            Контакты
-          </a>
+        <div className="flex flex-col gap-4 py-7 text-[13px] text-[#6c7a90] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="font-display text-[13px] font-medium text-[#eef2f8]">
+              {brandName}
+            </span>
+            <span>{address}</span>
+            <Link
+              href="/admin"
+              data-testid="hidden-admin-link"
+              aria-label="Служебный вход"
+              title="Служебный вход"
+              className="inline-block h-2 w-2 rounded-full bg-[#eef2f8]/[0.09] transition-colors duration-200 hover:bg-[#2563eb] focus-visible:bg-[#2563eb] focus-visible:outline-none"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-6">
+            {FOOTER_LINKS.map((item) => (
+              <RollLink
+                key={item.href}
+                href={item.href}
+                label={item.label}
+                accent
+                className="text-[13px] text-[#6c7a90] hover:text-[#eef2f8]"
+              />
+            ))}
+          </div>
         </div>
       </div>
     </footer>

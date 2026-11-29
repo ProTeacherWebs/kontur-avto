@@ -11,6 +11,7 @@ import { ReviewsSection } from "@/components/site/ReviewsSection";
 import { ServiceCalculatorSection } from "@/components/site/ServiceCalculatorSection";
 import { ServicesSection } from "@/components/site/ServicesSection";
 import { AssistantWidget } from "@/components/assistant/AssistantWidget";
+import { SmoothScroll } from "@/components/scroll/SmoothScroll";
 import { PROCESS_STEPS } from "@/data/default-content";
 import { getPublicSiteData } from "@/lib/site-data";
 
@@ -20,38 +21,40 @@ export default async function HomePage() {
   const { settings, services, reviews, qaEntries } = await getPublicSiteData();
 
   return (
-    <div className="min-h-[100dvh] bg-[#10141b] text-[#edf1f7]">
-      <Header
-        brandName={settings.contacts.brandName}
-        primaryCta={settings.hero.primaryCta}
-      />
-
-      <main>
-        <HeroSection hero={settings.hero} />
-        <BrandStrip />
-        <ServicesSection services={services} />
-        <ServiceCalculatorSection />
-        <InspectionChecklistSection />
-        <ProcessSection
-          steps={PROCESS_STEPS}
-          workshopImageUrl={settings.about.workshopImageUrl}
+    <SmoothScroll>
+      <div className="min-h-[100dvh] bg-[#0e131a] text-[#eef2f8]">
+        <Header
+          brandName={settings.contacts.brandName}
+          primaryCta={settings.hero.primaryCta}
         />
-        <AboutStatsSection about={settings.about} stats={settings.stats} />
-        <ReviewsSection reviews={reviews} />
-        <FaqSection entries={qaEntries} />
-        <BookingSection contacts={settings.contacts} services={services} />
-      </main>
 
-      <Footer
-        brandName={settings.contacts.brandName}
-        address={settings.contacts.address}
-      />
+        <main>
+          <HeroSection hero={settings.hero} />
+          <BrandStrip />
+          <ServicesSection services={services} />
+          <ServiceCalculatorSection />
+          <InspectionChecklistSection />
+          <ProcessSection
+            steps={PROCESS_STEPS}
+            workshopImageUrl={settings.about.workshopImageUrl}
+          />
+          <AboutStatsSection about={settings.about} stats={settings.stats} />
+          <ReviewsSection reviews={reviews} />
+          <FaqSection entries={qaEntries} />
+          <BookingSection contacts={settings.contacts} services={services} />
+        </main>
 
-      <AssistantWidget
-        initialQaEntries={qaEntries}
-        services={services}
-        contacts={settings.contacts}
-      />
-    </div>
+        <Footer
+          brandName={settings.contacts.brandName}
+          address={settings.contacts.address}
+        />
+
+        <AssistantWidget
+          initialQaEntries={qaEntries}
+          services={services}
+          contacts={settings.contacts}
+        />
+      </div>
+    </SmoothScroll>
   );
 }

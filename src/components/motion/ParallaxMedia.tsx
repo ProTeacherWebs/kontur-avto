@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import {
   motion,
   useReducedMotion,
@@ -14,12 +14,19 @@ interface ParallaxMediaProps {
   offsetPx?: number;
 }
 
+const emptySubscribe = () => () => {};
+
 export function ParallaxMedia({
   children,
   className = "",
   offsetPx = 22,
 }: ParallaxMediaProps) {
   const prefersReducedMotion = useReducedMotion();
+  const hydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -28,11 +35,12 @@ export function ParallaxMedia({
   });
 
   const y = useTransform(scrollYProgress, [0, 1], [-offsetPx, offsetPx]);
+  const reduced = hydrated && Boolean(prefersReducedMotion);
 
   return (
     <div ref={containerRef} className={`overflow-hidden ${className}`}>
       <motion.div
-        style={prefersReducedMotion ? undefined : { y }}
+        style={reduced ? undefined : { y }}
         className="h-full w-full scale-[1.06]"
       >
         {children}

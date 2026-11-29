@@ -1,12 +1,14 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import {
   motion,
   useMotionValue,
   useReducedMotion,
   useSpring,
 } from "motion/react";
+
+const emptySubscribe = () => () => {};
 
 interface MagneticButtonProps {
   children: React.ReactNode;
@@ -32,6 +34,12 @@ export function MagneticButton({
   strength = 4,
 }: MagneticButtonProps) {
   const prefersReducedMotion = useReducedMotion();
+  const hydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+  const reduced = hydrated && Boolean(prefersReducedMotion);
   const ref = useRef<HTMLDivElement>(null);
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -40,7 +48,7 @@ export function MagneticButton({
 
   function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
     if (
-      prefersReducedMotion ||
+      reduced ||
       disabled ||
       event.pointerType === "touch" ||
       !ref.current
@@ -64,8 +72,8 @@ export function MagneticButton({
       ref={ref}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      style={prefersReducedMotion ? undefined : { x, y }}
-      whileTap={prefersReducedMotion || disabled ? undefined : { scale: 0.985 }}
+      style={reduced ? undefined : { x, y }}
+      whileTap={reduced || disabled ? undefined : { scale: 0.985 }}
       className="inline-flex"
     >
       {href ? (

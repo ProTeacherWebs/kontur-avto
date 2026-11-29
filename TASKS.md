@@ -48,3 +48,11 @@
 - [x] Реализовать reusable Motion-примитивы в `src/components/motion/` (`TextReveal`, `SpotlightSurface`, `MagneticButton`, `NumberTicker`, `ParallaxMedia`)
 - [x] Де-кардифицировать блоки публичного сайта (открытые реестры услуг/этапов/отзывов/FAQ, убрать лишние бейджи, `→` у CTA и разделители `·`)
 - [x] Провести preflight-проверку, `lint`, `typecheck`, `build`, Playwright E2E (4/4) и визуальную инспекцию скриншотов, обновить документацию и отправить в GitHub
+
+## Этап 8. Интеграция `GOATED-UI-SKILL` (`frontend-atlas`) и редизайн по швейцарской инженерной сетке
+- [x] Установить локально скилл `frontend-atlas` (`flash-hero/GOATED-UI-SKILL`) и пакеты `gsap@latest`, `@gsap/react`, `lenis`
+- [x] Настроить `src/lib/gsap.ts`, `SmoothScroll.tsx` (Lenis + `gsap.ticker` только для `/`), CSS-токены движения, `.roll` (`RollLink`), `.wordmark` и `src/app/icon.svg`
+- [x] Обновить `Header`, `HeroSection` (12-колоночный ритм + кнопка паузы/запуска видео по WCAG 2.2.2 без `controls`), `BrandStrip` (`01..08`) и `Footer` (широкий логотип `КОНТУР АВТО`)
+- [x] Реализовать в `ServicesSection` плавающее hover-превью (`gsap.quickTo` для fine-pointer) и пересобрать `ProcessSection` в CSS `position: sticky` стек с `ScrollTrigger` (`CLS = 0`)
+- [x] Синхронизировать секции `01..08`, палитру (`#090c10`/`#0e131a`/`#141b24`/`#eef2f8`/`#2563eb`), таймауты AI-провайдеров (`src/lib/ai.ts`) и hydration-safe `useReducedMotion`
+- [x] Провести preflight, `lint`, `typecheck`, `build`, Playwright E2E (4/4), браузерный `motion-audit.mjs` (0 ошибок, `CLS = 0`, `overflow = 0px`) и визуальную проверку, обновить документацию и отправить в GitHub

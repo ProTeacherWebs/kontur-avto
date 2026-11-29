@@ -128,27 +128,27 @@ export function QaTab({ entries, onChange }: QaTabProps) {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#edf1f7]/[0.08] pb-4">
-        <h1 className="text-[24px] font-medium tracking-[-0.02em] text-[#edf1f7]">
+      <div className="border-b border-[#eef2f8]/[0.08] pb-4">
+        <h1 className="text-[24px] font-medium tracking-[-0.02em] text-[#eef2f8]">
           База знаний Q&A ассистента
         </h1>
-        <p className="mt-1 text-[13px] text-[#6f7c92]">
+        <p className="mt-1 text-[13px] text-[#6c7a90]">
           Ассистент сначала ищет ответ в этой базе. Новые ответы от AI
           автоматически попадают сюда и становятся админскими после правки
         </p>
       </div>
 
       {error && (
-        <div className="rounded-[8px] border border-[#f0565c]/40 bg-[#f0565c]/10 px-4 py-2.5 text-[13px] text-[#edf1f7]">
+        <div className="rounded-[8px] border border-[#ef4444]/40 bg-[#ef4444]/10 px-4 py-2.5 text-[13px] text-[#eef2f8]">
           {error}
         </div>
       )}
 
       <form
         onSubmit={handleCreate}
-        className="space-y-4 rounded-[14px] border border-[#edf1f7]/[0.08] bg-[#161c26] p-6"
+        className="space-y-4 rounded-[14px] border border-[#eef2f8]/[0.08] bg-[#141b24] p-6"
       >
-        <h2 className="text-[16px] font-medium text-[#edf1f7]">
+        <h2 className="text-[16px] font-medium text-[#eef2f8]">
           Добавить вопрос и ответ вручную
         </h2>
 
@@ -156,7 +156,7 @@ export function QaTab({ entries, onChange }: QaTabProps) {
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="qa-question"
-              className="text-[12px] text-[#9aa5b8]"
+              className="text-[12px] text-[#98a4b8]"
             >
               Вопрос клиента
             </label>
@@ -168,14 +168,14 @@ export function QaTab({ entries, onChange }: QaTabProps) {
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               placeholder="Сколько стоит эвакуатор до вашего сервиса?"
-              className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] placeholder:text-[#6f7c92] focus:border-[#2563eb] focus:outline-none"
+              className="h-10 rounded-[8px] border border-[#eef2f8]/[0.12] bg-[#1c2533] px-3 text-[14px] text-[#eef2f8] placeholder:text-[#6c7a90] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="qa-keywords"
-              className="text-[12px] text-[#9aa5b8]"
+              className="text-[12px] text-[#98a4b8]"
             >
               Ключевые слова (через запятую, необязательно)
             </label>
@@ -185,13 +185,13 @@ export function QaTab({ entries, onChange }: QaTabProps) {
               value={keywordsText}
               onChange={(e) => setKeywordsText(e.target.value)}
               placeholder="эвакуатор, доставка, буксировка"
-              className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] placeholder:text-[#6f7c92] focus:border-[#2563eb] focus:outline-none"
+              className="h-10 rounded-[8px] border border-[#eef2f8]/[0.12] bg-[#1c2533] px-3 text-[14px] text-[#eef2f8] placeholder:text-[#6c7a90] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="qa-answer" className="text-[12px] text-[#9aa5b8]">
+          <label htmlFor="qa-answer" className="text-[12px] text-[#98a4b8]">
             Ответ для пользователя
           </label>
           <textarea
@@ -202,7 +202,7 @@ export function QaTab({ entries, onChange }: QaTabProps) {
             value={answer}
             onChange={(e) => setAnswer(e.target.value)}
             placeholder="При ремонте от 25 000 рублей эвакуатор по Москве в пределах МКАД бесплатный."
-            className="rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] p-3 text-[14px] text-[#edf1f7] placeholder:text-[#6f7c92] focus:border-[#2563eb] focus:outline-none"
+            className="rounded-[8px] border border-[#eef2f8]/[0.12] bg-[#1c2533] p-3 text-[14px] text-[#eef2f8] placeholder:text-[#6c7a90] focus:border-[#2563eb] focus:outline-none"
           />
         </div>
 
@@ -210,7 +210,7 @@ export function QaTab({ entries, onChange }: QaTabProps) {
           type="submit"
           data-testid="admin-qa-submit"
           disabled={creating}
-          className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#edf1f7] px-4 text-[14px] font-medium text-[#10141b] transition-colors hover:bg-white disabled:opacity-60"
+          className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#eef2f8] px-4 text-[14px] font-medium text-[#0e131a] transition-colors hover:bg-white disabled:opacity-60"
         >
           <Plus size={16} weight="regular" />
           <span>{creating ? "Сохранение..." : "Добавить ответ"}</span>
@@ -232,8 +232,8 @@ export function QaTab({ entries, onChange }: QaTabProps) {
               onClick={() => setFilter(item.id)}
               className={`rounded-[8px] px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
                 filter === item.id
-                  ? "border border-[#2563eb]/60 bg-[#1f2735] text-[#edf1f7]"
-                  : "border border-[#edf1f7]/[0.08] bg-[#161c26] text-[#9aa5b8] hover:text-[#edf1f7]"
+                  ? "border border-[#2563eb]/60 bg-[#1c2533] text-[#eef2f8]"
+                  : "border border-[#eef2f8]/[0.08] bg-[#141b24] text-[#98a4b8] hover:text-[#eef2f8]"
               }`}
             >
               {item.label}
@@ -245,21 +245,21 @@ export function QaTab({ entries, onChange }: QaTabProps) {
           <MagnifyingGlass
             size={15}
             weight="regular"
-            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[#6f7c92]"
+            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[#6c7a90]"
           />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Поиск по базе знаний"
-            className="h-9 w-full rounded-[8px] border border-[#edf1f7]/[0.1] bg-[#161c26] pr-3 pl-8 text-[13px] text-[#edf1f7] placeholder:text-[#6f7c92] focus:border-[#2563eb] focus:outline-none"
+            className="h-9 w-full rounded-[8px] border border-[#eef2f8]/[0.1] bg-[#141b24] pr-3 pl-8 text-[13px] text-[#eef2f8] placeholder:text-[#6c7a90] focus:border-[#2563eb] focus:outline-none"
           />
         </div>
       </div>
 
       <div className="space-y-3">
         {filtered.length === 0 ? (
-          <div className="rounded-[12px] border border-[#edf1f7]/[0.08] bg-[#161c26] p-6 text-[14px] text-[#6f7c92]">
+          <div className="rounded-[12px] border border-[#eef2f8]/[0.08] bg-[#141b24] p-6 text-[14px] text-[#6c7a90]">
             Подходящих записей не найдено
           </div>
         ) : (
@@ -269,7 +269,7 @@ export function QaTab({ entries, onChange }: QaTabProps) {
               <div
                 key={entry.id}
                 data-testid="admin-qa-row"
-                className="rounded-[12px] border border-[#edf1f7]/[0.08] bg-[#161c26] p-5"
+                className="rounded-[12px] border border-[#eef2f8]/[0.08] bg-[#141b24] p-5"
               >
                 {isEditing ? (
                   <div className="space-y-3">
@@ -277,26 +277,26 @@ export function QaTab({ entries, onChange }: QaTabProps) {
                       type="text"
                       value={editQuestion}
                       onChange={(e) => setEditQuestion(e.target.value)}
-                      className="h-9 w-full rounded-[6px] border border-[#edf1f7]/[0.14] bg-[#1f2735] px-2.5 text-[14px] text-[#edf1f7]"
+                      className="h-9 w-full rounded-[6px] border border-[#eef2f8]/[0.14] bg-[#1c2533] px-2.5 text-[14px] text-[#eef2f8]"
                     />
                     <input
                       type="text"
                       value={editKeywords}
                       onChange={(e) => setEditKeywords(e.target.value)}
                       placeholder="Ключевые слова через запятую"
-                      className="h-9 w-full rounded-[6px] border border-[#edf1f7]/[0.14] bg-[#1f2735] px-2.5 text-[13px] text-[#edf1f7]"
+                      className="h-9 w-full rounded-[6px] border border-[#eef2f8]/[0.14] bg-[#1c2533] px-2.5 text-[13px] text-[#eef2f8]"
                     />
                     <textarea
                       rows={3}
                       value={editAnswer}
                       onChange={(e) => setEditAnswer(e.target.value)}
-                      className="w-full rounded-[6px] border border-[#edf1f7]/[0.14] bg-[#1f2735] p-2.5 text-[13px] text-[#edf1f7]"
+                      className="w-full rounded-[6px] border border-[#eef2f8]/[0.14] bg-[#1c2533] p-2.5 text-[13px] text-[#eef2f8]"
                     />
                     <div className="flex justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className="inline-flex h-8 items-center gap-1 rounded-[6px] border border-[#edf1f7]/[0.12] px-3 text-[13px] text-[#9aa5b8] hover:text-[#edf1f7]"
+                        className="inline-flex h-8 items-center gap-1 rounded-[6px] border border-[#eef2f8]/[0.12] px-3 text-[13px] text-[#98a4b8] hover:text-[#eef2f8]"
                       >
                         <X size={14} weight="regular" />
                         <span>Отмена</span>
@@ -318,25 +318,25 @@ export function QaTab({ entries, onChange }: QaTabProps) {
                         <span
                           className={`font-mono-tabular text-[11px] ${
                             entry.source === "admin"
-                              ? "text-[#34c38f]"
+                              ? "text-[#22c55e]"
                               : "text-[#7aa7ff]"
                           }`}
                         >
                           {entry.source === "admin" ? "Админ" : "AI"}
                         </span>
-                        <span className="font-mono-tabular text-[11px] text-[#6f7c92]">
+                        <span className="font-mono-tabular text-[11px] text-[#6c7a90]">
                           Обращений: {entry.usageCount}
                         </span>
                         {entry.keywords.length > 0 && (
-                          <span className="text-[11px] text-[#6f7c92]">
+                          <span className="text-[11px] text-[#6c7a90]">
                             Ключи: {entry.keywords.join(", ")}
                           </span>
                         )}
                       </div>
-                      <h3 className="text-[15px] font-medium text-[#edf1f7]">
+                      <h3 className="text-[15px] font-medium text-[#eef2f8]">
                         {entry.question}
                       </h3>
-                      <p className="text-[13px] leading-[1.55] text-[#9aa5b8]">
+                      <p className="text-[13px] leading-[1.55] text-[#98a4b8]">
                         {entry.answer}
                       </p>
                     </div>
@@ -351,7 +351,7 @@ export function QaTab({ entries, onChange }: QaTabProps) {
                           setEditKeywords(entry.keywords.join(", "));
                           setEditAnswer(entry.answer);
                         }}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#edf1f7]/[0.1] bg-[#1f2735] text-[#9aa5b8] hover:text-[#edf1f7]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#eef2f8]/[0.1] bg-[#1c2533] text-[#98a4b8] hover:text-[#eef2f8]"
                       >
                         <PencilSimple size={15} weight="regular" />
                       </button>
@@ -359,7 +359,7 @@ export function QaTab({ entries, onChange }: QaTabProps) {
                         type="button"
                         aria-label="Удалить запись Q&A"
                         onClick={() => void handleDelete(entry.id)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#edf1f7]/[0.1] bg-[#1f2735] text-[#9aa5b8] hover:text-[#f0565c]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#eef2f8]/[0.1] bg-[#1c2533] text-[#98a4b8] hover:text-[#ef4444]"
                       >
                         <Trash size={15} weight="regular" />
                       </button>
