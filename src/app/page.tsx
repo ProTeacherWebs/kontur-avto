@@ -8,50 +8,43 @@ import { ProcessSection } from "@/components/site/ProcessSection";
 import { ReviewsSection } from "@/components/site/ReviewsSection";
 import { ServicesSection } from "@/components/site/ServicesSection";
 import { AssistantWidget } from "@/components/assistant/AssistantWidget";
-import {
-  DEFAULT_QA_ENTRIES,
-  DEFAULT_REVIEWS,
-  DEFAULT_SERVICES,
-  DEFAULT_SITE_SETTINGS,
-  PROCESS_STEPS,
-} from "@/data/default-content";
+import { PROCESS_STEPS } from "@/data/default-content";
+import { getPublicSiteData } from "@/lib/site-data";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const { settings, services, reviews, qaEntries } = await getPublicSiteData();
+
   return (
     <div className="min-h-[100dvh] bg-[#121316] text-[#edeef0]">
       <Header
-        brandName={DEFAULT_SITE_SETTINGS.contacts.brandName}
-        primaryCta={DEFAULT_SITE_SETTINGS.hero.primaryCta}
+        brandName={settings.contacts.brandName}
+        primaryCta={settings.hero.primaryCta}
       />
 
       <main>
-        <HeroSection hero={DEFAULT_SITE_SETTINGS.hero} />
+        <HeroSection hero={settings.hero} />
         <BrandStrip />
-        <ServicesSection services={DEFAULT_SERVICES} />
+        <ServicesSection services={services} />
         <ProcessSection
           steps={PROCESS_STEPS}
-          workshopImageUrl={DEFAULT_SITE_SETTINGS.about.workshopImageUrl}
+          workshopImageUrl={settings.about.workshopImageUrl}
         />
-        <AboutStatsSection
-          about={DEFAULT_SITE_SETTINGS.about}
-          stats={DEFAULT_SITE_SETTINGS.stats}
-        />
-        <ReviewsSection reviews={DEFAULT_REVIEWS} />
-        <BookingSection
-          contacts={DEFAULT_SITE_SETTINGS.contacts}
-          services={DEFAULT_SERVICES}
-        />
+        <AboutStatsSection about={settings.about} stats={settings.stats} />
+        <ReviewsSection reviews={reviews} />
+        <BookingSection contacts={settings.contacts} services={services} />
       </main>
 
       <Footer
-        brandName={DEFAULT_SITE_SETTINGS.contacts.brandName}
-        address={DEFAULT_SITE_SETTINGS.contacts.address}
+        brandName={settings.contacts.brandName}
+        address={settings.contacts.address}
       />
 
       <AssistantWidget
-        initialQaEntries={DEFAULT_QA_ENTRIES}
-        services={DEFAULT_SERVICES}
-        contacts={DEFAULT_SITE_SETTINGS.contacts}
+        initialQaEntries={qaEntries}
+        services={services}
+        contacts={settings.contacts}
       />
     </div>
   );

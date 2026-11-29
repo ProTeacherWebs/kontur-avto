@@ -11,11 +11,11 @@
 - [x] Провести аудит `unslop` + `tasteskill.dev`, запустить `lint`, `typecheck`, `build` и сделать первый коммит
 
 ## Этап 2. GitHub и подключение Neon PostgreSQL
-- [ ] Привязать удалённый репозиторий GitHub и загрузить Этап 1
-- [ ] Настроить `.env` (`DATABASE_URL`, ключи AI, пароль админа)
-- [ ] Создать `src/db/schema.ts`, `src/db/index.ts`, `src/db/seed.ts` и применить схему в Neon (`db:push`, `db:seed`)
-- [ ] Перевести главную страницу и форму записи (`/api/requests`) на живые данные из Neon
-- [ ] Проверить `lint`, `typecheck`, `build`, закоммитить и отправить в GitHub
+- [x] Привязать удалённый репозиторий GitHub и загрузить Этап 1
+- [x] Настроить `.env` (`DATABASE_URL`, ключи AI, пароль админа)
+- [x] Создать `src/db/schema.ts`, `src/db/index.ts`, `src/db/seed.ts` и применить схему в Neon (`db:push`, `db:seed`)
+- [x] Перевести главную страницу и форму записи (`/api/requests`) на живые данные из Neon
+- [x] Проверить `lint`, `typecheck`, `build`, закоммитить и отправить в GitHub
 
 ## Этап 3. Живой AI-ассистент (БД Neon + Gemini 3.1 Flash Lite / Groq)
 - [ ] Реализовать алгоритм поиска по `qa_entries` (`src/lib/qa-matcher.ts`)
