@@ -1,12 +1,56 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { animate, motion, useInView, useReducedMotion } from "motion/react";
 import { ShieldCheck } from "@phosphor-icons/react";
 import type { AboutSettings, StatItem } from "@/types/site";
 
 interface AboutStatsSectionProps {
   about: AboutSettings;
   stats: StatItem[];
+}
+
+function AnimatedMetricValue({ value }: { value: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.25 });
+  const reduceMotion = useReducedMotion();
+  const [display, setDisplay] = useState(value);
+
+  useEffect(() => {
+    if (!inView || reduceMotion) return;
+
+    const match = /^(\D*)(\d+(?:\s\d+)*)(\D*)$/.exec(value.trim());
+    if (!match) return;
+
+    const [, prefix, rawDigits, suffix] = match;
+    const hasSpaceGrouping = rawDigits.includes(" ");
+    const target = Number(rawDigits.replace(/\s+/g, ""));
+    if (!Number.isFinite(target) || target <= 0) return;
+
+    const startVal = Math.max(1, Math.round(target * 0.45));
+    const controls = animate(startVal, target, {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (latest) => {
+        const rounded = Math.round(latest);
+        const formatted = hasSpaceGrouping
+          ? new Intl.NumberFormat("ru-RU").format(rounded)
+          : String(rounded);
+        setDisplay(`${prefix}${formatted}${suffix}`);
+      },
+    });
+
+    return () => controls.stop();
+  }, [inView, reduceMotion, value]);
+
+  return (
+    <div
+      ref={ref}
+      className="font-mono-tabular text-[30px] leading-none font-medium text-[#edeef0]"
+    >
+      {display}
+    </div>
+  );
 }
 
 export function AboutStatsSection({ about, stats }: AboutStatsSectionProps) {
@@ -63,9 +107,7 @@ export function AboutStatsSection({ about, stats }: AboutStatsSectionProps) {
             >
               <span className="text-[13px] text-[#7c818d]">{stat.label}</span>
               <div className="mt-6 space-y-1.5">
-                <div className="font-mono-tabular text-[30px] leading-none font-medium text-[#edeef0]">
-                  {stat.value}
-                </div>
+                <AnimatedMetricValue value={stat.value} />
                 <div className="text-[13px] text-[#a1a5ae]">
                   {stat.comparison}
                 </div>

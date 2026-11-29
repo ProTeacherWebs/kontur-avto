@@ -95,16 +95,17 @@ export function ServicesSection({ services }: ServicesSectionProps) {
           const isFeaturedCard = index === 0 && service.featured;
           return (
             <motion.article
+              layout
               key={service.id}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0.25, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{
-                duration: 0.35,
-                delay: Math.min(index * 0.04, 0.2),
+                duration: 0.3,
+                delay: Math.min(index * 0.03, 0.15),
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className={`flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#edeef0]/[0.08] bg-[#181a1e] transition-colors duration-150 hover:border-[#edeef0]/[0.16] ${
+              className={`flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#edeef0]/[0.08] bg-[#181a1e] transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-[#edeef0]/[0.18] ${
                 isFeaturedCard
                   ? "md:col-span-2 lg:grid lg:grid-cols-12"
                   : "p-6"

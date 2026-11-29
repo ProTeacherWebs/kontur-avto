@@ -1,4 +1,8 @@
+"use client";
+
+import { useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 interface FooterProps {
   brandName: string;
@@ -6,12 +10,32 @@ interface FooterProps {
 }
 
 export function Footer({ brandName, address }: FooterProps) {
+  const router = useRouter();
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.altKey && event.shiftKey && event.code === "KeyA") {
+        event.preventDefault();
+        router.push("/admin");
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [router]);
+
   return (
     <footer className="border-t border-[#edeef0]/[0.08] bg-[#0d0e10]">
       <div className="mx-auto flex max-w-[1360px] flex-col gap-4 px-4 py-8 text-[13px] text-[#7c818d] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <span className="font-medium text-[#edeef0]">{brandName}</span>
           <span>{address}</span>
+          <Link
+            href="/admin"
+            data-testid="hidden-admin-link"
+            aria-label="Служебный вход"
+            title="Служебный вход"
+            className="inline-block h-2 w-2 rounded-full bg-[#edeef0]/[0.08] transition-colors duration-200 hover:bg-[#e05a2b]/70 focus-visible:bg-[#e05a2b] focus-visible:outline-none"
+          />
         </div>
 
         <div className="flex flex-wrap items-center gap-6">
@@ -21,18 +45,27 @@ export function Footer({ brandName, address }: FooterProps) {
           >
             Услуги
           </a>
+          <a
+            href="#calculator"
+            className="transition-colors hover:text-[#edeef0]"
+          >
+            Калькулятор
+          </a>
+          <a
+            href="#inspection"
+            className="transition-colors hover:text-[#edeef0]"
+          >
+            Контроль
+          </a>
           <a href="#process" className="transition-colors hover:text-[#edeef0]">
             Этапы
+          </a>
+          <a href="#faq" className="transition-colors hover:text-[#edeef0]">
+            Вопросы
           </a>
           <a href="#booking" className="transition-colors hover:text-[#edeef0]">
             Контакты
           </a>
-          <Link
-            href="/admin"
-            className="transition-colors hover:text-[#edeef0]"
-          >
-            Админка
-          </Link>
         </div>
       </div>
     </footer>

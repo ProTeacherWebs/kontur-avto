@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   CalendarCheck,
   CheckCircle,
@@ -9,6 +9,10 @@ import {
   MapPin,
   Phone,
 } from "@phosphor-icons/react";
+import {
+  PREFILL_BOOKING_EVENT,
+  type PrefillBookingPayload,
+} from "@/lib/assistant-events";
 import type { ContactsSettings, ServiceItem } from "@/types/site";
 
 interface BookingSectionProps {
@@ -42,6 +46,25 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [prefillNotice, setPrefillNotice] = useState(false);
+
+  useEffect(() => {
+    const handler = (event: Event) => {
+      const custom = event as CustomEvent<PrefillBookingPayload>;
+      const detail = custom.detail;
+      if (!detail) return;
+      setSubmitted(false);
+      setPrefillNotice(true);
+      setForm((prev) => ({
+        ...prev,
+        carModel: detail.carModel || prev.carModel,
+        comment: detail.comment || prev.comment,
+        serviceName: detail.serviceName || prev.serviceName,
+      }));
+    };
+    window.addEventListener(PREFILL_BOOKING_EVENT, handler);
+    return () => window.removeEventListener(PREFILL_BOOKING_EVENT, handler);
+  }, []);
 
   function validate(): boolean {
     const nextErrors: FormErrors = {};
@@ -214,6 +237,11 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  {prefillNotice && (
+                    <div className="rounded-[8px] border border-[#e05a2b]/40 bg-[#e05a2b]/10 px-3.5 py-2 text-[13px] text-[#edeef0]">
+                      Параметры из калькулятора подставлены в форму
+                    </div>
+                  )}
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div className="flex flex-col gap-2">
                       <label

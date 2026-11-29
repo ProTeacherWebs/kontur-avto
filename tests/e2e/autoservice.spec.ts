@@ -42,23 +42,40 @@ test.describe.serial("Контур Авто E2E", () => {
     });
     expect(desktopOverflow).toBe(false);
 
-    // Zero em-dashes in rendered body text
+    // Zero em-dashes and zero visible "админка" text on public homepage
     const bodyText = await page.evaluate(() => document.body.innerText);
     expect(bodyText).not.toContain("\u2014");
+    expect(bodyText.toLowerCase()).not.toContain("админка");
 
-    // All workshop images loaded cleanly
-    const imageStates = await page.evaluate(() => {
-      return Array.from(document.querySelectorAll("img")).map((img) => ({
-        src: img.getAttribute("src") || "",
-        complete: img.complete,
-        naturalWidth: img.naturalWidth,
-      }));
-    });
-    expect(imageStates.length).toBeGreaterThanOrEqual(3);
-    for (const img of imageStates) {
-      expect(img.complete, `Image not complete: ${img.src}`).toBe(true);
-      expect(img.naturalWidth, `Image broken: ${img.src}`).toBeGreaterThan(0);
-    }
+    // Hero video renders without controls and plays valid frames
+    const heroVideo = page.getByTestId("hero-video");
+    await expect(heroVideo).toBeVisible();
+    await expect
+      .poll(async () => {
+        return heroVideo.evaluate((v: HTMLVideoElement) => ({
+          hasControls: v.hasAttribute("controls"),
+          readyState: v.readyState,
+          videoWidth: v.videoWidth,
+        }));
+      })
+      .toEqual(
+        expect.objectContaining({
+          hasControls: false,
+          videoWidth: expect.any(Number),
+        }),
+      );
+    const videoInfo = await heroVideo.evaluate((v: HTMLVideoElement) => ({
+      hasControls: v.hasAttribute("controls"),
+      readyState: v.readyState,
+      videoWidth: v.videoWidth,
+    }));
+    expect(videoInfo.hasControls).toBe(false);
+    expect(videoInfo.readyState).toBeGreaterThanOrEqual(2);
+    expect(videoInfo.videoWidth).toBeGreaterThan(0);
+
+    // Hidden admin link exists in footer without visible "Админка" word
+    const hiddenAdminLink = page.getByTestId("hidden-admin-link");
+    await expect(hiddenAdminLink).toHaveAttribute("href", "/admin");
 
     // Service category filter tabs
     const allCardsCount = await page.locator("#services article").count();
@@ -72,11 +89,51 @@ test.describe.serial("Контур Авто E2E", () => {
     await page.getByRole("tab", { name: "Все" }).click();
     await expect(page.locator("#services article")).toHaveCount(allCardsCount);
 
-    // Scroll to GSAP process section, About/Reviews, and Booking to verify reveal
+    // Interactive Calculator: switch brand, add work, prefill booking form
+    const calcTotal = page.getByTestId("calc-total-price");
+    const initialCalcText = await calcTotal.innerText();
+    await page.getByTestId("calc-brand-Porsche").click();
+    await expect(calcTotal).not.toHaveText(initialCalcText);
+    await page.getByTestId("calc-op-brakes").click();
+    await expect(page.getByTestId("calc-estimate-card")).toContainText(
+      "Комплексная скидка 7%",
+    );
+    await page.getByTestId("calc-prefill-booking").click();
+    await expect(page.locator("#booking-car")).toHaveValue(/Porsche/);
+
+    // Interactive 42-point Inspection tabs
+    await page.getByTestId("inspection-tab-transmission").click();
+    await expect(page.getByTestId("inspection-panel")).toContainText(
+      "Коррекции времени наполнения пакетов АКПП",
+    );
+
+    // Scroll to GSAP process section, verify all lazy images load cleanly
     await page.locator("#process").scrollIntoViewIfNeeded();
     await expect(page.locator(".process-step-card")).toHaveCount(4);
+    await expect
+      .poll(async () => {
+        const states = await page.evaluate(() =>
+          Array.from(document.querySelectorAll("img")).map((img) => ({
+            complete: img.complete,
+            naturalWidth: img.naturalWidth,
+          })),
+        );
+        return (
+          states.length >= 2 &&
+          states.every((s) => s.complete && s.naturalWidth > 0)
+        );
+      })
+      .toBe(true);
+
     await page.locator("#about").scrollIntoViewIfNeeded();
     await page.waitForTimeout(350);
+
+    // Interactive FAQ accordion
+    const faqTriggers = page.getByTestId("faq-trigger");
+    expect(await faqTriggers.count()).toBeGreaterThanOrEqual(3);
+    await faqTriggers.nth(1).click();
+    await expect(page.getByTestId("faq-answer").first()).toBeVisible();
+
     await page.locator("#booking").scrollIntoViewIfNeeded();
     await page.waitForTimeout(350);
 

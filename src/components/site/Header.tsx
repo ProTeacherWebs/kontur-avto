@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { List, X } from "@phosphor-icons/react";
 
 interface HeaderProps {
@@ -12,13 +12,21 @@ interface HeaderProps {
 
 const NAV_LINKS = [
   { href: "#services", label: "Услуги" },
+  { href: "#calculator", label: "Калькулятор" },
+  { href: "#inspection", label: "Контроль" },
   { href: "#process", label: "Этапы" },
-  { href: "#about", label: "О сервисе" },
+  { href: "#faq", label: "Вопросы" },
   { href: "#booking", label: "Контакты" },
 ];
 
 export function Header({ brandName, primaryCta }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#edeef0]/[0.08] bg-[#121316]/90 backdrop-blur-md">
@@ -62,7 +70,7 @@ export function Header({ brandName, primaryCta }: HeaderProps) {
 
         <nav
           aria-label="Основная навигация"
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden items-center gap-6 lg:flex"
         >
           {NAV_LINKS.map((item) => (
             <a
@@ -75,13 +83,7 @@ export function Header({ brandName, primaryCta }: HeaderProps) {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-5 lg:flex">
-          <Link
-            href="/admin"
-            className="text-[14px] font-normal text-[#7c818d] transition-colors duration-150 hover:text-[#edeef0] whitespace-nowrap"
-          >
-            Админка
-          </Link>
+        <div className="hidden items-center lg:flex">
           <a
             href="#booking"
             className="inline-flex h-9 items-center justify-center rounded-[8px] bg-[#edeef0] px-4 text-[14px] font-medium text-[#121316] transition-colors duration-150 hover:bg-white active:scale-[0.98] whitespace-nowrap"
@@ -125,13 +127,6 @@ export function Header({ brandName, primaryCta }: HeaderProps) {
                   {item.label}
                 </a>
               ))}
-              <Link
-                href="/admin"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-[8px] px-3 py-2.5 text-[15px] text-[#a1a5ae] transition-colors hover:bg-[#22252b] hover:text-[#edeef0]"
-              >
-                Админка
-              </Link>
               <a
                 href="#booking"
                 onClick={() => setMobileOpen(false)}
@@ -143,6 +138,12 @@ export function Header({ brandName, primaryCta }: HeaderProps) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX }}
+        className="h-[2px] w-full origin-left bg-[#e05a2b]"
+      />
     </header>
   );
 }

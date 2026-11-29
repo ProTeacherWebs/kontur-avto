@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import { motion } from "motion/react";
+import { useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight } from "@phosphor-icons/react";
 import type { HeroSettings } from "@/types/site";
 
@@ -12,16 +12,35 @@ interface HeroSectionProps {
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function HeroSection({ hero }: HeroSectionProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (reduceMotion) {
+      video.pause();
+      return;
+    }
+    void video.play().catch(() => null);
+  }, [reduceMotion]);
+
   return (
     <section className="relative flex min-h-[calc(100dvh-68px)] items-center overflow-hidden bg-[#121316] pt-12 pb-16 sm:pt-16 lg:pt-20 lg:pb-24">
       <div className="pointer-events-none absolute inset-0">
-        <Image
-          src={hero.imageUrl}
-          alt="Сервисный бокс Контур Авто с автомобилем на подъёмнике"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[72%_center] opacity-85"
+        <video
+          ref={videoRef}
+          data-testid="hero-video"
+          src="/videos/hero-workshop.webm"
+          poster={hero.imageUrl}
+          autoPlay
+          muted
+          loop
+          playsInline
+          disablePictureInPicture
+          preload="auto"
+          aria-hidden="true"
+          className="h-full w-full object-cover object-[72%_center] opacity-85 pointer-events-none select-none"
         />
         <div
           aria-hidden="true"
