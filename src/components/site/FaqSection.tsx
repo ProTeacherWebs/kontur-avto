@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChatCenteredText, Plus } from "@phosphor-icons/react";
+import { TextReveal } from "@/components/motion/TextReveal";
 import { dispatchAskAssistant } from "@/lib/assistant-events";
 import type { QaEntryItem } from "@/types/site";
 
@@ -17,37 +18,35 @@ export function FaqSection({ entries }: FaqSectionProps) {
   return (
     <section
       id="faq"
-      className="border-t border-[#edeef0]/[0.08] bg-[#121316]"
+      className="border-t border-[#edf1f7]/[0.08] bg-[#10141b]"
     >
       <div className="mx-auto max-w-[1360px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-5 lg:col-span-5">
-            <h2 className="text-[28px] leading-[1.15] font-medium tracking-[-0.02em] text-[#edeef0] sm:text-[36px]">
-              Частые вопросы по регламенту и гарантии
-            </h2>
-            <p className="max-w-[46ch] text-[15px] leading-[1.6] text-[#a1a5ae]">
+            <TextReveal
+              as="h2"
+              text="Частые вопросы по регламенту и гарантии"
+              className="font-display text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-[#edf1f7] sm:text-[34px]"
+            />
+            <p className="max-w-[46ch] text-[15px] leading-[1.6] text-[#9aa5b8]">
               Ответы обновляются напрямую из базы сервиса. Если вашего вопроса
               нет в списке, спросите мастера-консультанта в правом нижнем углу.
             </p>
             <button
               type="button"
               onClick={() => dispatchAskAssistant("")}
-              className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#181a1e] px-4 text-[13px] font-medium text-[#edeef0] transition-colors hover:border-[#e05a2b]/60 hover:bg-[#22252b]"
+              className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#edf1f7]/[0.14] bg-[#161c26] px-4 text-[13px] font-medium text-[#edf1f7] transition-colors hover:border-[#2563eb] hover:bg-[#1f2735]"
             >
               <ChatCenteredText size={16} weight="regular" />
               <span>Спросить мастера-консультанта</span>
             </button>
           </div>
 
-          <div className="space-y-3 lg:col-span-7">
+          <div className="divide-y divide-[#edf1f7]/[0.08] border-y border-[#edf1f7]/[0.08] lg:col-span-7">
             {items.map((entry) => {
               const isOpen = openId === entry.id;
               return (
-                <div
-                  key={entry.id}
-                  data-testid="faq-item"
-                  className="overflow-hidden rounded-[12px] border border-[#edeef0]/[0.08] bg-[#181a1e]"
-                >
+                <div key={entry.id} data-testid="faq-item">
                   <button
                     type="button"
                     data-testid="faq-trigger"
@@ -55,13 +54,13 @@ export function FaqSection({ entries }: FaqSectionProps) {
                     onClick={() =>
                       setOpenId((prev) => (prev === entry.id ? null : entry.id))
                     }
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-medium text-[#edeef0] transition-colors hover:bg-[#22252b]/60"
+                    className="flex w-full items-center justify-between gap-4 px-2 py-5 text-left text-[15px] font-medium text-[#edf1f7] transition-colors hover:bg-[#161c26]/55 sm:px-3"
                   >
                     <span>{entry.question}</span>
                     <motion.span
                       animate={{ rotate: isOpen ? 45 : 0 }}
                       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                      className="shrink-0 text-[#f07a4f]"
+                      className="shrink-0 text-[#7aa7ff]"
                     >
                       <Plus size={17} weight="regular" />
                     </motion.span>
@@ -80,7 +79,7 @@ export function FaqSection({ entries }: FaqSectionProps) {
                         }}
                         className="overflow-hidden"
                       >
-                        <div className="border-t border-[#edeef0]/[0.06] px-5 pt-3 pb-4 text-[14px] leading-[1.6] text-[#a1a5ae]">
+                        <div className="px-2 pb-5 text-[14px] leading-[1.6] text-[#9aa5b8] sm:px-3">
                           {entry.answer}
                         </div>
                       </motion.div>

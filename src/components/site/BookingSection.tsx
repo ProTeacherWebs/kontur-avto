@@ -9,6 +9,9 @@ import {
   MapPin,
   Phone,
 } from "@phosphor-icons/react";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { SpotlightSurface } from "@/components/motion/SpotlightSurface";
+import { TextReveal } from "@/components/motion/TextReveal";
 import {
   PREFILL_BOOKING_EVENT,
   type PrefillBookingPayload,
@@ -120,39 +123,41 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
   return (
     <section
       id="booking"
-      className="border-t border-[#edeef0]/[0.08] bg-[#0d0e10]"
+      className="border-t border-[#edf1f7]/[0.08] bg-[#0b0e13]"
     >
       <div className="mx-auto max-w-[1360px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-6 lg:col-span-5">
             <div className="space-y-3">
-              <h2 className="text-[28px] leading-[1.15] font-medium tracking-[-0.02em] text-[#edeef0] sm:text-[36px]">
-                Запись в бокс и контакты
-              </h2>
-              <p className="text-[15px] leading-[1.6] text-[#a1a5ae]">
+              <TextReveal
+                as="h2"
+                text="Запись в бокс и контакты"
+                className="font-display text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-[#edf1f7] sm:text-[34px]"
+              />
+              <p className="text-[15px] leading-[1.6] text-[#9aa5b8]">
                 Оставьте заявку на удобное время. Мастер-приёмщик перезвонит,
                 подтвердит окно и сориентирует по перечню запчастей.
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-2.5 rounded-[8px] border border-[#edeef0]/[0.08] bg-[#181a1e] px-3.5 py-2 text-[13px] text-[#edeef0]">
+            <div className="flex items-center gap-2.5 text-[13px] font-medium text-[#edf1f7]">
               <span
                 aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-[#4cc38a]"
+                className="h-2 w-2 rounded-full bg-[#34c38f]"
               />
               <span>{contacts.bayStatus}</span>
             </div>
 
-            <dl className="space-y-4 border-t border-[#edeef0]/[0.08] pt-6 text-[14px]">
+            <dl className="space-y-4 border-t border-[#edf1f7]/[0.08] pt-6 text-[14px]">
               <div className="flex items-start gap-3">
                 <MapPin
                   size={18}
                   weight="regular"
-                  className="mt-0.5 shrink-0 text-[#7c818d]"
+                  className="mt-0.5 shrink-0 text-[#6f7c92]"
                 />
                 <div>
-                  <dt className="text-[#7c818d]">Адрес бокса</dt>
-                  <dd className="mt-0.5 text-[#edeef0]">{contacts.address}</dd>
+                  <dt className="text-[#6f7c92]">Адрес бокса</dt>
+                  <dd className="mt-0.5 text-[#edf1f7]">{contacts.address}</dd>
                 </div>
               </div>
 
@@ -160,11 +165,11 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
                 <Clock
                   size={18}
                   weight="regular"
-                  className="mt-0.5 shrink-0 text-[#7c818d]"
+                  className="mt-0.5 shrink-0 text-[#6f7c92]"
                 />
                 <div>
-                  <dt className="text-[#7c818d]">График работы</dt>
-                  <dd className="font-mono-tabular mt-0.5 text-[#edeef0]">
+                  <dt className="text-[#6f7c92]">График работы</dt>
+                  <dd className="font-mono-tabular mt-0.5 text-[#edf1f7]">
                     {contacts.workingHours}
                   </dd>
                 </div>
@@ -174,11 +179,11 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
                 <Phone
                   size={18}
                   weight="regular"
-                  className="mt-0.5 shrink-0 text-[#7c818d]"
+                  className="mt-0.5 shrink-0 text-[#6f7c92]"
                 />
                 <div>
-                  <dt className="text-[#7c818d]">Телефон приёмки</dt>
-                  <dd className="font-mono-tabular mt-0.5 text-[#edeef0]">
+                  <dt className="text-[#6f7c92]">Телефон приёмки</dt>
+                  <dd className="font-mono-tabular mt-0.5 text-[#edf1f7]">
                     {contacts.phone}
                   </dd>
                 </div>
@@ -188,31 +193,31 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
                 <EnvelopeSimple
                   size={18}
                   weight="regular"
-                  className="mt-0.5 shrink-0 text-[#7c818d]"
+                  className="mt-0.5 shrink-0 text-[#6f7c92]"
                 />
                 <div>
-                  <dt className="text-[#7c818d]">Почта</dt>
-                  <dd className="mt-0.5 text-[#edeef0]">{contacts.email}</dd>
+                  <dt className="text-[#6f7c92]">Почта</dt>
+                  <dd className="mt-0.5 text-[#edf1f7]">{contacts.email}</dd>
                 </div>
               </div>
             </dl>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-[14px] border border-[#edeef0]/[0.08] bg-[#181a1e] p-6 sm:p-8">
+            <SpotlightSurface className="rounded-[12px] border border-[#edf1f7]/[0.1] bg-[#161c26] p-6 sm:p-8">
               {submitted ? (
                 <div className="space-y-4 py-6">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] bg-[#4cc38a]/15 text-[#4cc38a]">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] bg-[#34c38f]/15 text-[#34c38f]">
                     <CheckCircle size={22} weight="regular" />
                   </div>
-                  <h3 className="text-[22px] font-medium text-[#edeef0]">
+                  <h3 className="font-display text-[22px] font-medium text-[#edf1f7]">
                     Заявка принята в обработку
                   </h3>
-                  <p className="max-w-[46ch] text-[14px] leading-[1.6] text-[#a1a5ae]">
+                  <p className="max-w-[46ch] text-[14px] leading-[1.6] text-[#9aa5b8]">
                     Мы получили обращение для автомобиля{" "}
-                    <span className="text-[#edeef0]">{form.carModel}</span> и
+                    <span className="text-[#edf1f7]">{form.carModel}</span> и
                     свяжемся по номеру{" "}
-                    <span className="font-mono-tabular text-[#edeef0]">
+                    <span className="font-mono-tabular text-[#edf1f7]">
                       {form.phone}
                     </span>{" "}
                     в течение 15 минут.
@@ -230,7 +235,7 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
                         comment: "",
                       });
                     }}
-                    className="inline-flex h-10 items-center rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-4 text-[14px] font-medium text-[#edeef0] transition-colors hover:bg-[#2a2e36]"
+                    className="inline-flex h-10 items-center rounded-[8px] border border-[#edf1f7]/[0.14] bg-[#1f2735] px-4 text-[14px] font-medium text-[#edf1f7] transition-colors hover:bg-[#273142]"
                   >
                     Создать новую заявку
                   </button>
@@ -238,7 +243,7 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   {prefillNotice && (
-                    <div className="rounded-[8px] border border-[#e05a2b]/40 bg-[#e05a2b]/10 px-3.5 py-2 text-[13px] text-[#edeef0]">
+                    <div className="rounded-[8px] border border-[#2563eb]/45 bg-[#2563eb]/12 px-3.5 py-2 text-[13px] text-[#edf1f7]">
                       Параметры из калькулятора подставлены в форму
                     </div>
                   )}
@@ -246,7 +251,7 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
                     <div className="flex flex-col gap-2">
                       <label
                         htmlFor="booking-name"
-                        className="text-[13px] font-medium text-[#edeef0]"
+                        className="text-[13px] font-medium text-[#edf1f7]"
                       >
                         Имя
                       </label>
@@ -262,10 +267,10 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
                           }))
                         }
                         placeholder="Алексей"
-                        className="h-11 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3.5 text-[14px] text-[#edeef0] placeholder:text-[#7c818d] focus:border-[#e05a2b] focus:ring-1 focus:ring-[#e05a2b] focus:outline-none"
+                        className="h-11 rounded-[8px] border border-[#edf1f7]/[0.14] bg-[#1f2735] px-3.5 text-[14px] text-[#edf1f7] placeholder:text-[#6f7c92] focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] focus:outline-none"
                       />
                       {errors.customerName && (
-                        <p className="text-[12px] text-[#e5484d]">
+                        <p className="text-[12px] text-[#f0565c]">
                           {errors.customerName}
                         </p>
                       )}
@@ -274,7 +279,7 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
                     <div className="flex flex-col gap-2">
                       <label
                         htmlFor="booking-phone"
-                        className="text-[13px] font-medium text-[#edeef0]"
+                        className="text-[13px] font-medium text-[#edf1f7]"
                       >
                         Телефон
                       </label>
@@ -290,10 +295,10 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
                           }))
                         }
                         placeholder="+7 (999) 123-45-67"
-                        className="font-mono-tabular h-11 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3.5 text-[14px] text-[#edeef0] placeholder:text-[#7c818d] focus:border-[#e05a2b] focus:ring-1 focus:ring-[#e05a2b] focus:outline-none"
+                        className="font-mono-tabular h-11 rounded-[8px] border border-[#edf1f7]/[0.14] bg-[#1f2735] px-3.5 text-[14px] text-[#edf1f7] placeholder:text-[#6f7c92] focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] focus:outline-none"
                       />
                       {errors.phone && (
-                        <p className="text-[12px] text-[#e5484d]">
+                        <p className="text-[12px] text-[#f0565c]">
                           {errors.phone}
                         </p>
                       )}
@@ -304,7 +309,7 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
                     <div className="flex flex-col gap-2">
                       <label
                         htmlFor="booking-car"
-                        className="text-[13px] font-medium text-[#edeef0]"
+                        className="text-[13px] font-medium text-[#edf1f7]"
                       >
                         Марка и модель авто
                       </label>
@@ -320,10 +325,10 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
                           }))
                         }
                         placeholder="BMW X5 G05, 2021"
-                        className="h-11 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3.5 text-[14px] text-[#edeef0] placeholder:text-[#7c818d] focus:border-[#e05a2b] focus:ring-1 focus:ring-[#e05a2b] focus:outline-none"
+                        className="h-11 rounded-[8px] border border-[#edf1f7]/[0.14] bg-[#1f2735] px-3.5 text-[14px] text-[#edf1f7] placeholder:text-[#6f7c92] focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] focus:outline-none"
                       />
                       {errors.carModel && (
-                        <p className="text-[12px] text-[#e5484d]">
+                        <p className="text-[12px] text-[#f0565c]">
                           {errors.carModel}
                         </p>
                       )}
@@ -332,7 +337,7 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
                     <div className="flex flex-col gap-2">
                       <label
                         htmlFor="booking-service"
-                        className="text-[13px] font-medium text-[#edeef0]"
+                        className="text-[13px] font-medium text-[#edf1f7]"
                       >
                         Услуга
                       </label>
@@ -346,7 +351,7 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
                             serviceName: e.target.value,
                           }))
                         }
-                        className="h-11 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3.5 text-[14px] text-[#edeef0] focus:border-[#e05a2b] focus:ring-1 focus:ring-[#e05a2b] focus:outline-none"
+                        className="h-11 rounded-[8px] border border-[#edf1f7]/[0.14] bg-[#1f2735] px-3.5 text-[14px] text-[#edf1f7] focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] focus:outline-none"
                       >
                         {services.map((service) => (
                           <option key={service.id} value={service.title}>
@@ -360,7 +365,7 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="booking-comment"
-                      className="text-[13px] font-medium text-[#edeef0]"
+                      className="text-[13px] font-medium text-[#edf1f7]"
                     >
                       Комментарий к обращению
                     </label>
@@ -376,32 +381,32 @@ export function BookingSection({ contacts, services }: BookingSectionProps) {
                         }))
                       }
                       placeholder="Удобный день визита, пробег или описание симптомов"
-                      className="rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] p-3.5 text-[14px] text-[#edeef0] placeholder:text-[#7c818d] focus:border-[#e05a2b] focus:ring-1 focus:ring-[#e05a2b] focus:outline-none"
+                      className="rounded-[8px] border border-[#edf1f7]/[0.14] bg-[#1f2735] p-3.5 text-[14px] text-[#edf1f7] placeholder:text-[#6f7c92] focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] focus:outline-none"
                     />
                   </div>
 
                   {submitError && (
-                    <p className="text-[13px] text-[#e5484d]">{submitError}</p>
+                    <p className="text-[13px] text-[#f0565c]">{submitError}</p>
                   )}
 
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                    <span className="text-[12px] text-[#7c818d]">
+                    <span className="text-[12px] text-[#6f7c92]">
                       Точная смета согласовывается до начала работ
                     </span>
-                    <button
+                    <MagneticButton
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-[#e05a2b] px-5 text-[14px] font-medium text-[#0d0e10] transition-colors duration-150 hover:bg-[#ea683a] active:scale-[0.98] disabled:opacity-60 whitespace-nowrap"
+                      className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-[#2563eb] px-5 text-[14px] font-medium text-white transition-colors duration-150 hover:bg-[#3b82f6] disabled:opacity-60 whitespace-nowrap"
                     >
                       <CalendarCheck size={17} weight="regular" />
                       <span>
                         {submitting ? "Отправка..." : "Записаться в сервис"}
                       </span>
-                    </button>
+                    </MagneticButton>
                   </div>
                 </form>
               )}
-            </div>
+            </SpotlightSurface>
           </div>
         </div>
       </div>

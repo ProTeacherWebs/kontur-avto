@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle, Gauge, Wrench } from "@phosphor-icons/react";
+import { SpotlightSurface } from "@/components/motion/SpotlightSurface";
+import { TextReveal } from "@/components/motion/TextReveal";
 
 interface InspectionPoint {
   name: string;
@@ -160,11 +162,13 @@ export function InspectionChecklistSection() {
       id="inspection"
       className="mx-auto max-w-[1360px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
-      <div className="max-w-[56ch] space-y-3">
-        <h2 className="text-[28px] leading-[1.15] font-medium tracking-[-0.02em] text-[#edeef0] sm:text-[36px]">
-          Инструментальный контроль по 42 точкам
-        </h2>
-        <p className="text-[15px] leading-[1.6] text-[#a1a5ae] sm:text-[16px]">
+      <div className="max-w-[60ch] space-y-3">
+        <TextReveal
+          as="h2"
+          text="Инструментальный контроль по 42 точкам"
+          className="font-display text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-[#edf1f7] sm:text-[34px]"
+        />
+        <p className="text-[15px] leading-[1.6] text-[#9aa5b8] sm:text-[16px]">
           Выберите узел автомобиля, чтобы посмотреть контрольные допуски и
           измерительные приборы, которыми проверяем машину при каждой приёмке.
         </p>
@@ -173,7 +177,7 @@ export function InspectionChecklistSection() {
       <div
         role="tablist"
         aria-label="Узлы инструментального контроля"
-        className="mt-8 flex items-center gap-2 overflow-x-auto pb-2"
+        className="mt-8 flex items-center gap-6 overflow-x-auto border-b border-[#edf1f7]/[0.08]"
       >
         {INSPECTION_ZONES.map((zone) => {
           const active = zone.id === currentZone.id;
@@ -185,20 +189,20 @@ export function InspectionChecklistSection() {
               aria-selected={active}
               data-testid={`inspection-tab-${zone.id}`}
               onClick={() => setActiveZoneId(zone.id)}
-              className={`relative shrink-0 rounded-[8px] px-4 py-2 text-[14px] font-medium transition-colors duration-150 whitespace-nowrap ${
+              className={`relative shrink-0 pb-3.5 text-[14px] font-medium transition-colors duration-150 whitespace-nowrap ${
                 active
-                  ? "text-[#edeef0]"
-                  : "border border-[#edeef0]/[0.08] bg-[#181a1e] text-[#a1a5ae] hover:bg-[#22252b] hover:text-[#edeef0]"
+                  ? "text-[#edf1f7]"
+                  : "text-[#6f7c92] hover:text-[#9aa5b8]"
               }`}
             >
+              <span>{zone.label}</span>
               {active && (
                 <motion.span
-                  layoutId="inspectionZonePill"
+                  layoutId="inspectionZoneLine"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  className="absolute inset-0 rounded-[8px] border border-[#e05a2b]/60 bg-[#22252b]"
+                  className="absolute inset-x-0 bottom-0 h-[2px] bg-[#2563eb]"
                 />
               )}
-              <span className="relative z-10">{zone.label}</span>
             </button>
           );
         })}
@@ -212,39 +216,44 @@ export function InspectionChecklistSection() {
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           data-testid="inspection-panel"
-          className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12"
+          className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12"
         >
-          <div className="flex flex-col justify-between rounded-[14px] border border-[#edeef0]/[0.08] bg-[#181a1e] p-6 lg:col-span-5">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="flex h-9 w-9 items-center justify-center rounded-[8px] bg-[#22252b] text-[#f07a4f]">
-                  <Gauge size={18} weight="regular" />
-                </span>
-                <span className="font-mono-tabular text-[12px] text-[#7c818d]">
-                  {currentZone.pointsCount} точек · {currentZone.duration}
-                </span>
+          <div className="lg:col-span-5">
+            <SpotlightSurface className="h-full rounded-[12px] border border-[#edf1f7]/[0.1] bg-[#161c26] p-6 sm:p-7">
+              <div className="flex h-full flex-col justify-between space-y-6">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-[8px] bg-[#1f2735] text-[#7aa7ff]">
+                      <Gauge size={18} weight="regular" />
+                    </span>
+                    <div className="flex items-center gap-3 font-mono-tabular text-[12px] text-[#6f7c92]">
+                      <span>{currentZone.pointsCount} точек</span>
+                      <span>{currentZone.duration}</span>
+                    </div>
+                  </div>
+
+                  <h3 className="font-display text-[20px] font-medium tracking-[-0.015em] text-[#edf1f7]">
+                    {currentZone.label}
+                  </h3>
+
+                  <p className="text-[14px] leading-[1.6] text-[#9aa5b8]">
+                    {currentZone.summary}
+                  </p>
+                </div>
+
+                <div className="flex items-start gap-2.5 border-t border-[#edf1f7]/[0.08] pt-4 text-[13px] text-[#edf1f7]">
+                  <Wrench
+                    size={16}
+                    weight="regular"
+                    className="mt-0.5 shrink-0 text-[#7aa7ff]"
+                  />
+                  <span>{currentZone.equipment}</span>
+                </div>
               </div>
-
-              <h3 className="text-[22px] font-medium tracking-[-0.01em] text-[#edeef0]">
-                {currentZone.label}
-              </h3>
-
-              <p className="text-[14px] leading-[1.6] text-[#a1a5ae]">
-                {currentZone.summary}
-              </p>
-            </div>
-
-            <div className="mt-6 flex items-start gap-2.5 border-t border-[#edeef0]/[0.08] pt-4 text-[13px] text-[#edeef0]">
-              <Wrench
-                size={16}
-                weight="regular"
-                className="mt-0.5 shrink-0 text-[#f07a4f]"
-              />
-              <span>{currentZone.equipment}</span>
-            </div>
+            </SpotlightSurface>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+          <div className="grid grid-cols-1 border-t border-[#edf1f7]/[0.08] sm:grid-cols-2 lg:col-span-7">
             {currentZone.checks.map((item, idx) => (
               <motion.div
                 key={item.name}
@@ -255,22 +264,24 @@ export function InspectionChecklistSection() {
                   delay: idx * 0.04,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="flex flex-col justify-between rounded-[14px] border border-[#edeef0]/[0.08] bg-[#14161a] p-5"
+                className="flex flex-col justify-between border-b border-[#edf1f7]/[0.08] py-5 sm:px-5 sm:odd:border-r"
               >
                 <div className="flex items-start gap-2.5">
                   <CheckCircle
                     size={17}
                     weight="regular"
-                    className="mt-0.5 shrink-0 text-[#4cc38a]"
+                    className="mt-0.5 shrink-0 text-[#34c38f]"
                   />
-                  <div className="text-[14px] leading-[1.45] font-medium text-[#edeef0]">
+                  <div className="text-[14px] leading-[1.45] font-medium text-[#edf1f7]">
                     {item.name}
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#edeef0]/[0.08] pt-3">
-                  <span className="text-[12px] text-[#7c818d]">{item.tool}</span>
-                  <span className="font-mono-tabular text-[12px] text-[#f07a4f]">
+                <div className="mt-4 flex items-center justify-between gap-2 pt-2">
+                  <span className="text-[12px] text-[#6f7c92]">
+                    {item.tool}
+                  </span>
+                  <span className="font-mono-tabular text-[12px] text-[#7aa7ff]">
                     {item.tolerance}
                   </span>
                 </div>

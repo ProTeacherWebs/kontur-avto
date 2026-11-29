@@ -15,47 +15,27 @@ export function BrandStrip() {
   return (
     <section
       aria-label="Обслуживаемые марки автомобилей"
-      className="border-y border-[#edeef0]/[0.08] bg-[#0d0e10]"
+      className="border-y border-[#edf1f7]/[0.08] bg-[#0b0e13]"
     >
-      <div className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 divide-y divide-[#edf1f7]/[0.06] sm:grid-cols-4 sm:divide-y-0 lg:grid-cols-8 lg:divide-x">
           {SERVICED_BRANDS.map((brand) => (
             <button
               key={brand.name}
               type="button"
               onClick={() => handleBrandClick(brand.name)}
-              className="flex items-center justify-center gap-2.5 rounded-[8px] border border-[#edeef0]/[0.06] bg-[#14161a] px-3 py-2.5 text-[#a1a5ae] transition-colors duration-150 hover:border-[#e05a2b]/50 hover:text-[#edeef0] active:scale-[0.98]"
+              className="group relative flex items-center justify-center gap-2.5 px-3 py-4 text-[#9aa5b8] transition-colors duration-150 hover:bg-[#10141b] hover:text-[#edf1f7]"
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0"
-              >
-                <circle
-                  cx="10"
-                  cy="10"
-                  r="8.5"
-                  stroke="currentColor"
-                  strokeOpacity="0.45"
-                  strokeWidth="1.2"
-                />
-                <text
-                  x="10"
-                  y="12.5"
-                  textAnchor="middle"
-                  fill="currentColor"
-                  fontSize="7"
-                  fontFamily="var(--font-jetbrains-mono), monospace"
-                >
-                  {brand.code}
-                </text>
-              </svg>
+              <span className="font-mono-tabular text-[11px] text-[#6f7c92] transition-colors duration-150 group-hover:text-[#7aa7ff]">
+                {brand.code}
+              </span>
               <span className="text-[13px] font-medium tracking-[-0.01em] whitespace-nowrap">
                 {brand.name}
               </span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-4 bottom-0 h-[2px] origin-left scale-x-0 bg-[#2563eb] transition-transform duration-200 group-hover:scale-x-100"
+              />
             </button>
           ))}
         </div>

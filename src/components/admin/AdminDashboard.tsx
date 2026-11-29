@@ -165,16 +165,16 @@ export function AdminDashboard({ initialAuthenticated }: AdminDashboardProps) {
 
   if (!authenticated) {
     return (
-      <div className="flex min-h-[100dvh] items-center justify-center bg-[#121316] px-4 text-[#edeef0]">
-        <div className="w-full max-w-[420px] space-y-6 rounded-[14px] border border-[#edeef0]/[0.08] bg-[#181a1e] p-8">
+      <div className="flex min-h-[100dvh] items-center justify-center bg-[#10141b] px-4 text-[#edf1f7]">
+        <div className="w-full max-w-[420px] space-y-6 rounded-[14px] border border-[#edf1f7]/[0.08] bg-[#161c26] p-8">
           <div className="space-y-2">
-            <div className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] bg-[#22252b] text-[#f07a4f]">
+            <div className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] bg-[#1f2735] text-[#7aa7ff]">
               <LockKey size={20} weight="regular" />
             </div>
             <h1 className="text-[22px] font-medium tracking-[-0.02em]">
               Вход в панель управления
             </h1>
-            <p className="text-[13px] leading-[1.55] text-[#7c818d]">
+            <p className="text-[13px] leading-[1.55] text-[#6f7c92]">
               Управление контентом сайта, базой знаний ассистента и заявками
               «Контур Авто»
             </p>
@@ -184,7 +184,7 @@ export function AdminDashboard({ initialAuthenticated }: AdminDashboardProps) {
             <div className="flex flex-col gap-2">
               <label
                 htmlFor="admin-password"
-                className="text-[13px] font-medium text-[#edeef0]"
+                className="text-[13px] font-medium text-[#edf1f7]"
               >
                 Пароль администратора
               </label>
@@ -196,28 +196,28 @@ export function AdminDashboard({ initialAuthenticated }: AdminDashboardProps) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Введите пароль из .env"
-                className="h-11 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3.5 text-[14px] text-[#edeef0] placeholder:text-[#7c818d] focus:border-[#e05a2b] focus:ring-1 focus:ring-[#e05a2b] focus:outline-none"
+                className="h-11 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3.5 text-[14px] text-[#edf1f7] placeholder:text-[#6f7c92] focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] focus:outline-none"
               />
             </div>
 
             {authError && (
-              <p className="text-[13px] text-[#e5484d]">{authError}</p>
+              <p className="text-[13px] text-[#f0565c]">{authError}</p>
             )}
 
             <button
               type="submit"
               data-testid="admin-login-btn"
               disabled={loggingIn}
-              className="inline-flex h-11 w-full items-center justify-center rounded-[8px] bg-[#e05a2b] px-4 text-[14px] font-medium text-[#0d0e10] transition-colors hover:bg-[#ea683a] disabled:opacity-60"
+              className="inline-flex h-11 w-full items-center justify-center rounded-[8px] bg-[#2563eb] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#3b82f6] disabled:opacity-60"
             >
               {loggingIn ? "Проверка..." : "Войти в панель"}
             </button>
           </form>
 
-          <div className="border-t border-[#edeef0]/[0.08] pt-4">
+          <div className="border-t border-[#edf1f7]/[0.08] pt-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-[13px] text-[#a1a5ae] transition-colors hover:text-[#edeef0]"
+              className="inline-flex items-center gap-2 text-[13px] text-[#9aa5b8] transition-colors hover:text-[#edf1f7]"
             >
               <ArrowLeft size={15} weight="regular" />
               <span>Вернуться на сайт</span>
@@ -267,15 +267,15 @@ export function AdminDashboard({ initialAuthenticated }: AdminDashboardProps) {
   ];
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-[#121316] text-[#edeef0] lg:flex-row">
-      <aside className="flex w-full shrink-0 flex-col justify-between border-b border-[#edeef0]/[0.08] bg-[#0d0e10] p-4 lg:w-[248px] lg:border-r lg:border-b-0">
+    <div className="flex min-h-[100dvh] flex-col bg-[#10141b] text-[#edf1f7] lg:flex-row">
+      <aside className="flex w-full shrink-0 flex-col justify-between border-b border-[#edf1f7]/[0.08] bg-[#0b0e13] p-4 lg:w-[248px] lg:border-r lg:border-b-0">
         <div className="space-y-6">
           <div className="flex items-center justify-between px-2 pt-1">
             <div>
-              <div className="text-[15px] font-medium text-[#edeef0]">
+              <div className="text-[15px] font-medium text-[#edf1f7]">
                 {settings.contacts.brandName}
               </div>
-              <div className="text-[12px] text-[#7c818d]">
+              <div className="text-[12px] text-[#6f7c92]">
                 Панель администратора
               </div>
             </div>
@@ -295,11 +295,11 @@ export function AdminDashboard({ initialAuthenticated }: AdminDashboardProps) {
                   onClick={() => setActiveTab(item.id)}
                   className={`flex shrink-0 items-center gap-2.5 rounded-[8px] px-3 py-2 text-[14px] transition-colors whitespace-nowrap ${
                     active
-                      ? "border border-[#edeef0]/[0.1] bg-[#22252b] font-medium text-[#edeef0]"
-                      : "text-[#a1a5ae] hover:bg-[#181a1e] hover:text-[#edeef0]"
+                      ? "border border-[#edf1f7]/[0.1] bg-[#1f2735] font-medium text-[#edf1f7]"
+                      : "text-[#9aa5b8] hover:bg-[#161c26] hover:text-[#edf1f7]"
                   }`}
                 >
-                  <span className={active ? "text-[#f07a4f]" : "text-[#7c818d]"}>
+                  <span className={active ? "text-[#7aa7ff]" : "text-[#6f7c92]"}>
                     {item.icon}
                   </span>
                   <span>{item.label}</span>
@@ -309,10 +309,10 @@ export function AdminDashboard({ initialAuthenticated }: AdminDashboardProps) {
           </nav>
         </div>
 
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#edeef0]/[0.08] pt-4 lg:mt-0 lg:flex-col lg:items-stretch">
+        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#edf1f7]/[0.08] pt-4 lg:mt-0 lg:flex-col lg:items-stretch">
           <Link
             href="/"
-            className="inline-flex h-9 items-center gap-2 rounded-[8px] border border-[#edeef0]/[0.08] bg-[#181a1e] px-3 text-[13px] text-[#edeef0] transition-colors hover:bg-[#22252b]"
+            className="inline-flex h-9 items-center gap-2 rounded-[8px] border border-[#edf1f7]/[0.08] bg-[#161c26] px-3 text-[13px] text-[#edf1f7] transition-colors hover:bg-[#1f2735]"
           >
             <ArrowLeft size={15} weight="regular" />
             <span>Открыть сайт</span>
@@ -320,7 +320,7 @@ export function AdminDashboard({ initialAuthenticated }: AdminDashboardProps) {
           <button
             type="button"
             onClick={() => void handleLogout()}
-            className="inline-flex h-9 items-center gap-2 rounded-[8px] px-3 text-[13px] text-[#7c818d] transition-colors hover:bg-[#181a1e] hover:text-[#edeef0]"
+            className="inline-flex h-9 items-center gap-2 rounded-[8px] px-3 text-[13px] text-[#6f7c92] transition-colors hover:bg-[#161c26] hover:text-[#edf1f7]"
           >
             <SignOut size={15} weight="regular" />
             <span>Выйти</span>
@@ -331,15 +331,15 @@ export function AdminDashboard({ initialAuthenticated }: AdminDashboardProps) {
       <main className="flex-1 p-5 sm:p-8 lg:p-10">
         <div className="mx-auto max-w-[1120px]">
           {loadError && (
-            <div className="mb-6 rounded-[8px] border border-[#e5484d]/40 bg-[#e5484d]/10 px-4 py-3 text-[13px]">
+            <div className="mb-6 rounded-[8px] border border-[#f0565c]/40 bg-[#f0565c]/10 px-4 py-3 text-[13px]">
               {loadError}
             </div>
           )}
 
           {loading ? (
             <div className="space-y-4">
-              <div className="h-10 w-64 rounded-[8px] bg-[#181a1e]" />
-              <div className="h-64 rounded-[14px] bg-[#181a1e]" />
+              <div className="h-10 w-64 rounded-[8px] bg-[#161c26]" />
+              <div className="h-64 rounded-[14px] bg-[#161c26]" />
             </div>
           ) : (
             <>

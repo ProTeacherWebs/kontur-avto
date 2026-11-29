@@ -9,6 +9,10 @@ import {
   Check,
   Clock,
 } from "@phosphor-icons/react";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { NumberTicker } from "@/components/motion/NumberTicker";
+import { SpotlightSurface } from "@/components/motion/SpotlightSurface";
+import { TextReveal } from "@/components/motion/TextReveal";
 import { SERVICED_BRANDS } from "@/data/default-content";
 import {
   SELECT_BRAND_EVENT,
@@ -169,26 +173,28 @@ export function ServiceCalculatorSection() {
   return (
     <section
       id="calculator"
-      className="border-t border-[#edeef0]/[0.08] bg-[#0d0e10]"
+      className="border-t border-[#edf1f7]/[0.08] bg-[#0b0e13]"
     >
       <div className="mx-auto max-w-[1360px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-        <div className="max-w-[56ch] space-y-3">
-          <h2 className="text-[28px] leading-[1.15] font-medium tracking-[-0.02em] text-[#edeef0] sm:text-[36px]">
-            Калькулятор стоимости ТО и работ
-          </h2>
-          <p className="text-[15px] leading-[1.6] text-[#a1a5ae] sm:text-[16px]">
+        <div className="max-w-[60ch] space-y-3">
+          <TextReveal
+            as="h2"
+            text="Калькулятор стоимости ТО и работ"
+            className="font-display text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-[#edf1f7] sm:text-[34px]"
+          />
+          <p className="text-[15px] leading-[1.6] text-[#9aa5b8] sm:text-[16px]">
             Выберите марку, пробег и перечень операций. При выборе трёх и более
             позиций действует комплексная скидка 7% на работы.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div className="space-y-8 lg:col-span-7">
             <div className="space-y-3">
-              <div className="text-[13px] font-medium text-[#a1a5ae]">
+              <div className="text-[13px] font-medium text-[#9aa5b8]">
                 Марка автомобиля
               </div>
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-1.5 border border-[#edf1f7]/[0.08] bg-[#10141b] p-1.5 sm:grid-cols-4">
                 {SERVICED_BRANDS.map((brand) => {
                   const active = selectedBrand === brand.name;
                   return (
@@ -197,10 +203,10 @@ export function ServiceCalculatorSection() {
                       type="button"
                       data-testid={`calc-brand-${brand.name}`}
                       onClick={() => setSelectedBrand(brand.name)}
-                      className={`relative rounded-[8px] px-3 py-2.5 text-[13px] font-medium transition-colors duration-150 whitespace-nowrap ${
+                      className={`relative rounded-[6px] px-3 py-2 text-[13px] font-medium transition-colors duration-150 whitespace-nowrap ${
                         active
-                          ? "text-[#edeef0]"
-                          : "border border-[#edeef0]/[0.08] bg-[#181a1e] text-[#a1a5ae] hover:bg-[#22252b] hover:text-[#edeef0]"
+                          ? "text-[#edf1f7]"
+                          : "text-[#9aa5b8] hover:text-[#edf1f7]"
                       }`}
                     >
                       {active && (
@@ -211,7 +217,7 @@ export function ServiceCalculatorSection() {
                             stiffness: 380,
                             damping: 32,
                           }}
-                          className="absolute inset-0 rounded-[8px] border border-[#e05a2b]/65 bg-[#22252b]"
+                          className="absolute inset-0 rounded-[6px] border border-[#2563eb]/70 bg-[#1f2735]"
                         />
                       )}
                       <span className="relative z-10">{brand.name}</span>
@@ -221,16 +227,16 @@ export function ServiceCalculatorSection() {
               </div>
             </div>
 
-            <div className="space-y-3 rounded-[14px] border border-[#edeef0]/[0.08] bg-[#14161a] p-5">
+            <div className="space-y-3 border-y border-[#edf1f7]/[0.08] py-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <label
                   htmlFor="calc-mileage-range"
-                  className="text-[13px] font-medium text-[#edeef0]"
+                  className="text-[13px] font-medium text-[#edf1f7]"
                 >
                   Текущий пробег
                 </label>
-                <span className="font-mono-tabular text-[15px] font-medium text-[#f07a4f]">
-                  {new Intl.NumberFormat("ru-RU").format(mileage)} км
+                <span className="font-mono-tabular text-[15px] font-medium text-[#7aa7ff]">
+                  <NumberTicker value={mileage} /> км
                 </span>
               </div>
               <input
@@ -242,20 +248,22 @@ export function ServiceCalculatorSection() {
                 step={15000}
                 value={mileage}
                 onChange={(e) => setMileage(Number(e.target.value))}
-                className="h-2 w-full cursor-pointer appearance-none rounded-full bg-[#22252b] accent-[#e05a2b]"
+                className="h-2 w-full cursor-pointer appearance-none rounded-full bg-[#1f2735] accent-[#2563eb]"
               />
-              <div className="flex items-center justify-between text-[12px] text-[#7c818d]">
-                <span className="font-mono-tabular">15 000 км</span>
-                <span>{getMileageNote(mileage)}</span>
-                <span className="font-mono-tabular">180 000 км</span>
+              <div className="flex items-center justify-between gap-3 text-[12px] text-[#6f7c92]">
+                <span className="font-mono-tabular shrink-0">15 000 км</span>
+                <span className="text-center text-[#9aa5b8]">
+                  {getMileageNote(mileage)}
+                </span>
+                <span className="font-mono-tabular shrink-0">180 000 км</span>
               </div>
             </div>
 
             <div className="space-y-3">
-              <div className="text-[13px] font-medium text-[#a1a5ae]">
+              <div className="text-[13px] font-medium text-[#9aa5b8]">
                 Необходимые работы
               </div>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="divide-y divide-[#edf1f7]/[0.08] border-y border-[#edf1f7]/[0.08]">
                 {OPERATIONS.map((op) => {
                   const checked = selectedOps.includes(op.id);
                   return (
@@ -265,27 +273,29 @@ export function ServiceCalculatorSection() {
                       data-testid={`calc-op-${op.id}`}
                       aria-pressed={checked}
                       onClick={() => toggleOperation(op.id)}
-                      className={`flex items-start justify-between gap-3 rounded-[12px] border p-4 text-left transition-colors duration-150 ${
+                      className={`flex w-full items-center justify-between gap-4 border-l-2 px-3 py-4 text-left transition-colors duration-150 ${
                         checked
-                          ? "border-[#e05a2b]/60 bg-[#181a1e]"
-                          : "border-[#edeef0]/[0.08] bg-[#14161a] hover:bg-[#181a1e]"
+                          ? "border-l-[#2563eb] bg-[#161c26]/85"
+                          : "border-l-transparent hover:bg-[#161c26]/45"
                       }`}
                     >
-                      <div className="space-y-1">
-                        <div className="text-[14px] font-medium text-[#edeef0]">
+                      <div className="min-w-0 space-y-1">
+                        <div className="text-[14px] font-medium text-[#edf1f7]">
                           {op.title}
                         </div>
-                        <div className="font-mono-tabular text-[12px] text-[#7c818d]">
-                          от {new Intl.NumberFormat("ru-RU").format(op.price)} ₽ ·{" "}
-                          {op.minutes} мин
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-tabular text-[12px] text-[#6f7c92]">
+                          <span>
+                            от {new Intl.NumberFormat("ru-RU").format(op.price)} ₽
+                          </span>
+                          <span>{op.minutes} мин</span>
                         </div>
                       </div>
                       <span
                         aria-hidden="true"
-                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] border transition-colors ${
+                        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] border transition-colors ${
                           checked
-                            ? "border-[#e05a2b] bg-[#e05a2b] text-[#0d0e10]"
-                            : "border-[#edeef0]/[0.18] bg-[#22252b] text-transparent"
+                            ? "border-[#2563eb] bg-[#2563eb] text-white"
+                            : "border-[#edf1f7]/[0.2] bg-[#161c26] text-transparent"
                         }`}
                       >
                         <Check size={12} weight="regular" />
@@ -298,26 +308,28 @@ export function ServiceCalculatorSection() {
           </div>
 
           <div className="lg:sticky lg:top-24 lg:col-span-5">
-            <div
-              data-testid="calc-estimate-card"
-              className="rounded-[14px] border border-[#edeef0]/[0.1] bg-[#181a1e] p-6 sm:p-7"
+            <SpotlightSurface
+              dataTestId="calc-estimate-card"
+              className="rounded-[12px] border border-[#edf1f7]/[0.12] bg-[#161c26] p-6 sm:p-7"
             >
-              <div className="flex items-center justify-between gap-3 border-b border-[#edeef0]/[0.08] pb-4">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-[#22252b] text-[#f07a4f]">
+              <div className="flex items-center justify-between gap-3 border-b border-[#edf1f7]/[0.08] pb-4">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-[#1f2735] text-[#7aa7ff]">
                     <Calculator size={17} weight="regular" />
                   </span>
                   <div>
-                    <div className="text-[15px] font-medium text-[#edeef0]">
+                    <div className="text-[15px] font-medium text-[#edf1f7]">
                       Предварительная смета
                     </div>
-                    <div className="font-mono-tabular text-[12px] text-[#7c818d]">
-                      {selectedBrand} ·{" "}
-                      {new Intl.NumberFormat("ru-RU").format(mileage)} км
+                    <div className="flex items-center gap-2 font-mono-tabular text-[12px] text-[#6f7c92]">
+                      <span>{selectedBrand}</span>
+                      <span>
+                        {new Intl.NumberFormat("ru-RU").format(mileage)} км
+                      </span>
                     </div>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 font-mono-tabular text-[12px] text-[#a1a5ae]">
+                <span className="inline-flex items-center gap-1.5 font-mono-tabular text-[12px] text-[#9aa5b8]">
                   <Clock size={14} weight="regular" />
                   <span>{formatDuration(calculation.totalMinutes)}</span>
                 </span>
@@ -333,10 +345,10 @@ export function ServiceCalculatorSection() {
                   return (
                     <li
                       key={op.id}
-                      className="flex items-baseline justify-between gap-4 text-[#a1a5ae]"
+                      className="flex items-baseline justify-between gap-4 text-[#9aa5b8]"
                     >
                       <span className="truncate">{op.title}</span>
-                      <span className="font-mono-tabular shrink-0 text-[#edeef0]">
+                      <span className="font-mono-tabular shrink-0 text-[#edf1f7]">
                         {new Intl.NumberFormat("ru-RU").format(multPrice)} ₽
                       </span>
                     </li>
@@ -344,9 +356,9 @@ export function ServiceCalculatorSection() {
                 })}
               </ul>
 
-              <div className="space-y-2 border-t border-[#edeef0]/[0.08] pt-4">
+              <div className="space-y-2 border-t border-[#edf1f7]/[0.08] pt-4">
                 {calculation.hasPackageDiscount && (
-                  <div className="flex items-center justify-between text-[13px] text-[#4cc38a]">
+                  <div className="flex items-center justify-between text-[13px] text-[#34c38f]">
                     <span>Комплексная скидка 7%</span>
                     <span className="font-mono-tabular">
                       -
@@ -359,43 +371,39 @@ export function ServiceCalculatorSection() {
                 )}
 
                 <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-[14px] text-[#a1a5ae]">
+                  <span className="text-[14px] text-[#9aa5b8]">
                     Итого за работы (от)
                   </span>
-                  <motion.span
-                    key={calculation.total}
-                    initial={{ opacity: 0.5, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.18 }}
+                  <span
                     data-testid="calc-total-price"
-                    className="font-mono-tabular text-[28px] font-medium text-[#edeef0]"
+                    className="font-mono-tabular text-[28px] font-medium text-[#edf1f7]"
                   >
-                    {new Intl.NumberFormat("ru-RU").format(calculation.total)} ₽
-                  </motion.span>
+                    <NumberTicker value={calculation.total} /> ₽
+                  </span>
                 </div>
               </div>
 
               <div className="mt-6 flex flex-col gap-2.5">
-                <button
+                <MagneticButton
                   type="button"
-                  data-testid="calc-prefill-booking"
+                  dataTestId="calc-prefill-booking"
                   onClick={handlePrefillBooking}
-                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] bg-[#e05a2b] px-4 text-[14px] font-medium text-[#0d0e10] transition-colors hover:bg-[#ea683a] active:scale-[0.98]"
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] bg-[#2563eb] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#3b82f6]"
                 >
                   <CalendarCheck size={17} weight="regular" />
                   <span>Заполнить заявку</span>
-                </button>
+                </MagneticButton>
                 <button
                   type="button"
                   data-testid="calc-ask-assistant"
                   onClick={handleAskAssistant}
-                  className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-4 text-[13px] font-medium text-[#edeef0] transition-colors hover:bg-[#2a2e36]"
+                  className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[8px] border border-[#edf1f7]/[0.14] bg-[#1f2735] px-4 text-[13px] font-medium text-[#edf1f7] transition-colors hover:bg-[#273142]"
                 >
                   <ChatCenteredText size={16} weight="regular" />
                   <span>Передать расчёт мастеру</span>
                 </button>
               </div>
-            </div>
+            </SpotlightSurface>
           </div>
         </div>
       </div>

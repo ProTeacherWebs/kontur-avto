@@ -305,24 +305,24 @@ export function AssistantWidget({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-3 flex h-[min(560px,calc(100dvh-6rem))] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[18px] border border-[#edeef0]/[0.12] bg-[#14161a] shadow-[0_24px_60px_rgba(0,0,0,0.65)] sm:w-[400px]"
+            className="mb-3 flex h-[min(560px,calc(100dvh-6rem))] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[14px] border border-[#edf1f7]/[0.14] bg-[#10141b] shadow-[0_24px_60px_rgba(0,0,0,0.68)] sm:w-[400px]"
           >
-            <header className="flex items-center justify-between gap-3 border-b border-[#edeef0]/[0.08] bg-[#181a1e] px-4 py-3.5">
+            <header className="flex items-center justify-between gap-3 border-b border-[#edf1f7]/[0.08] bg-[#161c26] px-4 py-3.5">
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#22252b] text-[#f07a4f]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#1f2735] text-[#7aa7ff]">
                   <ChatCenteredText size={18} weight="regular" />
                 </span>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <h2 className="truncate text-[14px] font-medium text-[#edeef0]">
+                    <h2 className="font-display truncate text-[13px] font-medium text-[#edf1f7]">
                       Мастер-консультант
                     </h2>
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-[#4cc38a]"
+                      className="h-1.5 w-1.5 rounded-full bg-[#34c38f]"
                     />
                   </div>
-                  <p className="truncate text-[12px] text-[#7c818d]">
+                  <p className="truncate text-[12px] text-[#6f7c92]">
                     {contacts.brandName}: база сервиса и AI-агент
                   </p>
                 </div>
@@ -336,7 +336,7 @@ export function AssistantWidget({
                     aria-label="Очистить историю диалога"
                     title="Очистить чат"
                     onClick={() => void handleClearChat()}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[#7c818d] transition-colors hover:bg-[#22252b] hover:text-[#edeef0]"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[#6f7c92] transition-colors hover:bg-[#1f2735] hover:text-[#edf1f7]"
                   >
                     <Trash size={16} weight="regular" />
                   </button>
@@ -345,7 +345,7 @@ export function AssistantWidget({
                   type="button"
                   aria-label="Закрыть чат"
                   onClick={() => setOpen(false)}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[#a1a5ae] transition-colors hover:bg-[#22252b] hover:text-[#edeef0]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[#9aa5b8] transition-colors hover:bg-[#1f2735] hover:text-[#edf1f7]"
                 >
                   <X size={16} weight="regular" />
                 </button>
@@ -358,21 +358,21 @@ export function AssistantWidget({
             >
               {messages.length === 0 ? (
                 <div className="space-y-4">
-                  <div className="rounded-[12px] border border-[#edeef0]/[0.08] bg-[#181a1e] p-4 text-[13px] leading-[1.55] text-[#a1a5ae]">
+                  <div className="rounded-[10px] border border-[#edf1f7]/[0.08] bg-[#161c26] p-4 text-[13px] leading-[1.55] text-[#9aa5b8]">
                     Спросите про стоимость работ, сроки ТО, гарантию или адрес
                     бокса. Если ответ есть в базе сервиса, выдам его сразу; если
                     вопрос новый, подключу AI-мастера и сохраню ответ в базу.
                   </div>
 
                   <div className="space-y-2">
-                    <p className="text-[12px] text-[#7c818d]">Частые вопросы</p>
+                    <p className="text-[12px] text-[#6f7c92]">Частые вопросы</p>
                     <div className="flex flex-col gap-2">
                       {starterQuestions.map((q) => (
                         <button
                           key={q}
                           type="button"
                           onClick={() => void sendQuestion(q)}
-                          className="rounded-[8px] border border-[#edeef0]/[0.08] bg-[#181a1e] px-3 py-2 text-left text-[13px] text-[#edeef0] transition-colors hover:border-[#e05a2b]/50 hover:bg-[#22252b]"
+                          className="rounded-[8px] border border-[#edf1f7]/[0.08] bg-[#161c26] px-3 py-2 text-left text-[13px] text-[#edf1f7] transition-colors hover:border-[#2563eb]/65 hover:bg-[#1f2735]"
                         >
                           {q}
                         </button>
@@ -394,20 +394,20 @@ export function AssistantWidget({
                       }`}
                     >
                       <div
-                        className={`max-w-[88%] rounded-[12px] px-3.5 py-2.5 text-[13px] leading-[1.55] ${
+                        className={`max-w-[88%] rounded-[10px] px-3.5 py-2.5 text-[13px] leading-[1.55] ${
                           isUser
-                            ? "bg-[#22252b] text-[#edeef0]"
-                            : "border border-[#edeef0]/[0.08] bg-[#181a1e] text-[#edeef0]"
+                            ? "bg-[#1f2735] text-[#edf1f7]"
+                            : "border border-[#edf1f7]/[0.08] bg-[#161c26] text-[#edf1f7]"
                         }`}
                       >
                         {!isUser && (
                           <div className="mb-1.5 flex items-center gap-2">
                             <span
                               data-testid="message-source-badge"
-                              className={`font-mono-tabular text-[11px] ${
+                              className={`text-[11px] font-medium ${
                                 msg.source === "db"
-                                  ? "text-[#4cc38a]"
-                                  : "text-[#f07a4f]"
+                                  ? "text-[#34c38f]"
+                                  : "text-[#7aa7ff]"
                               }`}
                             >
                               {msg.source === "db"
@@ -415,7 +415,7 @@ export function AssistantWidget({
                                 : "AI-мастер"}
                             </span>
                             {msg.edited && (
-                              <span className="text-[11px] text-[#7c818d]">
+                              <span className="text-[11px] text-[#6f7c92]">
                                 (изменено)
                               </span>
                             )}
@@ -430,7 +430,7 @@ export function AssistantWidget({
                               rows={3}
                               value={editingDraft}
                               onChange={(e) => setEditingDraft(e.target.value)}
-                              className="w-full rounded-[6px] border border-[#edeef0]/[0.16] bg-[#121316] p-2 text-[13px] text-[#edeef0] focus:border-[#e05a2b] focus:outline-none"
+                              className="w-full rounded-[6px] border border-[#edf1f7]/[0.16] bg-[#10141b] p-2 text-[13px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
                             />
                             <div className="flex items-center justify-end gap-2">
                               <button
@@ -439,7 +439,7 @@ export function AssistantWidget({
                                   setEditingId(null);
                                   setEditingDraft("");
                                 }}
-                                className="rounded-[6px] border border-[#edeef0]/[0.12] px-2.5 py-1 text-[12px] text-[#a1a5ae] hover:text-[#edeef0]"
+                                className="rounded-[6px] border border-[#edf1f7]/[0.14] px-2.5 py-1 text-[12px] text-[#9aa5b8] hover:text-[#edf1f7]"
                               >
                                 Отмена
                               </button>
@@ -447,7 +447,7 @@ export function AssistantWidget({
                                 type="button"
                                 data-testid="message-edit-save"
                                 onClick={() => void handleSaveEdit(msg.id)}
-                                className="inline-flex items-center gap-1 rounded-[6px] bg-[#e05a2b] px-2.5 py-1 text-[12px] font-medium text-[#0d0e10] hover:bg-[#ea683a]"
+                                className="inline-flex items-center gap-1 rounded-[6px] bg-[#2563eb] px-2.5 py-1 text-[12px] font-medium text-white hover:bg-[#3b82f6]"
                               >
                                 <Check size={13} weight="regular" />
                                 <span>Сохранить</span>
@@ -459,7 +459,7 @@ export function AssistantWidget({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-2 px-1 text-[11px] text-[#7c818d]">
+                      <div className="flex items-center gap-2 px-1 text-[11px] text-[#6f7c92]">
                         <span className="font-mono-tabular">
                           {formatTime(msg.createdAt)}
                         </span>
@@ -474,7 +474,7 @@ export function AssistantWidget({
                                 setEditingId(msg.id);
                                 setEditingDraft(msg.content);
                               }}
-                              className="rounded p-1 text-[#7c818d] hover:bg-[#22252b] hover:text-[#edeef0]"
+                              className="rounded p-1 text-[#6f7c92] hover:bg-[#1f2735] hover:text-[#edf1f7]"
                             >
                               <PencilSimple size={13} weight="regular" />
                             </button>
@@ -483,7 +483,7 @@ export function AssistantWidget({
                               data-testid="message-delete-btn"
                               aria-label="Удалить сообщение"
                               onClick={() => void handleDeleteMessage(msg.id)}
-                              className="rounded p-1 text-[#7c818d] hover:bg-[#22252b] hover:text-[#e5484d]"
+                              className="rounded p-1 text-[#6f7c92] hover:bg-[#1f2735] hover:text-[#f0565c]"
                             >
                               <Trash size={13} weight="regular" />
                             </button>
@@ -497,14 +497,14 @@ export function AssistantWidget({
 
               {sending && (
                 <div className="flex items-start">
-                  <div className="rounded-[12px] border border-[#edeef0]/[0.08] bg-[#181a1e] px-3.5 py-2.5 text-[13px] text-[#a1a5ae]">
+                  <div className="rounded-[10px] border border-[#edf1f7]/[0.08] bg-[#161c26] px-3.5 py-2.5 text-[13px] text-[#9aa5b8]">
                     Подбираю ответ по базе сервиса...
                   </div>
                 </div>
               )}
 
               {error && (
-                <div className="rounded-[8px] border border-[#e5484d]/40 bg-[#e5484d]/10 px-3 py-2 text-[12px] text-[#edeef0]">
+                <div className="rounded-[8px] border border-[#f0565c]/40 bg-[#f0565c]/10 px-3 py-2 text-[12px] text-[#edf1f7]">
                   {error}
                 </div>
               )}
@@ -512,7 +512,7 @@ export function AssistantWidget({
 
             <form
               onSubmit={handleFormSubmit}
-              className="border-t border-[#edeef0]/[0.08] bg-[#181a1e] p-3"
+              className="border-t border-[#edf1f7]/[0.08] bg-[#161c26] p-3"
             >
               <div className="flex items-center gap-2">
                 <input
@@ -522,14 +522,14 @@ export function AssistantWidget({
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Задайте вопрос по ремонту или ценам"
-                  className="h-10 flex-1 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3 text-[13px] text-[#edeef0] placeholder:text-[#7c818d] focus:border-[#e05a2b] focus:ring-1 focus:ring-[#e05a2b] focus:outline-none"
+                  className="h-10 flex-1 rounded-[8px] border border-[#edf1f7]/[0.14] bg-[#1f2735] px-3 text-[13px] text-[#edf1f7] placeholder:text-[#6f7c92] focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] focus:outline-none"
                 />
                 <button
                   type="submit"
                   data-testid="assistant-send"
                   aria-label="Отправить вопрос"
                   disabled={sending || input.trim().length === 0}
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#e05a2b] text-[#0d0e10] transition-colors hover:bg-[#ea683a] disabled:opacity-50"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#2563eb] text-white transition-colors hover:bg-[#3b82f6] disabled:opacity-50"
                 >
                   <PaperPlaneTilt size={17} weight="regular" />
                 </button>
@@ -545,15 +545,15 @@ export function AssistantWidget({
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           data-testid="assistant-toggle"
-          className="inline-flex h-12 items-center gap-3 rounded-[14px] border border-[#edeef0]/[0.14] bg-[#181a1e] px-4 text-[14px] font-medium text-[#edeef0] shadow-[0_12px_32px_rgba(0,0,0,0.5)] transition-colors duration-150 hover:border-[#e05a2b]/60 hover:bg-[#22252b] active:scale-[0.98]"
+          className="inline-flex h-12 items-center gap-3 rounded-[12px] border border-[#edf1f7]/[0.16] bg-[#161c26] px-4 text-[14px] font-medium text-[#edf1f7] shadow-[0_12px_32px_rgba(0,0,0,0.5)] transition-colors duration-150 hover:border-[#2563eb] hover:bg-[#1f2735]"
         >
-          <span className="text-[#f07a4f]">
+          <span className="text-[#7aa7ff]">
             <ChatCenteredText size={20} weight="regular" />
           </span>
           <span className="whitespace-nowrap">Мастер-консультант</span>
           <span
             aria-hidden="true"
-            className="h-2 w-2 rounded-full bg-[#4cc38a]"
+            className="h-2 w-2 rounded-full bg-[#34c38f]"
           />
         </button>
       </div>

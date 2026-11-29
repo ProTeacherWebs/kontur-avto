@@ -1,19 +1,26 @@
 import type { Metadata } from "next";
-import { Manrope, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Unbounded } from "next/font/google";
 import { MotionProvider } from "@/components/site/MotionProvider";
 import "./globals.css";
 
-const manrope = Manrope({
+const unbounded = Unbounded({
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600"],
-  variable: "--font-manrope",
+  weight: ["400", "500"],
+  variable: "--font-unbounded",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600"],
+  variable: "--font-ibm-plex-sans",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin", "cyrillic"],
   weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
@@ -31,9 +38,9 @@ export default function RootLayout({
   return (
     <html
       lang="ru"
-      className={`${manrope.variable} ${jetbrainsMono.variable} dark`}
+      className={`${unbounded.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} dark`}
     >
-      <body className="min-h-[100dvh] bg-[#121316] text-[#edeef0] antialiased">
+      <body className="min-h-[100dvh] bg-[#10141b] text-[#edf1f7] antialiased">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

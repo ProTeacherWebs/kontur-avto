@@ -20,7 +20,7 @@ export default async function HomePage() {
   const { settings, services, reviews, qaEntries } = await getPublicSiteData();
 
   return (
-    <div className="min-h-[100dvh] bg-[#121316] text-[#edeef0]">
+    <div className="min-h-[100dvh] bg-[#10141b] text-[#edf1f7]">
       <Header
         brandName={settings.contacts.brandName}
         primaryCta={settings.hero.primaryCta}

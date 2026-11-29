@@ -6,6 +6,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "motion/react";
 import { Wrench } from "@phosphor-icons/react";
+import { ParallaxMedia } from "@/components/motion/ParallaxMedia";
+import { TextReveal } from "@/components/motion/TextReveal";
 import type { ProcessStepItem } from "@/types/site";
 
 interface ProcessSectionProps {
@@ -83,23 +85,25 @@ export function ProcessSection({
     <section
       id="process"
       ref={sectionRef}
-      className="border-y border-[#edeef0]/[0.08] bg-[#0d0e10]"
+      className="border-y border-[#edf1f7]/[0.08] bg-[#0b0e13]"
     >
       <div className="mx-auto max-w-[1360px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 lg:items-start">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
           <div className="space-y-6 lg:sticky lg:top-24 lg:col-span-5">
             <div className="space-y-3">
-              <h2 className="text-[28px] leading-[1.15] font-medium tracking-[-0.02em] text-[#edeef0] sm:text-[36px]">
-                Прозрачный регламент от заезда до выдачи ключей
-              </h2>
-              <p className="text-[15px] leading-[1.6] text-[#a1a5ae]">
+              <TextReveal
+                as="h2"
+                text="Прозрачный регламент от заезда до выдачи ключей"
+                className="font-display text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-[#edf1f7] sm:text-[34px]"
+              />
+              <p className="text-[15px] leading-[1.6] text-[#9aa5b8]">
                 Каждый этап фиксируется в заказ-наряде, чтобы вы точно знали,
                 какие работы выполнены и за что платите.
               </p>
             </div>
 
-            <div className="overflow-hidden rounded-[14px] border border-[#edeef0]/[0.08] bg-[#181a1e]">
-              <div className="relative aspect-[4/3] w-full bg-[#121316]">
+            <div className="overflow-hidden rounded-[12px] border border-[#edf1f7]/[0.1] bg-[#161c26]">
+              <ParallaxMedia className="relative aspect-[4/3] w-full bg-[#10141b]">
                 <Image
                   src={workshopImageUrl}
                   alt="Калибровочный стенд 3D развал-схождения на литом диске автомобиля"
@@ -109,26 +113,26 @@ export function ProcessSection({
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#181a1e] via-transparent to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#161c26] via-transparent to-transparent"
                 />
-              </div>
+              </ParallaxMedia>
 
               {currentStep && (
-                <div className="flex items-center justify-between gap-4 border-t border-[#edeef0]/[0.08] px-5 py-4">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#22252b] text-[#f07a4f]">
+                <div className="flex items-center justify-between gap-4 border-t border-[#edf1f7]/[0.08] px-5 py-4">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#1f2735] text-[#7aa7ff]">
                       <Wrench size={16} weight="regular" />
                     </span>
                     <div className="min-w-0">
-                      <div className="font-mono-tabular text-[12px] text-[#7c818d]">
+                      <div className="font-mono-tabular text-[12px] text-[#6f7c92]">
                         Этап {currentStep.step}
                       </div>
-                      <div className="truncate text-[14px] font-medium text-[#edeef0]">
+                      <div className="truncate text-[14px] font-medium text-[#edf1f7]">
                         {currentStep.title}
                       </div>
                     </div>
                   </div>
-                  <span className="font-mono-tabular shrink-0 text-[12px] text-[#f07a4f]">
+                  <span className="font-mono-tabular shrink-0 text-[12px] text-[#7aa7ff]">
                     {currentStep.metric}
                   </span>
                 </div>
@@ -139,47 +143,45 @@ export function ProcessSection({
           <div className="relative pl-6 sm:pl-8 lg:col-span-7">
             <div
               aria-hidden="true"
-              className="absolute top-3 bottom-3 left-1.5 w-px bg-[#edeef0]/[0.08]"
+              className="absolute top-3 bottom-3 left-1.5 w-px bg-[#edf1f7]/[0.08]"
             />
             <div
               ref={railRef}
               aria-hidden="true"
-              className="absolute top-3 bottom-3 left-1.5 w-px origin-top bg-[#e05a2b]"
+              className="absolute top-3 bottom-3 left-1.5 w-px origin-top bg-[#2563eb]"
             />
 
-            <div className="space-y-5">
+            <div className="divide-y divide-[#edf1f7]/[0.08] border-y border-[#edf1f7]/[0.08]">
               {steps.map((item, idx) => {
                 const isActive = idx === activeIndex;
                 return (
                   <article
                     key={item.step}
                     onMouseEnter={() => setActiveIndex(idx)}
-                    className={`process-step-card relative rounded-[14px] border p-6 transition-colors duration-200 ${
-                      isActive
-                        ? "border-[#e05a2b]/50 bg-[#181a1e]"
-                        : "border-[#edeef0]/[0.08] bg-[#14161a]"
+                    className={`process-step-card relative px-3 py-6 transition-colors duration-200 sm:px-5 ${
+                      isActive ? "bg-[#161c26]/70" : "bg-transparent"
                     }`}
                   >
                     <span
                       aria-hidden="true"
                       className={`absolute top-7 -left-[25px] h-2.5 w-2.5 rounded-full border transition-colors duration-200 sm:-left-[33px] ${
                         isActive
-                          ? "border-[#e05a2b] bg-[#e05a2b]"
-                          : "border-[#edeef0]/[0.24] bg-[#121316]"
+                          ? "border-[#2563eb] bg-[#2563eb]"
+                          : "border-[#edf1f7]/[0.24] bg-[#0b0e13]"
                       }`}
                     />
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono-tabular text-[13px] text-[#f07a4f]">
+                      <span className="font-mono-tabular text-[13px] text-[#7aa7ff]">
                         {item.step}
                       </span>
-                      <span className="font-mono-tabular text-[12px] text-[#7c818d]">
+                      <span className="font-mono-tabular text-[12px] text-[#6f7c92]">
                         {item.metric}
                       </span>
                     </div>
-                    <h3 className="mt-2 text-[20px] font-medium tracking-[-0.01em] text-[#edeef0]">
+                    <h3 className="mt-2 font-display text-[19px] font-medium tracking-[-0.015em] text-[#edf1f7]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-[14px] leading-[1.6] text-[#a1a5ae]">
+                    <p className="mt-2 text-[14px] leading-[1.6] text-[#9aa5b8]">
                       {item.description}
                     </p>
                   </article>

@@ -51,12 +51,12 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#edeef0]/[0.08] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#edf1f7]/[0.08] pb-4">
         <div>
-          <h1 className="text-[24px] font-medium tracking-[-0.02em] text-[#edeef0]">
+          <h1 className="text-[24px] font-medium tracking-[-0.02em] text-[#edf1f7]">
             Контент сайта
           </h1>
-          <p className="mt-1 text-[13px] text-[#7c818d]">
+          <p className="mt-1 text-[13px] text-[#6f7c92]">
             Редактирование текстов первого экрана, принципов сервиса, цифр и
             контактов
           </p>
@@ -66,7 +66,7 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
           type="submit"
           data-testid="admin-save-content"
           disabled={saving}
-          className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#e05a2b] px-4 text-[14px] font-medium text-[#0d0e10] transition-colors hover:bg-[#ea683a] disabled:opacity-60"
+          className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#2563eb] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#3b82f6] disabled:opacity-60"
         >
           <FloppyDisk size={16} weight="regular" />
           <span>{saving ? "Сохранение..." : "Сохранить контент"}</span>
@@ -76,21 +76,21 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
       {statusMsg && (
         <div
           data-testid="admin-content-saved"
-          className="flex items-center gap-2 rounded-[8px] border border-[#4cc38a]/40 bg-[#4cc38a]/10 px-4 py-2.5 text-[13px] text-[#edeef0]"
+          className="flex items-center gap-2 rounded-[8px] border border-[#34c38f]/40 bg-[#34c38f]/10 px-4 py-2.5 text-[13px] text-[#edf1f7]"
         >
-          <Check size={16} weight="regular" className="text-[#4cc38a]" />
+          <Check size={16} weight="regular" className="text-[#34c38f]" />
           <span>{statusMsg}</span>
         </div>
       )}
 
       {error && (
-        <div className="rounded-[8px] border border-[#e5484d]/40 bg-[#e5484d]/10 px-4 py-2.5 text-[13px] text-[#edeef0]">
+        <div className="rounded-[8px] border border-[#f0565c]/40 bg-[#f0565c]/10 px-4 py-2.5 text-[13px] text-[#edf1f7]">
           {error}
         </div>
       )}
 
-      <section className="space-y-4 rounded-[14px] border border-[#edeef0]/[0.08] bg-[#181a1e] p-6">
-        <h2 className="text-[16px] font-medium text-[#edeef0]">
+      <section className="space-y-4 rounded-[14px] border border-[#edf1f7]/[0.08] bg-[#161c26] p-6">
+        <h2 className="text-[16px] font-medium text-[#edf1f7]">
           Первый экран (Hero)
         </h2>
 
@@ -98,7 +98,7 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
           <div className="flex flex-col gap-2">
             <label
               htmlFor="hero-status"
-              className="text-[13px] font-medium text-[#a1a5ae]"
+              className="text-[13px] font-medium text-[#9aa5b8]"
             >
               Статус боксов
             </label>
@@ -112,14 +112,14 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
                   hero: { ...prev.hero, statusText: e.target.value },
                 }))
               }
-              className="h-10 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3 text-[14px] text-[#edeef0] focus:border-[#e05a2b] focus:outline-none"
+              className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
 
           <div className="flex flex-col gap-2">
             <label
               htmlFor="hero-headline"
-              className="text-[13px] font-medium text-[#a1a5ae]"
+              className="text-[13px] font-medium text-[#9aa5b8]"
             >
               Главный заголовок
             </label>
@@ -134,7 +134,7 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
                   hero: { ...prev.hero, headline: e.target.value },
                 }))
               }
-              className="h-10 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3 text-[14px] text-[#edeef0] focus:border-[#e05a2b] focus:outline-none"
+              className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
         </div>
@@ -142,7 +142,7 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
         <div className="flex flex-col gap-2">
           <label
             htmlFor="hero-subheadline"
-            className="text-[13px] font-medium text-[#a1a5ae]"
+            className="text-[13px] font-medium text-[#9aa5b8]"
           >
             Подзаголовок
           </label>
@@ -156,7 +156,7 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
                 hero: { ...prev.hero, subheadline: e.target.value },
               }))
             }
-            className="rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] p-3 text-[14px] text-[#edeef0] focus:border-[#e05a2b] focus:outline-none"
+            className="rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] p-3 text-[14px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
           />
         </div>
 
@@ -164,7 +164,7 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
           <div className="flex flex-col gap-2">
             <label
               htmlFor="hero-primary-cta"
-              className="text-[13px] font-medium text-[#a1a5ae]"
+              className="text-[13px] font-medium text-[#9aa5b8]"
             >
               Основная кнопка
             </label>
@@ -178,14 +178,14 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
                   hero: { ...prev.hero, primaryCta: e.target.value },
                 }))
               }
-              className="h-10 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3 text-[14px] text-[#edeef0] focus:border-[#e05a2b] focus:outline-none"
+              className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
 
           <div className="flex flex-col gap-2">
             <label
               htmlFor="hero-secondary-cta"
-              className="text-[13px] font-medium text-[#a1a5ae]"
+              className="text-[13px] font-medium text-[#9aa5b8]"
             >
               Вторичная кнопка
             </label>
@@ -199,14 +199,14 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
                   hero: { ...prev.hero, secondaryCta: e.target.value },
                 }))
               }
-              className="h-10 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3 text-[14px] text-[#edeef0] focus:border-[#e05a2b] focus:outline-none"
+              className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
         </div>
       </section>
 
-      <section className="space-y-4 rounded-[14px] border border-[#edeef0]/[0.08] bg-[#181a1e] p-6">
-        <h2 className="text-[16px] font-medium text-[#edeef0]">
+      <section className="space-y-4 rounded-[14px] border border-[#edf1f7]/[0.08] bg-[#161c26] p-6">
+        <h2 className="text-[16px] font-medium text-[#edf1f7]">
           О сервисе и показатели
         </h2>
 
@@ -214,7 +214,7 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
           <div className="flex flex-col gap-2">
             <label
               htmlFor="about-title"
-              className="text-[13px] font-medium text-[#a1a5ae]"
+              className="text-[13px] font-medium text-[#9aa5b8]"
             >
               Заголовок блока
             </label>
@@ -228,14 +228,14 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
                   about: { ...prev.about, title: e.target.value },
                 }))
               }
-              className="h-10 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3 text-[14px] text-[#edeef0] focus:border-[#e05a2b] focus:outline-none"
+              className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
 
           <div className="flex flex-col gap-2">
             <label
               htmlFor="about-lead"
-              className="text-[13px] font-medium text-[#a1a5ae]"
+              className="text-[13px] font-medium text-[#9aa5b8]"
             >
               Описание подхода
             </label>
@@ -249,7 +249,7 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
                   about: { ...prev.about, lead: e.target.value },
                 }))
               }
-              className="h-10 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3 text-[14px] text-[#edeef0] focus:border-[#e05a2b] focus:outline-none"
+              className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
         </div>
@@ -258,10 +258,10 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
           {form.stats.map((stat, idx) => (
             <div
               key={stat.id}
-              className="space-y-3 rounded-[10px] border border-[#edeef0]/[0.08] bg-[#14161a] p-4"
+              className="space-y-3 rounded-[10px] border border-[#edf1f7]/[0.08] bg-[#121720] p-4"
             >
               <div className="flex flex-col gap-1.5">
-                <label className="text-[12px] text-[#7c818d]">
+                <label className="text-[12px] text-[#6f7c92]">
                   Подпись показателя {idx + 1}
                 </label>
                 <input
@@ -275,11 +275,11 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
                       ),
                     }))
                   }
-                  className="h-9 rounded-[6px] border border-[#edeef0]/[0.12] bg-[#22252b] px-2.5 text-[13px] text-[#edeef0] focus:border-[#e05a2b] focus:outline-none"
+                  className="h-9 rounded-[6px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-2.5 text-[13px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[12px] text-[#7c818d]">Значение</label>
+                <label className="text-[12px] text-[#6f7c92]">Значение</label>
                 <input
                   type="text"
                   value={stat.value}
@@ -291,11 +291,11 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
                       ),
                     }))
                   }
-                  className="font-mono-tabular h-9 rounded-[6px] border border-[#edeef0]/[0.12] bg-[#22252b] px-2.5 text-[13px] text-[#edeef0] focus:border-[#e05a2b] focus:outline-none"
+                  className="font-mono-tabular h-9 rounded-[6px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-2.5 text-[13px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[12px] text-[#7c818d]">Сравнение</label>
+                <label className="text-[12px] text-[#6f7c92]">Сравнение</label>
                 <input
                   type="text"
                   value={stat.comparison}
@@ -307,7 +307,7 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
                       ),
                     }))
                   }
-                  className="h-9 rounded-[6px] border border-[#edeef0]/[0.12] bg-[#22252b] px-2.5 text-[13px] text-[#edeef0] focus:border-[#e05a2b] focus:outline-none"
+                  className="h-9 rounded-[6px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-2.5 text-[13px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
                 />
               </div>
             </div>
@@ -315,8 +315,8 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
         </div>
       </section>
 
-      <section className="space-y-4 rounded-[14px] border border-[#edeef0]/[0.08] bg-[#181a1e] p-6">
-        <h2 className="text-[16px] font-medium text-[#edeef0]">
+      <section className="space-y-4 rounded-[14px] border border-[#edf1f7]/[0.08] bg-[#161c26] p-6">
+        <h2 className="text-[16px] font-medium text-[#edf1f7]">
           Контакты и бренд
         </h2>
 
@@ -324,7 +324,7 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
           <div className="flex flex-col gap-2">
             <label
               htmlFor="contact-brand"
-              className="text-[13px] font-medium text-[#a1a5ae]"
+              className="text-[13px] font-medium text-[#9aa5b8]"
             >
               Название сервиса
             </label>
@@ -338,14 +338,14 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
                   contacts: { ...prev.contacts, brandName: e.target.value },
                 }))
               }
-              className="h-10 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3 text-[14px] text-[#edeef0] focus:border-[#e05a2b] focus:outline-none"
+              className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
 
           <div className="flex flex-col gap-2">
             <label
               htmlFor="contact-phone"
-              className="text-[13px] font-medium text-[#a1a5ae]"
+              className="text-[13px] font-medium text-[#9aa5b8]"
             >
               Телефон
             </label>
@@ -359,14 +359,14 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
                   contacts: { ...prev.contacts, phone: e.target.value },
                 }))
               }
-              className="font-mono-tabular h-10 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3 text-[14px] text-[#edeef0] focus:border-[#e05a2b] focus:outline-none"
+              className="font-mono-tabular h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
 
           <div className="flex flex-col gap-2">
             <label
               htmlFor="contact-email"
-              className="text-[13px] font-medium text-[#a1a5ae]"
+              className="text-[13px] font-medium text-[#9aa5b8]"
             >
               Email
             </label>
@@ -380,14 +380,14 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
                   contacts: { ...prev.contacts, email: e.target.value },
                 }))
               }
-              className="h-10 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3 text-[14px] text-[#edeef0] focus:border-[#e05a2b] focus:outline-none"
+              className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
 
           <div className="flex flex-col gap-2 md:col-span-2">
             <label
               htmlFor="contact-address"
-              className="text-[13px] font-medium text-[#a1a5ae]"
+              className="text-[13px] font-medium text-[#9aa5b8]"
             >
               Адрес
             </label>
@@ -401,14 +401,14 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
                   contacts: { ...prev.contacts, address: e.target.value },
                 }))
               }
-              className="h-10 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3 text-[14px] text-[#edeef0] focus:border-[#e05a2b] focus:outline-none"
+              className="h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
 
           <div className="flex flex-col gap-2">
             <label
               htmlFor="contact-hours"
-              className="text-[13px] font-medium text-[#a1a5ae]"
+              className="text-[13px] font-medium text-[#9aa5b8]"
             >
               График работы
             </label>
@@ -422,7 +422,7 @@ export function ContentTab({ initialSettings, onSaved }: ContentTabProps) {
                   contacts: { ...prev.contacts, workingHours: e.target.value },
                 }))
               }
-              className="font-mono-tabular h-10 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3 text-[14px] text-[#edeef0] focus:border-[#e05a2b] focus:outline-none"
+              className="font-mono-tabular h-10 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[14px] text-[#edf1f7] focus:border-[#2563eb] focus:outline-none"
             />
           </div>
         </div>

@@ -42,9 +42,10 @@ test.describe.serial("Контур Авто E2E", () => {
     });
     expect(desktopOverflow).toBe(false);
 
-    // Zero em-dashes and zero visible "админка" text on public homepage
+    // Zero em-dashes, zero middle dots, and zero visible "админка" text on public homepage
     const bodyText = await page.evaluate(() => document.body.innerText);
     expect(bodyText).not.toContain("\u2014");
+    expect(bodyText).not.toContain("\u00b7");
     expect(bodyText.toLowerCase()).not.toContain("админка");
 
     // Hero video renders without controls and plays valid frames
@@ -136,6 +137,28 @@ test.describe.serial("Контур Авто E2E", () => {
 
     await page.locator("#booking").scrollIntoViewIfNeeded();
     await page.waitForTimeout(350);
+
+    // Ensure every section heading is revealed cleanly in viewport and about stat preserves spaces
+    const sectionHeadings = page.locator("main h2");
+    const headingCount = await sectionHeadings.count();
+    expect(headingCount).toBeGreaterThanOrEqual(7);
+    for (let i = 0; i < headingCount; i++) {
+      const heading = sectionHeadings.nth(i);
+      await heading.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(150);
+      await expect(heading).toBeVisible();
+      await expect
+        .poll(async () =>
+          heading.evaluate((el) =>
+            Array.from(el.querySelectorAll("span")).every(
+              (s) => getComputedStyle(s).opacity === "1",
+            ),
+          ),
+        )
+        .toBe(true);
+    }
+
+    await expect(page.locator("#about")).toContainText("24 мес");
 
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(300);

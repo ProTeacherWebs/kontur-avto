@@ -112,17 +112,17 @@ export function MessagesTab({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#edeef0]/[0.08] pb-4">
-        <h1 className="text-[24px] font-medium tracking-[-0.02em] text-[#edeef0]">
+      <div className="border-b border-[#edf1f7]/[0.08] pb-4">
+        <h1 className="text-[24px] font-medium tracking-[-0.02em] text-[#edf1f7]">
           Сообщения ассистента и заявки
         </h1>
-        <p className="mt-1 text-[13px] text-[#7c818d]">
+        <p className="mt-1 text-[13px] text-[#6f7c92]">
           История диалогов в виджете и входящие обращения с формы записи
         </p>
       </div>
 
       {error && (
-        <div className="rounded-[8px] border border-[#e5484d]/40 bg-[#e5484d]/10 px-4 py-2.5 text-[13px] text-[#edeef0]">
+        <div className="rounded-[8px] border border-[#f0565c]/40 bg-[#f0565c]/10 px-4 py-2.5 text-[13px] text-[#edf1f7]">
           {error}
         </div>
       )}
@@ -133,8 +133,8 @@ export function MessagesTab({
           onClick={() => setSubTab("messages")}
           className={`rounded-[8px] px-4 py-2 text-[13px] font-medium transition-colors ${
             subTab === "messages"
-              ? "border border-[#e05a2b]/60 bg-[#22252b] text-[#edeef0]"
-              : "border border-[#edeef0]/[0.08] bg-[#181a1e] text-[#a1a5ae] hover:text-[#edeef0]"
+              ? "border border-[#2563eb]/60 bg-[#1f2735] text-[#edf1f7]"
+              : "border border-[#edf1f7]/[0.08] bg-[#161c26] text-[#9aa5b8] hover:text-[#edf1f7]"
           }`}
         >
           Сообщения чата ({messages.length})
@@ -144,8 +144,8 @@ export function MessagesTab({
           onClick={() => setSubTab("requests")}
           className={`rounded-[8px] px-4 py-2 text-[13px] font-medium transition-colors ${
             subTab === "requests"
-              ? "border border-[#e05a2b]/60 bg-[#22252b] text-[#edeef0]"
-              : "border border-[#edeef0]/[0.08] bg-[#181a1e] text-[#a1a5ae] hover:text-[#edeef0]"
+              ? "border border-[#2563eb]/60 bg-[#1f2735] text-[#edf1f7]"
+              : "border border-[#edf1f7]/[0.08] bg-[#161c26] text-[#9aa5b8] hover:text-[#edf1f7]"
           }`}
         >
           Заявки на запись ({requests.length})
@@ -155,7 +155,7 @@ export function MessagesTab({
       {subTab === "messages" ? (
         <div className="space-y-3">
           {messages.length === 0 ? (
-            <div className="rounded-[12px] border border-[#edeef0]/[0.08] bg-[#181a1e] p-6 text-[14px] text-[#7c818d]">
+            <div className="rounded-[12px] border border-[#edf1f7]/[0.08] bg-[#161c26] p-6 text-[14px] text-[#6f7c92]">
               Сообщений в чате пока нет
             </div>
           ) : (
@@ -166,12 +166,12 @@ export function MessagesTab({
                   key={msg.id}
                   data-testid="admin-message-row"
                   data-session-id={msg.sessionId}
-                  className="rounded-[12px] border border-[#edeef0]/[0.08] bg-[#181a1e] p-5"
+                  className="rounded-[12px] border border-[#edf1f7]/[0.08] bg-[#161c26] p-5"
                 >
                   {isEditing ? (
                     <div className="space-y-3">
-                      <div className="flex flex-wrap items-center gap-3 font-mono-tabular text-[11px] text-[#7c818d]">
-                        <span className="text-[#edeef0]">
+                      <div className="flex flex-wrap items-center gap-3 font-mono-tabular text-[11px] text-[#6f7c92]">
+                        <span className="text-[#edf1f7]">
                           {msg.role === "user" ? "Клиент" : "Ассистент"}
                         </span>
                         <span>Сессия {msg.sessionId.slice(0, 14)}</span>
@@ -181,13 +181,13 @@ export function MessagesTab({
                         rows={3}
                         value={editMsgDraft}
                         onChange={(e) => setEditMsgDraft(e.target.value)}
-                        className="w-full rounded-[6px] border border-[#edeef0]/[0.14] bg-[#22252b] p-2.5 text-[13px] text-[#edeef0]"
+                        className="w-full rounded-[6px] border border-[#edf1f7]/[0.14] bg-[#1f2735] p-2.5 text-[13px] text-[#edf1f7]"
                       />
                       <div className="flex justify-end gap-2">
                         <button
                           type="button"
                           onClick={() => setEditingMsgId(null)}
-                          className="inline-flex h-8 items-center gap-1 rounded-[6px] border border-[#edeef0]/[0.12] px-3 text-[13px] text-[#a1a5ae] hover:text-[#edeef0]"
+                          className="inline-flex h-8 items-center gap-1 rounded-[6px] border border-[#edf1f7]/[0.12] px-3 text-[13px] text-[#9aa5b8] hover:text-[#edf1f7]"
                         >
                           <X size={14} weight="regular" />
                           <span>Отмена</span>
@@ -196,7 +196,7 @@ export function MessagesTab({
                           type="button"
                           data-testid="admin-message-edit-save"
                           onClick={() => void handleSaveMessage(msg.id)}
-                          className="inline-flex h-8 items-center gap-1 rounded-[6px] bg-[#e05a2b] px-3 text-[13px] font-medium text-[#0d0e10] hover:bg-[#ea683a]"
+                          className="inline-flex h-8 items-center gap-1 rounded-[6px] bg-[#2563eb] px-3 text-[13px] font-medium text-white hover:bg-[#3b82f6]"
                         >
                           <Check size={14} weight="regular" />
                           <span>Сохранить</span>
@@ -206,8 +206,8 @@ export function MessagesTab({
                   ) : (
                     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                       <div className="space-y-1.5">
-                        <div className="flex flex-wrap items-center gap-3 font-mono-tabular text-[11px] text-[#7c818d]">
-                          <span className="text-[#edeef0]">
+                        <div className="flex flex-wrap items-center gap-3 font-mono-tabular text-[11px] text-[#6f7c92]">
+                          <span className="text-[#edf1f7]">
                             {msg.role === "user" ? "Клиент" : "Ассистент"}
                           </span>
                           <span>
@@ -221,7 +221,7 @@ export function MessagesTab({
                           <span>{formatDateTime(msg.createdAt)}</span>
                           {msg.edited && <span>(изменено)</span>}
                         </div>
-                        <p className="text-[14px] leading-[1.55] text-[#edeef0]">
+                        <p className="text-[14px] leading-[1.55] text-[#edf1f7]">
                           {msg.content}
                         </p>
                       </div>
@@ -234,7 +234,7 @@ export function MessagesTab({
                             setEditingMsgId(msg.id);
                             setEditMsgDraft(msg.content);
                           }}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#edeef0]/[0.1] bg-[#22252b] text-[#a1a5ae] hover:text-[#edeef0]"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#edf1f7]/[0.1] bg-[#1f2735] text-[#9aa5b8] hover:text-[#edf1f7]"
                         >
                           <PencilSimple size={15} weight="regular" />
                         </button>
@@ -242,7 +242,7 @@ export function MessagesTab({
                           type="button"
                           aria-label="Удалить сообщение"
                           onClick={() => void handleDeleteMessage(msg.id)}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#edeef0]/[0.1] bg-[#22252b] text-[#a1a5ae] hover:text-[#e5484d]"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#edf1f7]/[0.1] bg-[#1f2735] text-[#9aa5b8] hover:text-[#f0565c]"
                         >
                           <Trash size={15} weight="regular" />
                         </button>
@@ -257,7 +257,7 @@ export function MessagesTab({
       ) : (
         <div className="space-y-3">
           {requests.length === 0 ? (
-            <div className="rounded-[12px] border border-[#edeef0]/[0.08] bg-[#181a1e] p-6 text-[14px] text-[#7c818d]">
+            <div className="rounded-[12px] border border-[#edf1f7]/[0.08] bg-[#161c26] p-6 text-[14px] text-[#6f7c92]">
               Заявок с формы записи пока нет
             </div>
           ) : (
@@ -265,11 +265,11 @@ export function MessagesTab({
               <div
                 key={req.id}
                 data-testid="admin-request-row"
-                className="flex flex-col justify-between gap-4 rounded-[12px] border border-[#edeef0]/[0.08] bg-[#181a1e] p-5 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-4 rounded-[12px] border border-[#edf1f7]/[0.08] bg-[#161c26] p-5 sm:flex-row sm:items-center"
               >
                 <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-3 text-[12px] text-[#7c818d]">
-                    <span className="font-medium text-[#edeef0]">
+                  <div className="flex flex-wrap items-center gap-3 text-[12px] text-[#6f7c92]">
+                    <span className="font-medium text-[#edf1f7]">
                       {req.customerName}
                     </span>
                     <span className="font-mono-tabular">{req.phone}</span>
@@ -278,11 +278,11 @@ export function MessagesTab({
                       {formatDateTime(req.createdAt)}
                     </span>
                   </div>
-                  <div className="text-[14px] font-medium text-[#f07a4f]">
+                  <div className="text-[14px] font-medium text-[#7aa7ff]">
                     {req.serviceName}
                   </div>
                   {req.comment && (
-                    <p className="text-[13px] text-[#a1a5ae]">{req.comment}</p>
+                    <p className="text-[13px] text-[#9aa5b8]">{req.comment}</p>
                   )}
                 </div>
 
@@ -296,7 +296,7 @@ export function MessagesTab({
                         e.target.value as "new" | "confirmed" | "done",
                       )
                     }
-                    className="h-9 rounded-[8px] border border-[#edeef0]/[0.12] bg-[#22252b] px-3 text-[13px] text-[#edeef0]"
+                    className="h-9 rounded-[8px] border border-[#edf1f7]/[0.12] bg-[#1f2735] px-3 text-[13px] text-[#edf1f7]"
                   >
                     <option value="new">Новая</option>
                     <option value="confirmed">Подтверждена</option>
@@ -306,7 +306,7 @@ export function MessagesTab({
                     type="button"
                     aria-label="Удалить заявку"
                     onClick={() => void handleDeleteRequest(req.id)}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-[#edeef0]/[0.1] bg-[#22252b] text-[#a1a5ae] hover:text-[#e5484d]"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-[#edf1f7]/[0.1] bg-[#1f2735] text-[#9aa5b8] hover:text-[#f0565c]"
                   >
                     <Trash size={15} weight="regular" />
                   </button>

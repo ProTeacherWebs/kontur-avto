@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --bg-deepest: #0d0e10;
-  --bg-page: #121316;
-  --bg-card: #181a1e;
-  --bg-raised: #22252b;
-  --border-hairline: rgba(237, 238, 240, 0.08);
-  --border-strong: rgba(237, 238, 240, 0.14);
-  --text-primary: #edeef0;
-  --text-secondary: #a1a5ae;
-  --text-muted: #7c818d;
-  --accent: #e05a2b;
-  --accent-hover: #ea683a;
-  --accent-soft: #f07a4f;
-  --status-ok: #4cc38a;
-  --status-error: #e5484d;
+  --bg-deepest: #0b0e13;
+  --bg-page: #10141b;
+  --bg-card: #161c26;
+  --bg-raised: #1f2735;
+  --border-hairline: rgba(237, 241, 247, 0.08);
+  --border-strong: rgba(237, 241, 247, 0.16);
+  --text-primary: #edf1f7;
+  --text-secondary: #9aa5b8;
+  --text-muted: #6f7c92;
+  --accent: #2563eb;
+  --accent-hover: #3b82f6;
+  --accent-soft: #7aa7ff;
+  --status-ok: #34c38f;
+  --status-error: #f0565c;
 }
 
 html {
@@ -26,14 +26,19 @@ html {
 body {
   background-color: var(--bg-page);
   color: var(--text-primary);
-  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-ibm-plex-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 
+.font-display {
+  font-family:
+    var(--font-unbounded), var(--font-ibm-plex-sans), system-ui, sans-serif;
+}
+
 .font-mono-tabular {
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-family: var(--font-ibm-plex-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
 
@@ -42,8 +47,8 @@ body {
 }
 
 ::selection {
-  background-color: rgba(224, 90, 43, 0.28);
-  color: #edeef0;
+  background-color: rgba(37, 99, 235, 0.3);
+  color: #edf1f7;
 }
 
 @media (prefers-reduced-motion: reduce) {
