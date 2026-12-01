@@ -777,34 +777,38 @@ export function GiftRoadGameWidget() {
           onClick={handleOpenModal}
           data-testid="gift-game-trigger"
           aria-label="Открыть мини-игру и выиграть скидку 5, 10 или 15 процентов"
-          className="group inline-flex h-12 items-center gap-2 rounded-[12px] border border-[#eef2f8]/[0.16] bg-[#141b24] px-2.5 text-left text-[#eef2f8] shadow-[0_12px_32px_rgba(0,0,0,0.5)] transition-colors duration-150 hover:border-[#2563eb] hover:bg-[#1c2533] sm:gap-3 sm:px-3"
+          className="group inline-flex min-h-[56px] items-center gap-2.5 rounded-[14px] border border-[#eef2f8]/[0.18] bg-[#141b24] px-2.5 py-1.5 text-left text-[#eef2f8] shadow-[0_14px_36px_rgba(0,0,0,0.55)] transition-colors duration-150 hover:border-[#2563eb] hover:bg-[#1c2533] sm:min-h-[72px] sm:gap-3.5 sm:px-4 sm:py-2.5"
         >
-          <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-[8px] border border-[#eef2f8]/[0.12] bg-[#0e131a]">
+          <span className="relative flex h-11 w-11 shrink-0 overflow-hidden rounded-[10px] border border-[#eef2f8]/[0.14] bg-[#0e131a] sm:h-14 sm:w-14">
             <Image
               src="/images/gift-bonus.png"
               alt="Подарок от Контур Авто со скидкой до 15%"
-              width={44}
-              height={44}
+              width={64}
+              height={64}
               loading="eager"
               className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
             />
           </span>
 
-          <span className="font-mono-tabular rounded-[6px] bg-[#2563eb]/20 px-1.5 py-0.5 text-[11px] font-medium text-[#7aa7ff] sm:hidden">
+          <span className="font-mono-tabular rounded-[6px] bg-[#2563eb]/25 px-2 py-1 text-[12px] font-medium text-[#7aa7ff] sm:hidden">
             {savedReward ? `-${savedReward.percent}%` : "-15%"}
           </span>
 
           <span className="hidden min-w-0 flex-col sm:flex">
-            <span className="truncate text-[13px] font-medium leading-tight text-[#eef2f8]">
+            <span className="truncate text-[15px] font-medium leading-tight text-[#eef2f8]">
               {savedReward
                 ? `Ваша скидка ${savedReward.percent}%`
                 : "Забрать подарок"}
             </span>
-            <span className="font-mono-tabular truncate text-[11px] leading-tight text-[#98a4b8]">
+            <span className="font-mono-tabular mt-1 truncate text-[12px] leading-tight text-[#98a4b8]">
               {savedReward
-                ? `Код ${savedReward.promoCode}`
-                : "Игра: скидка 5, 10 или 15%"}
+                ? `Промокод ${savedReward.promoCode}`
+                : "Мини-игра: скидка 5, 10 или 15%"}
             </span>
+          </span>
+
+          <span className="font-mono-tabular hidden shrink-0 items-center rounded-[8px] border border-[#2563eb]/45 bg-[#2563eb]/20 px-2.5 py-1 text-[12px] font-medium text-[#7aa7ff] sm:inline-flex">
+            {savedReward ? `-${savedReward.percent}%` : "до -15%"}
           </span>
         </button>
       </div>
@@ -821,13 +825,13 @@ export function GiftRoadGameWidget() {
           }}
           className="fixed inset-0 z-[60] flex items-center justify-center bg-[#06080c]/85 p-3 backdrop-blur-sm sm:p-4"
         >
-          <div className="relative flex max-h-[94dvh] w-full max-w-[440px] flex-col overflow-y-auto rounded-[16px] border border-[#eef2f8]/[0.14] bg-[#0e131a] p-4 shadow-[0_24px_64px_rgba(0,0,0,0.75)] sm:p-5">
+          <div className="relative flex max-h-[95dvh] w-full max-w-[540px] flex-col overflow-y-auto rounded-[16px] border border-[#eef2f8]/[0.14] bg-[#0e131a] p-4 shadow-[0_24px_64px_rgba(0,0,0,0.75)] sm:max-w-[580px] sm:p-6">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="font-mono-tabular text-[11px] uppercase tracking-[0.06em] text-[#7aa7ff]">
                   Бонусный заезд
                 </p>
-                <h3 className="font-display mt-0.5 text-[18px] font-medium tracking-[-0.02em] text-[#eef2f8]">
+                <h3 className="font-display mt-0.5 text-[20px] font-medium tracking-[-0.02em] text-[#eef2f8] sm:text-[22px]">
                   Обгони пробки и забери скидку
                 </h3>
               </div>
@@ -835,53 +839,53 @@ export function GiftRoadGameWidget() {
                 type="button"
                 onClick={handleCloseModal}
                 aria-label="Закрыть мини-игру"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-[#eef2f8]/[0.12] bg-[#141b24] text-[#98a4b8] transition-colors hover:border-[#eef2f8]/30 hover:text-[#eef2f8]"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-[#eef2f8]/[0.12] bg-[#141b24] text-[#98a4b8] transition-colors hover:border-[#eef2f8]/30 hover:text-[#eef2f8]"
               >
-                <X size={16} weight="regular" />
+                <X size={17} weight="regular" />
               </button>
             </div>
 
-            <div className="mt-3 grid grid-cols-3 gap-2">
-              <div className="rounded-[10px] border border-[#eef2f8]/[0.08] bg-[#141b24] px-2.5 py-2">
+            <div className="mt-3.5 grid grid-cols-3 gap-2.5">
+              <div className="rounded-[10px] border border-[#eef2f8]/[0.08] bg-[#141b24] px-3 py-2.5">
                 <span className="block text-[11px] text-[#6c7a90]">Очки</span>
                 <span
                   data-testid="game-hud-score"
-                  className="font-mono-tabular text-[16px] font-semibold text-[#eef2f8]"
+                  className="font-mono-tabular text-[18px] font-semibold text-[#eef2f8]"
                 >
                   {hud.score}
                 </span>
               </div>
 
-              <div className="rounded-[10px] border border-[#eef2f8]/[0.08] bg-[#141b24] px-2.5 py-2">
+              <div className="rounded-[10px] border border-[#eef2f8]/[0.08] bg-[#141b24] px-3 py-2.5">
                 <span className="block text-[11px] text-[#6c7a90]">
                   Скорость
                 </span>
                 <span
                   data-testid="game-hud-speed"
-                  className="font-mono-tabular flex items-center gap-1 text-[16px] font-semibold text-[#7aa7ff]"
+                  className="font-mono-tabular flex items-center gap-1 text-[18px] font-semibold text-[#7aa7ff]"
                 >
-                  <Gauge size={14} weight="regular" />
+                  <Gauge size={15} weight="regular" />
                   <span>x{hud.speedLevel}</span>
                 </span>
               </div>
 
-              <div className="rounded-[10px] border border-[#eef2f8]/[0.08] bg-[#141b24] px-2.5 py-2">
+              <div className="rounded-[10px] border border-[#eef2f8]/[0.08] bg-[#141b24] px-3 py-2.5">
                 <span className="block text-[11px] text-[#6c7a90]">
                   Ускорение
                 </span>
-                <span className="font-mono-tabular text-[16px] font-semibold text-[#eef2f8]">
+                <span className="font-mono-tabular text-[18px] font-semibold text-[#eef2f8]">
                   {phase === "playing" ? `${hud.secondsToBoost}с` : "10с"}
                 </span>
               </div>
             </div>
 
-            <div className="mt-2 grid grid-cols-3 gap-1.5">
+            <div className="mt-2.5 grid grid-cols-3 gap-2">
               {DISCOUNT_TIERS.map((tier) => {
                 const active = currentReward.percent === tier.percent;
                 return (
                   <div
                     key={tier.percent}
-                    className={`rounded-[8px] border px-2 py-1 text-center text-[11px] transition-colors ${
+                    className={`rounded-[8px] border px-2.5 py-1.5 text-center text-[12px] transition-colors ${
                       active
                         ? "border-[#2563eb] bg-[#2563eb]/20 text-[#eef2f8]"
                         : "border-[#eef2f8]/[0.08] bg-[#141b24]/60 text-[#6c7a90]"
@@ -898,7 +902,7 @@ export function GiftRoadGameWidget() {
               })}
             </div>
 
-            <div className="relative mt-3 mx-auto aspect-[3/4] w-full max-w-[320px] overflow-hidden rounded-[12px] border border-[#eef2f8]/[0.14] bg-[#080b10]">
+            <div className="relative mt-3.5 mx-auto aspect-[3/4] w-full max-w-[min(440px,calc(58dvh*0.75))] overflow-hidden rounded-[12px] border border-[#eef2f8]/[0.14] bg-[#080b10]">
               <canvas
                 ref={canvasRef}
                 data-testid="gift-game-canvas"
@@ -909,25 +913,25 @@ export function GiftRoadGameWidget() {
               />
 
               {phase === "idle" && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#090c10]/78 p-5 text-center backdrop-blur-[2px]">
-                  <div className="rounded-[10px] border border-[#2563eb]/40 bg-[#141b24]/95 px-3 py-1.5 text-[11px] font-medium text-[#7aa7ff]">
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#090c10]/78 p-6 text-center backdrop-blur-[2px]">
+                  <div className="rounded-[10px] border border-[#2563eb]/40 bg-[#141b24]/95 px-3.5 py-1.5 text-[12px] font-medium text-[#7aa7ff]">
                     Ускорение каждые 10 секунд
                   </div>
-                  <p className="mt-3 text-[13px] leading-[1.55] text-[#eef2f8]">
+                  <p className="mt-3.5 max-w-[30ch] text-[14px] leading-[1.55] text-[#eef2f8]">
                     Уводите автомобиль в свободную полосу и набирайте очки.
                     После столкновения получите гарантированную скидку 5%, 10%
                     или 15%.
                   </p>
-                  <p className="mt-2 text-[11px] text-[#98a4b8]">
+                  <p className="mt-2.5 text-[12px] text-[#98a4b8]">
                     Управление: клавиши A / D, стрелки или нажатие по экрану
                   </p>
                   <button
                     type="button"
                     data-testid="game-start-btn"
                     onClick={startGame}
-                    className="mt-5 inline-flex h-11 items-center gap-2 rounded-[10px] bg-[#2563eb] px-5 text-[14px] font-medium text-white transition-colors hover:bg-[#3b82f6]"
+                    className="mt-5 inline-flex h-12 items-center gap-2 rounded-[10px] bg-[#2563eb] px-6 text-[14px] font-medium text-white transition-colors hover:bg-[#3b82f6]"
                   >
-                    <Play size={16} weight="fill" />
+                    <Play size={17} weight="fill" />
                     <span>Начать заезд</span>
                   </button>
                 </div>
@@ -936,33 +940,33 @@ export function GiftRoadGameWidget() {
               {phase === "gameover" && (
                 <div
                   data-testid="game-over-panel"
-                  className="absolute inset-0 flex flex-col items-center justify-center bg-[#090c10]/88 p-5 text-center backdrop-blur-[3px]"
+                  className="absolute inset-0 flex flex-col items-center justify-center bg-[#090c10]/88 p-6 text-center backdrop-blur-[3px]"
                 >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2563eb]/50 bg-[#2563eb]/20 text-[#7aa7ff]">
-                    <Trophy size={20} weight="regular" />
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#2563eb]/50 bg-[#2563eb]/20 text-[#7aa7ff]">
+                    <Trophy size={22} weight="regular" />
                   </span>
-                  <h4 className="font-display mt-2.5 text-[18px] font-medium text-[#eef2f8]">
+                  <h4 className="font-display mt-3 text-[20px] font-medium text-[#eef2f8]">
                     Заезд завершён
                   </h4>
-                  <p className="font-mono-tabular mt-1 text-[12px] text-[#98a4b8]">
+                  <p className="font-mono-tabular mt-1 text-[13px] text-[#98a4b8]">
                     Счёт: {hud.score} очков, скорость x{hud.speedLevel}
                   </p>
 
-                  <div className="mt-4 w-full rounded-[12px] border border-[#2563eb]/60 bg-[#141b24] p-3.5">
+                  <div className="mt-4 w-full max-w-[320px] rounded-[12px] border border-[#2563eb]/60 bg-[#141b24] p-4">
                     <div
                       data-testid="game-discount-badge"
-                      className="flex items-center justify-center gap-2 text-[20px] font-semibold text-[#eef2f8]"
+                      className="flex items-center justify-center gap-2 text-[22px] font-semibold text-[#eef2f8]"
                     >
                       <Ticket
-                        size={20}
+                        size={22}
                         weight="regular"
                         className="text-[#7aa7ff]"
                       />
                       <span>Скидка {currentReward.percent}%</span>
                     </div>
 
-                    <div className="mt-2 flex items-center justify-center gap-2">
-                      <span className="font-mono-tabular rounded-[6px] border border-[#eef2f8]/[0.14] bg-[#090c10] px-2.5 py-1 text-[13px] font-medium text-[#7aa7ff]">
+                    <div className="mt-2.5 flex items-center justify-center gap-2">
+                      <span className="font-mono-tabular rounded-[6px] border border-[#eef2f8]/[0.14] bg-[#090c10] px-3 py-1 text-[14px] font-medium text-[#7aa7ff]">
                         {currentReward.promoCode}
                       </span>
                       <button
@@ -980,19 +984,19 @@ export function GiftRoadGameWidget() {
                     </div>
 
                     {currentReward.nextTierPercent && (
-                      <p className="mt-2 text-[11px] text-[#98a4b8]">
+                      <p className="mt-2.5 text-[12px] text-[#98a4b8]">
                         До скидки {currentReward.nextTierPercent}% не хватило{" "}
                         {currentReward.pointsToNextTier} очков
                       </p>
                     )}
                   </div>
 
-                  <div className="mt-4 flex w-full flex-col gap-2">
+                  <div className="mt-4 flex w-full max-w-[320px] flex-col gap-2">
                     <button
                       type="button"
                       data-testid="game-apply-discount"
                       onClick={handleApplyDiscount}
-                      className="inline-flex h-10 w-full items-center justify-center rounded-[10px] bg-[#2563eb] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#3b82f6]"
+                      className="inline-flex h-11 w-full items-center justify-center rounded-[10px] bg-[#2563eb] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#3b82f6]"
                     >
                       Применить скидку к записи
                     </button>
@@ -1000,9 +1004,9 @@ export function GiftRoadGameWidget() {
                       type="button"
                       data-testid="game-restart-btn"
                       onClick={startGame}
-                      className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[10px] border border-[#eef2f8]/[0.14] bg-[#141b24] px-4 text-[13px] font-medium text-[#eef2f8] transition-colors hover:border-[#2563eb]"
+                      className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[10px] border border-[#eef2f8]/[0.14] bg-[#141b24] px-4 text-[14px] font-medium text-[#eef2f8] transition-colors hover:border-[#2563eb]"
                     >
-                      <ArrowCounterClockwise size={15} weight="regular" />
+                      <ArrowCounterClockwise size={16} weight="regular" />
                       <span>Сыграть ещё раз</span>
                     </button>
                   </div>
@@ -1010,15 +1014,15 @@ export function GiftRoadGameWidget() {
               )}
             </div>
 
-            <div className="mt-3 grid grid-cols-2 gap-2">
+            <div className="mt-3.5 grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 data-testid="game-move-left"
                 onClick={() => steerLane(-1)}
                 disabled={phase !== "playing"}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border border-[#eef2f8]/[0.14] bg-[#141b24] text-[13px] font-medium text-[#eef2f8] transition-colors hover:border-[#2563eb] active:bg-[#1c2533] disabled:opacity-45"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] border border-[#eef2f8]/[0.14] bg-[#141b24] text-[14px] font-medium text-[#eef2f8] transition-colors hover:border-[#2563eb] active:bg-[#1c2533] disabled:opacity-45"
               >
-                <ArrowLeft size={16} weight="regular" />
+                <ArrowLeft size={17} weight="regular" />
                 <span>Влево</span>
               </button>
               <button
@@ -1026,10 +1030,10 @@ export function GiftRoadGameWidget() {
                 data-testid="game-move-right"
                 onClick={() => steerLane(1)}
                 disabled={phase !== "playing"}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border border-[#eef2f8]/[0.14] bg-[#141b24] text-[13px] font-medium text-[#eef2f8] transition-colors hover:border-[#2563eb] active:bg-[#1c2533] disabled:opacity-45"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] border border-[#eef2f8]/[0.14] bg-[#141b24] text-[14px] font-medium text-[#eef2f8] transition-colors hover:border-[#2563eb] active:bg-[#1c2533] disabled:opacity-45"
               >
                 <span>Вправо</span>
-                <ArrowRight size={16} weight="regular" />
+                <ArrowRight size={17} weight="regular" />
               </button>
             </div>
           </div>
