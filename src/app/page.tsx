@@ -12,6 +12,7 @@ import { ReviewsSection } from "@/components/site/ReviewsSection";
 import { ServiceCalculatorSection } from "@/components/site/ServiceCalculatorSection";
 import { ServicesSection } from "@/components/site/ServicesSection";
 import { AssistantWidget } from "@/components/assistant/AssistantWidget";
+import { GiftRoadGameWidget } from "@/components/site/GiftRoadGameWidget";
 import { SmoothScroll } from "@/components/scroll/SmoothScroll";
 import { PROCESS_STEPS } from "@/data/default-content";
 import { getPublicSiteData } from "@/lib/site-data";
@@ -56,6 +57,8 @@ export default async function HomePage() {
           services={services}
           contacts={settings.contacts}
         />
+
+        <GiftRoadGameWidget />
       </div>
     </SmoothScroll>
   );

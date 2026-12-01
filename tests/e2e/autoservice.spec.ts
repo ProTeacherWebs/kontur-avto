@@ -107,6 +107,37 @@ test.describe.serial("Контур Авто E2E", () => {
     await driveModeToggle.click();
     await expect(driveCanvas).toBeVisible();
 
+    // Fixed Gift Widget + Mini-Game (10s speed ramp, 5-15% discount on crash)
+    const giftTrigger = page.getByTestId("gift-game-trigger");
+    await expect(giftTrigger).toBeVisible();
+    await giftTrigger.click();
+    const giftModal = page.getByTestId("gift-game-modal");
+    await expect(giftModal).toBeVisible();
+
+    await page.getByTestId("game-start-btn").click();
+    const gameCanvas = page.getByTestId("gift-game-canvas");
+    await expect(gameCanvas).toBeVisible();
+    await expect
+      .poll(async () =>
+        gameCanvas.evaluate(
+          (c: HTMLCanvasElement) => c.width > 0 && c.height > 0,
+        ),
+      )
+      .toBe(true);
+
+    const gameOverPanel = page.getByTestId("game-over-panel");
+    await expect(gameOverPanel).toBeVisible({ timeout: 8000 });
+    await expect(page.getByTestId("game-discount-badge")).toHaveText(
+      /Скидка (5|10|15)%/,
+    );
+    await expect(gameOverPanel).toContainText(/KONTUR(5|10|15)/);
+
+    await page.getByTestId("game-apply-discount").click();
+    await expect(giftModal).toBeHidden();
+    await expect(page.locator("#booking-comment")).toHaveValue(
+      /KONTUR(5|10|15)/,
+    );
+
     // Service category filter tabs
     const allCardsCount = await page.locator("#services article").count();
     expect(allCardsCount).toBeGreaterThanOrEqual(6);
@@ -204,6 +235,14 @@ test.describe.serial("Контур Авто E2E", () => {
     });
     expect(mobileOverflow).toBe(false);
     await expect(page.getByLabel("Открыть меню")).toBeVisible();
+
+    const giftBox = await page.getByTestId("gift-game-trigger").boundingBox();
+    const assistantBox = await page.getByTestId("assistant-toggle").boundingBox();
+    expect(giftBox).not.toBeNull();
+    expect(assistantBox).not.toBeNull();
+    if (giftBox && assistantBox) {
+      expect(giftBox.x + giftBox.width).toBeLessThan(assistantBox.x);
+    }
 
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, "verify-mobile-home.png"),

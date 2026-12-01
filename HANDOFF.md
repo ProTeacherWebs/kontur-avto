@@ -3,11 +3,17 @@
 Этот файл фиксирует финальное состояние проекта, проверок и инструкции по запуску.
 
 ## Текущий статус
-- **Статус проекта**: Завершены все 9 этапов (визуал + Hero-видео, Neon PostgreSQL, AI-ассистент Gemini 3.1 Flash Lite / Groq с таймаутами, админ-панель `/admin` со скрытым входом, интерактивные блоки, дизайн-аудит `frontend-design`, редизайн по `GOATED-UI-SKILL` / `frontend-atlas`, Remotion + FFmpeg видеоролик с покадровым скроллом автомобилей, E2E-тесты Playwright и `motion-audit.mjs`).
+- **Статус проекта**: Завершены все 10 этапов (визуал + Hero-видео, Neon PostgreSQL, AI-ассистент Gemini 3.1 Flash Lite / Groq с таймаутами, админ-панель `/admin` со скрытым входом, интерактивные блоки, дизайн-аудит `frontend-design`, редизайн по `GOATED-UI-SKILL` / `frontend-atlas`, Remotion + FFmpeg видеоролик с покадровым скроллом автомобилей, фиксированный виджет подарка с мини-игрой заезда на скидку 5%-10%-15%, E2E-тесты Playwright).
 - **Папка проекта**: `d:\Миша\Ai-Course\Antigravity\autoservice`
 - **GitHub репозиторий**: `https://github.com/ProTeacherWebs/kontur-avto` (`main`)
 - **Neon проект**: `kontur-avto` (`bitter-heart-77653478`, `aws-eu-central-1`, PostgreSQL 18)
 - **Локальные скиллы**: `.agents/skills/frontend-atlas` (`GOATED-UI-SKILL`), `.agents/skills/unslop` и `.agents/skills/taste` (`tasteskill.dev`)
+
+## Что добавлено на Этапе 10
+- Добавлена фиксированная кнопка с подарком (`public/images/gift-bonus.png`, `192x192`) в левом нижнем углу через `src/components/site/GiftRoadGameWidget.tsx` и подключена в `src/app/page.tsx` (не пересекается с `AssistantWidget` даже на `390x844`).
+- В `src/lib/gift-game.ts` вынесены правила прогрессивной скорости (шаг каждые 10 секунд: `BASE_ROAD_SPEED = 290`, `+65 px/s` за уровень) и расчёт итоговой скидки при завершении заезда (`0-199`: `5% / KONTUR5`, `200-499`: `10% / KONTUR10`, `500+`: `15% / KONTUR15`).
+- В модальной HTML5 `<canvas>` мини-игре модель автомобиля движется по 3 полосам и объезжает препятствия (`barrier`, `cone`, `barrel`), управляясь стрелками / `A` / `D`, свайпами, тапами или кнопками под экраном. После столкновения промокод сохраняется в `localStorage` и подставляется в форму записи `#booking` через `dispatchPrefillBooking`.
+- Проверки после правок: `PREFLIGHT_OK` (`src/` + `remotion/`), `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build` (чистая сборка), Playwright `test:e2e` (`4 passed`, включая прохождение подарка/игры и проверку отсутствия наложения на `390x844`).
 
 ## Что добавлено на Этапе 9
 - Реализован проект Remotion (`remotion/index.ts`, `remotion/Root.tsx`, `remotion/compositions/KonturDrive.tsx`, `remotion/scripts/build-video.mjs`) и установлены `remotion@4.0.547`, `@remotion/cli@4.0.547`.

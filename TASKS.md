@@ -63,3 +63,10 @@
 - [x] Собрать через Remotion CLI и встроенный FFmpeg n7.1 файлы `public/videos/kontur-drive.{mp4,webm}`, постер `public/images/drive-poster.jpg` и 96 JPEG-кадров `public/sequence/drive/frame_0001..0096.jpg`
 - [x] Реализовать и подключить на `/` секцию `DriveScrollShowcaseSection.tsx` (CSS sticky 96-кадровый canvas через GSAP `ScrollTrigger` поверх Lenis, кнопки перехода к 4 актам и переключатель в `<video controls>`), а также обновить `tests/e2e/autoservice.spec.ts`
 - [x] Провести проверки (`PREFLIGHT_OK`, `lint`, `typecheck`, `next build`, Playwright `4 passed`, `motion-audit.mjs` с Playwright Chromium: `p50=8.3ms`, `p95=8.5ms`, `CLS=0`, `overflow=0px`, `errors=0`), обновить документацию и отправить в GitHub
+
+## Этап 10. Фиксированный подарок и мини-игра со скидкой 5%-10%-15%
+- [x] Сгенерировать и оптимизировать студийную иконку подарка `public/images/gift-bonus.png` (`192x192` PNG)
+- [x] Создать модуль правил ускорения (каждые 10с) и тиров скидок (`5% KONTUR5`, `10% KONTUR10`, `15% KONTUR15`) в `src/lib/gift-game.ts`
+- [x] Реализовать виджет и модальную 60fps canvas-игру `src/components/site/GiftRoadGameWidget.tsx` (модель авто, препятствия по 3 полосам, управление клавишами/тапами/кнопками, сохранение в `localStorage` и автозаполнение формы `#booking`), подключить в `src/app/page.tsx`
+- [x] Дополнить Playwright E2E-тест проверкой подарка, старта игры, столкновения, выдачи промокода, подстановки в форму и отсутствия наложения кнопок на `390x844`
+- [x] Проверить `PREFLIGHT_OK`, `lint`, `typecheck`, `next build`, E2E (`4 passed`), скриншоты и запустить сервер на порту `3005`
